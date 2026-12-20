@@ -305,12 +305,18 @@ $('cPrev').addEventListener('click',()=>{ci--;selC='';freeSel=false;drawCan()});
 
 const b64u=b=>{let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const ub64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t);return Uint8Array.from(s,c=>c.charCodeAt(0))};
-async function packLines(o){const raw=new TextEncoder().encode(JSON.stringify(o));
- if(window.CompressionStream){const b=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return 'z'+b64u(b)}
- return 'j'+b64u(raw)}
+function slimLines(o){/* guarda solo lo que no se puede deducir: el texto y las lecturas distintas de las por defecto */
+ return Object.entries(o).map(([n,L])=>{const F=FICHAS.find(x=>x.n===+n&&!x.rep);const old=KRL;KRL=(F&&F.kr)||{};
+  const def=toCells({jp:L.jp}),cur=toCells(L);KRL=old;const d={};cur.forEach(([c,r],i)=>{if(r!==def[i][1])d[i]=r});
+  return Object.keys(d).length?[+n,L.jp,d]:[+n,L.jp]})}
+function fatLines(a){const o={};a.forEach(([n,jp,d])=>{const F=FICHAS.find(x=>x.n===n&&!x.rep);const old=KRL;KRL=(F&&F.kr)||{};
+  const rk={};toCells({jp}).forEach(([c,r],i)=>{const v=d&&d[i]!=null?d[i]:r;if(isK(c)||(d&&d[i]!=null))rk[i]=v});KRL=old;o[n]={jp,rk}});return o}
+async function packLines(o){const raw=new TextEncoder().encode(JSON.stringify(slimLines(o)));
+ if(window.CompressionStream){const b=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return 'y'+b64u(b)}
+ return 'x'+b64u(raw)}
 async function unpackLines(t){const k=t[0],bytes=ub64(t.slice(1));
- const raw=k==='z'?new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()):bytes;
- return JSON.parse(new TextDecoder().decode(raw))}
+ const raw=(k==='z'||k==='y')?new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()):bytes;
+ const j=JSON.parse(new TextDecoder().decode(raw));return (k==='y'||k==='x')?fatLines(j):j}
 function staticHTML(){
  const cellsH=L=>`<div class="row">${toCells(L).map(([c,r])=>`<span class="cell"><b>${esc(c)}</b><i>${esc(r)}</i></span>`).join('')}</div>`;
  let h=`<section class="card" id="static"><h2>🎧 Biri-Biri línea por línea</h2><p class="lead">Versión para leer. Para los quizzes interactivos y los trazos animados, abre este archivo en Chrome o Safari.</p>`;
