@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es"><head><meta charset="utf-8"><link rel="home" href="./">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aprende japonés con Julito</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,9 +84,15 @@ h1{font:800 clamp(34px,8vw,52px)/1.05 "M PLUS Rounded 1c",sans-serif;margin:0 0 
  <span class="go">›</span>
 </div>
 
+<div class="snd"><button id="shareHome" type="button">🔗 Compartir esta página</button><p id="shOut" aria-live="polite">Manda al grupo el enlace del menú principal, con canciones, kanji y lecciones.</p></div>
 <div class="snd"><button id="sndTest" type="button">🔊 Probar sonido</button><p id="sndOut" aria-live="polite">Tócalo para revisar si tu celular puede leer japonés en voz alta.</p></div>
 <p class="note">Si te mandaron un enlace por WhatsApp, ábrelo directo: ya trae las líneas cargadas.</p>
 </div><script>
+function shareHome(out){const url=new URL(document.querySelector('link[rel=home]')?.href||"./",location.href).href.split("#")[0];
+ const msg=t=>{if(out)out.innerHTML=t};
+ if(navigator.share){navigator.share({title:"Aprende japonés con Julito",url}).then(()=>msg("¡Listo!")).catch(()=>{});return}
+ (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>msg("¡Enlace del menú copiado! Pégalo en WhatsApp: "+url)).catch(()=>msg('Copia este enlace: <input readonly style="width:100%" value="'+url+'">'))}
+document.getElementById("shareHome").onclick=()=>shareHome(document.getElementById("shOut"));
 /* --- voz japonesa: pensado para iPhone (Safari) y Android (Chrome) --- */
 const JV={v:null,list:[],
   best(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices();if(vs.length)this.list=vs;const ja=this.list.filter(v=>/^ja/i.test(v.lang)||/japan|日本/i.test(v.name)),sc=v=>(/natural|neural|online|premium|enhanced|mejorad|siri|google/i.test(v.name)?10:0)+(/nanami|keita|kyoko|otoya|o-ren|hattori/i.test(v.name)?3:0);this.v=ja.sort((a,b)=>sc(b)-sc(a))[0]||null;return this.v},

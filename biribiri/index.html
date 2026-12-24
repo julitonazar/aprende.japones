@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es"><head><meta charset="utf-8"><link rel="home" href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biri-Biri línea por línea</title>
 <meta name="claude:search" content="Página de estudio de japonés para principiantes basada en la canción Biri-Biri. Cada línea tiene una ficha con vocabulario, orden de trazos animado de sus kanji, gramática explicada con ejemplos propios y una casilla para que la persona escriba la línea. Incluye quiz de alternativas por línea y un quiz final por estrofa, en roomaji o kana.">
@@ -49,7 +49,7 @@ h1 small{display:block;font-size:16px;font-weight:500;margin-top:6px;color:var(-
 .lead{color:var(--mute);font-size:15px;margin:0 0 8px}
 </style>
 <header class="top">
- <a href="../" style="flex-basis:100%;font-size:14px;font-weight:700;color:var(--mute);text-decoration:none">‹ Menú</a>
+ <span style="flex-basis:100%;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a href="../" style="font-size:14px;font-weight:700;color:var(--mute);text-decoration:none">‹ Menú</a><button type="button" id="shHome" style="font:700 13px inherit;padding:4px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer">🔗 Compartir el menú principal</button><small id="shOut2" style="color:var(--mute)"></small></span>
  <h1>ビリビリ ⚡<small>Biri-Biri · línea por línea</small></h1>
  <div class="seg jsonly" role="group" aria-label="Escritura del quiz"><button id="sRo" aria-pressed="true">roomaji</button><button id="sKa" aria-pressed="false">かな</button></div>
 </header>
@@ -234,7 +234,7 @@ function drawCan(){
    <p class="lead">Debajo de cada kanji (casilla roja) escribe cómo se lee en roomaji. La kana se completa sola; si algo se lee distinto, como la partícula は (wa), puedes corregirlo.</p>
    <div class="row ed" id="cEd"></div>
    <p class="lead tip">👆 Toca un carácter para ver cómo se escribe.</p><div class="pick" id="pick"></div><button type="button" class="ktog" id="kTog">あ ア Tabla de kana</button><div class="ktab" id="kTab" hidden></div><div id="viewer"></div>
-   <div class="mact"><button class="btn" type="submit">Guardar línea</button>${L?'<button class="btn alt" type="button" id="lDel">🗑 Borrar</button>':''}<button class="btn alt" type="button" id="lDl">📤 Descargar archivo para compartir</button><label class="btn alt" for="lImp">📂 Cargar líneas de un archivo</label><button class="btn" type="button" id="lLink">🔗 Copiar enlace para el grupo</button><input type="file" id="lImp" accept=".html,text/html" hidden></div></form>
+   <div class="mact"><button class="btn" type="submit">Guardar línea</button>${L?'<button class="btn alt" type="button" id="lDel">🗑 Borrar</button>':''}<button class="btn alt" type="button" id="lDl">📤 Descargar archivo para compartir</button><label class="btn alt" for="lImp">📂 Cargar líneas de un archivo</label><button class="btn" type="button" id="lLink">🔗 Copiar enlace de esta canción con mis líneas</button><input type="file" id="lImp" accept=".html,text/html" hidden></div></form>
    <p class="lead" id="lMsg" aria-live="polite"></p></div>`
   :`<div class="lbox"><b>✍️ Línea ${N}</b>${grid||'<div class="blank"></div><div class="blank"></div>'}<p class="lead tip">👆 Toca un carácter para ver cómo se escribe.</p><div class="pick" id="pick"></div><button type="button" class="ktog" id="kTog">あ ア Tabla de kana</button><div class="ktab" id="kTab" hidden></div><div id="viewer"></div></div>`;
  $('ficha').innerHTML=REP?`<h2>🎧 Biri-Biri · Línea ${P}</h2>${box}<p>Esta línea ya la estudiaste: es igual a la <b>línea ${LBL[REP]}</b>.</p><p><button class="btn alt" type="button" id="goOrig">📖 Ver la ficha de la línea ${LBL[REP]}</button></p>`:`<h2>🎧 Biri-Biri · Línea ${P}</h2>
@@ -418,7 +418,17 @@ $('sRo').addEventListener('click',()=>setMode('r'));$('sKa').addEventListener('c
 document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;const can=!$('can').hidden,p=can?$('cPrev'):$('qPrev'),n=can?$('cNext'):$('qNext');
  if(e.key==='ArrowLeft'&&!p.disabled)p.click();else if(e.key==='ArrowRight'&&!n.disabled)n.click()});
 resetQuiz();show(location.hash==='#quiz'?'quiz':'can');
-if(HASHD){unpackLines(location.hash.slice(3)).then(o=>{Object.assign(LINES,o);drawCan()}).catch(()=>{})}
+if(HASHD){unpackLines(location.hash.slice(3)).then(o=>{Object.assign(LINES,o);
+  try{const mine=JSON.parse(localStorage.getItem(LK)||'{}');if(!Object.keys(mine).length&&Object.keys(o).length){localStorage.setItem(LK,JSON.stringify(o));bbNote('✅ Guardé las '+Object.keys(o).length+' líneas en este equipo. Desde ahora también aparecen al abrir la canción desde el menú.')}}catch(e){}
+  drawCan()}).catch(()=>{})}
+else if(!Object.keys(LINES).length)bbNote('Las líneas de la canción no vienen dentro de la página: se guardan en cada celular o computador. Para verlas aquí, abre una vez el enlace con las líneas que se compartió en el grupo (desde este mismo navegador) y quedarán guardadas. También puedes cargarlas con “📂 Cargar líneas de un archivo”.')
+function bbNote(t){let n=document.getElementById('bbNote');if(!n){n=document.createElement('p');n.id='bbNote';n.setAttribute('role','status');n.style.cssText='margin:0 0 14px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:15px';const top=document.querySelector('header.top');top.parentNode.insertBefore(n,top.nextSibling)}n.textContent=t}
 }
+
+function shareHome(out){const url=new URL(document.querySelector('link[rel=home]')?.href||"./",location.href).href.split("#")[0];
+ const msg=t=>{if(out)out.innerHTML=t};
+ if(navigator.share){navigator.share({title:"Aprende japonés con Julito",url}).then(()=>msg("¡Listo!")).catch(()=>{});return}
+ (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>msg("¡Enlace del menú copiado! Pégalo en WhatsApp: "+url)).catch(()=>msg('Copia este enlace: <input readonly style="width:100%" value="'+url+'">'))}
+document.getElementById("shHome")?.addEventListener("click",()=>shareHome(document.getElementById("shOut2")));
 </script>
 </div></body></html>
