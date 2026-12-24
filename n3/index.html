@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocabulario y gramática N3 · lecciones 51 a 54</title>
+<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N3 lecciones 51 a 54: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alentador, de cuaderno de estudio, con un guiño navideño
+   IDEA: el mismo cuaderno 答案用紙 de la sección kanji, ahora con lecciones del nivel N3
+   PICTURE: tarjetas de vocabulario que se dan vuelta al tocarlas; el puntaje final como timbre hanko
+   COLOUR/TYPE: papel washi, tinta sumi, bermellón de timbre y un verde pino; Zen Kaku Gothic New
+   LAYOUT: barra con lecciones, sub-pestañas Vocabulario / Gramática / Quiz, una columna */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#16130f);--paper:light-dark(#fffdf8,#201c17);--ink:light-dark(#1d1b18,#efe9df);--mut:light-dark(#6d675e,#a79f93);--line:light-dark(#e3ddd0,#3a332b);--red:light-dark(#c8102e,#ff5a5f);--redbg:light-dark(#fdecee,#3a1a1d);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e9f6ef,#16301f);--pine:light-dark(#1f5f3f,#7fd1a3)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-block:10px;flex-wrap:wrap}
+.home{font-size:13px;font-weight:700;color:var(--mut);text-decoration:none;white-space:nowrap}.home:hover{color:var(--red)}
+.brand{font-weight:900;font-size:17px}.brand span{color:var(--red)}
+@media(max-width:700px){.brand{display:none}}
+.tabs{display:flex;gap:4px;background:var(--line);padding:4px;border-radius:12px}
+.tabs button{min-height:40px;padding:6px 12px;border:0;border-radius:9px;background:transparent;font-weight:700;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.15)}
+#vtabs{margin:14px 0 0}
+.kt{min-height:40px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);font-weight:800;font-size:14px}
+.kt[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.xmas{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#eef7f0,#16261c);border:1.5px dashed var(--pine);color:var(--pine);font-weight:700;font-size:15px}
+.hero{padding:22px 0 6px}
+.hero .num{margin:0;color:var(--red);font-weight:900;letter-spacing:.04em}
+.hero h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:2px 0 6px;font-weight:900;text-wrap:balance}
+.hero .kj{color:var(--red)}
+.hero p{margin:4px 0;color:var(--mut);max-width:62ch}
+.trom{display:block;font-size:15px;font-weight:700;color:var(--mut);letter-spacing:.02em;margin:2px 0 0}
+.hero h1 .trom{font-size:16px;margin-top:6px}
+.cnt{color:var(--mut);font-size:14px;margin:10px 0}
+.mh{font-size:18px;margin:26px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.jp{display:block;font-weight:700;font-size:18px;line-height:1.5}.jp.big{font-size:24px}
+.ro{display:block;color:var(--mut);font-size:14px;font-style:italic}
+.noro .ro,.noro .ri{display:none!important}
+.ri{color:var(--mut);font-style:italic;font-weight:400}
+.es{display:block}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.vc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);min-height:100px}
+.vc:hover{border-color:var(--ink)}
+.vc .kjw{font-size:14px;color:var(--red);font-weight:700}
+.vc .es{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);width:100%;font-size:15px;visibility:hidden}
+.vc[aria-expanded=true]{border-color:var(--red)}.vc[aria-expanded=true] .es{visibility:visible}
+.gp{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.gh{display:flex;gap:12px;align-items:flex-start}
+.gn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
+.gp h2{margin:0;font-size:21px;line-height:1.3}.gt{margin:0;color:var(--mut);font-weight:700}
+.gp>p{margin:10px 0}
+.ex{list-style:none;margin:0;padding:0}.ex li{padding:10px 8px 10px 12px;border-left:3px solid var(--red);margin:8px 0;background:light-dark(#fbf8f1,#1b1814);border-radius:0 8px 8px 0}
+.ex .es{font-size:15px}
+.next{margin:22px 0 40px;text-align:center}
+.cta{min-height:48px;padding:10px 20px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:900;font-size:16px}
+.prog{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-size:14px;color:var(--mut)}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.qc{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:16px}
+.qs{margin:0 0 8px;font-weight:700}
+.qj{margin:4px 0 12px;padding:10px 12px;background:light-dark(#fbf8f1,#1b1814);border-radius:10px}
+.ops{display:grid;gap:8px}
+.op{text-align:left;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:52px}
+.op:not(:disabled):hover{border-color:var(--ink)}
+.op.right{border-color:var(--ok);background:var(--okbg)}.op.wrong{border-color:var(--red);background:var(--redbg)}
+.op:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px;border-radius:10px}.fb.g{background:var(--okbg)}.fb.b{background:var(--redbg)}
+.fb .cta{margin-top:10px}
+.res{display:flex;gap:18px;align-items:center;margin:22px 0}
+.hanko{flex:none;width:120px;height:120px;border:5px solid var(--red);border-radius:50%;color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);font-weight:900}
+.hanko b{font-size:44px;line-height:1}.hanko small{font-size:16px}
+.res h2{margin:0;font-size:24px}.res p{margin:4px 0;color:var(--mut)}
+.miss{list-style:none;padding:0}.miss li{border-top:1px solid var(--line);padding:12px 0}.miss .ans{color:var(--ok);font-weight:700;margin:6px 0 0}.miss .es{color:var(--mut);font-size:15px}
+.sc{color:var(--mut);margin:0 0 10px}
+.dl{list-style:none;padding:0;margin:16px 0}
+.dl li{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.dl li.b{flex-direction:row-reverse}
+.who{flex:none;width:76px;font-weight:900;font-size:14px;color:var(--red);text-align:center;line-height:1.2}.who small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.dl li.b .who{color:var(--pine)}
+.bub{max-width:80%;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.dl li.a .bub{border-top-left-radius:4px}.dl li.b .bub{border-top-right-radius:4px;background:light-dark(#f1f8f3,#18241c)}
+.dlg .tr{display:none;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:15px;color:var(--mut)}
+.dlg.showes .tr{display:block}
+.dq{margin:12px 0}
+.spk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.novoice{font-size:14px;color:var(--mut);background:var(--redbg);padding:8px 12px;border-radius:10px}
+#dForm{display:flex;gap:8px;margin:12px 0 4px}#dIn{flex:1;min-height:48px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);font-size:20px}
+.hint{color:var(--mut);font-size:14px;margin:4px 0}.fb .kjw{color:var(--red);font-weight:700}
+.miss .kt{float:right}
+@media(max-width:560px){#vtabs{display:grid;grid-template-columns:repeat(3,1fr)}#vtabs button{padding:6px 2px;font-size:12px}}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.stats span{flex:1;min-width:90px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--mut)}.stats b{display:block;font-size:26px;color:var(--ink)}
+.fc .src{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--red)}.fc .qs{font-size:19px}
+.cta.no{background:var(--red)}
+@media(max-width:560px){#ltabs button{padding:6px 6px;font-size:13px}}
+.warm{margin:12px 0;padding:12px 14px;border-radius:12px;border:1.5px solid var(--red);background:var(--redbg)}.warm .cta{display:block;margin-top:8px}
+.pg{margin:10px 0 0}.pg .prog{margin:6px 0}.pgp{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}.pgp span{padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}.pgp span.on{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+#ltabs button.done::after{content:" ✓";color:var(--ok)}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}.secs>div{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.secs b{font-size:18px}.secs small{color:var(--mut)}
+.vers{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.vbtn{text-align:left;padding:14px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);display:flex;flex-direction:column;gap:4px}.vbtn b{font-size:18px}.vbtn span{color:var(--mut);font-size:14px}
+.qc .src{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--red)}.read .jp{font-size:16px}.read .ro{margin-bottom:6px}
+#ltabs{flex-wrap:wrap}
+@media(max-width:560px){#ltabs .kk{display:none}}
+.vh{display:flex;gap:6px;align-items:flex-start;justify-content:space-between;width:100%}.vh .jp{flex:1}
+.sayi,.say{flex:none;width:34px;height:34px;display:grid;place-items:center;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);font-size:15px;line-height:1}
+.bub,.ex li{display:flex;gap:8px;align-items:flex-start}.bt{flex:1}
+.jp,.kjw,.ro{overflow-wrap:anywhere}
+.miss li{display:flow-root}
+.dl li.playing .bub{border-color:var(--red);box-shadow:0 0 0 3px var(--redbg)}.dl li.playing .who{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.dl li.playing .who::before{content:"🗣️ ";}
+.scene{display:block;width:100%;max-width:420px;margin:4px auto 6px;color:var(--ink);background:light-dark(#fbf8f1,#1b1814);border-radius:12px}
+.drf{display:flex;gap:8px;margin:8px 0 4px}.drf input{flex:1;min-width:0;min-height:48px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);font-size:18px}
+.bh{display:flex;gap:8px;align-items:flex-start}.bh .jp{flex:1}.dr .fb .es{margin-top:4px}
+.foot{color:var(--mut);font-size:13px;margin:30px 0 40px;border-top:1px solid var(--line);padding-top:12px}
+/* navidad 2026 */
+:root{--bg:light-dark(#fbf3e4,#0f2018);--paper:light-dark(#fffdf8,#1a3125);--ink:light-dark(#1d1b18,#f3ede1);--mut:light-dark(#4f5a50,#b3bfb2);--line:light-dark(#dccfb6,#35503f);--red:light-dark(#b3122e,#ff6b7d);--redbg:light-dark(#fbe7ea,#3a1a20)}
+.top{border-bottom:3px solid #1d6b45!important}
+.hero h1,.hero .kj{color:light-dark(#b3122e,#ff8a99)}
+.cta{background:#1d6b45!important;color:#fff!important}.cta.no{background:#b3122e!important}
+.gn{background:#1d6b45!important}
+body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#d4a72c;background:linear-gradient(90deg,#b3122e,#1d6b45 50%,#b3122e);}
+</style></head><body>
+<header class="top"><div class="wrap">
+  <a class="home" href="../">‹ Menú</a>
+  <div class="brand">Estudio JLPT <span>·</span> N3</div>
+  <nav class="tabs" id="ltabs" aria-label="Lección"><button data-l="r">🎄 Repaso</button><button data-l="c">🃏 Tarjetas</button><button data-l="x">📝 Examen</button></nav>
+  <button class="kt" id="roBtn" aria-pressed="false">Ocultar rōmaji</button>
+</div></header>
+<div class="wrap">
+  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 51 a 54 del nivel N3, con quizzes.</p>
+  <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="dlg">💬 Diálogo</button><button data-v="dict">🎧 Dictado</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
+  <main id="main"></main>
+</div>
+<script>
+/* nivel N3 */
+const LV="N3",KWS="del N3 (en preparación)";
+const KW=[["家族","かぞく","familia"],["病院","びょういん","hospital"],["会社","かいしゃ","empresa"],["電話","でんわ","teléfono"],["新聞","しんぶん","diario"],["料理","りょうり","cocina"],["旅行","りょこう","viaje"],["写真","しゃしん","foto"],["自転車","じてんしゃ","bicicleta"],["映画","えいが","película"],["試験","しけん","examen"],["質問","しつもん","pregunta"],["意見","いけん","opinión"],["世界","せかい","mundo"],["運動","うんどう","ejercicio"],["音楽","おんがく","música"]];
+const L=[];
+/* Diálogos originales de Julito (no son los del libro): solo vocabulario y gramática de cada lección */
+const DLG={
+1:{t:"En la universidad",jt:"だいがくで",sc:"Primer día de clases. Coni conoce a Ken y a Javiera en el pasillo.",
+ l:[["コニ","はじめまして。コニです。チリから きました。","Mucho gusto. Soy Coni. Vengo de Chile."],
+    ["ケン","はじめまして。ケンです。どうぞ よろしく おねがいします。","Mucho gusto. Soy Ken. Encantado."],
+    ["コニ","ケンさんは がくせいですか。","Ken, ¿eres estudiante?"],
+    ["ケン","はい、がくせいです。チリだいがくの がくせいです。","Sí, soy estudiante. Soy estudiante de la Universidad de Chile."],
+    ["コニ","わたしも チリだいがくの がくせいです。","Yo también soy estudiante de la Universidad de Chile."],
+    ["ケン","あ、そうですか。こちらは ハビエラさんです。","¡Ah, ya veo! Te presento a Javiera."],
+    ["ハビエラ","はじめまして。ハビエラです。","Mucho gusto. Soy Javiera."],
+    ["コニ","しつれいですが、ハビエラさんも がくせいですか。","Disculpa, ¿Javiera también es estudiante?"],
+    ["ハビエラ","いいえ、がくせいじゃ ありません。だいがくの せんせいです。","No, no soy estudiante. Soy profesora de la universidad."]],
+ q:[["¿De dónde viene Coni?",["De Chile","De Japón","De Brasil","De Alemania"],"チリから きました: viene de Chile."],
+    ["¿Qué es Ken?",["Estudiante de la Universidad de Chile","Profesor de la universidad","Médico","Ingeniero"],"チリだいがくの がくせいです."],
+    ["¿Qué es Javiera?",["Profesora de la universidad","Estudiante","Empleada de banco","Investigadora"],"がくせいじゃ ありません。だいがくの せんせいです."]]},
+2:{t:"Un recuerdo de Chile",jt:"チリの おみやげ",sc:"Matías acaba de llegar a una oficina en Japón y le lleva un regalo a la señora Tanaka.",
+ l:[["マティアス","あのう、マティアスです。これから おせわに なります。","Eh... soy Matías. Desde ahora cuento con su ayuda."],
+    ["たなか","たなかです。こちらこそ よろしく。","Soy Tanaka. El gusto es mío."],
+    ["マティアス","これ、どうぞ。","Esto, aquí tiene."],
+    ["たなか","えっ、なんですか。","¿Eh? ¿Qué es?"],
+    ["マティアス","チョコレートです。チリの おみやげです。","Es chocolate. Es un recuerdo de Chile."],
+    ["たなか","どうも ありがとう ございます。","Muchas gracias."],
+    ["たなか","あ、その かばんは マティアスさんのですか。","Ah, ¿esa mochila es tuya, Matías?"],
+    ["マティアス","いいえ、ちがいます。わたしのじゃ ありません。","No, no es mía."],
+    ["たなか","そうですか。じゃ、だれのですか。","Ya veo. Entonces, ¿de quién es?"],
+    ["マティアス","ケンさんのです。","Es de Ken."]],
+ q:[["¿Qué le regala Matías a la señora Tanaka?",["Chocolate","Café","Un libro","Un reloj"],"チョコレートです。チリの おみやげです."],
+    ["¿De quién es la mochila?",["De Ken","De Matías","De la señora Tanaka","No se sabe"],"ケンさんのです."],
+    ["¿Qué quiere decir Matías con 'これから おせわに なります'?",["Desde ahora cuento con su ayuda","Mucho gusto, soy Matías","Muchas gracias","¿Qué es esto?"],"Es lo que se dice al empezar en un lugar nuevo."]]},
+3:{t:"En la tienda",jt:"デパートで",sc:"Benja está en una tienda grande en Tokio y busca un regalo.",
+ l:[["てんいん","いらっしゃいませ。","Bienvenido."],
+    ["ベンハ","すみません、ワインうりばは どこですか。","Disculpe, ¿dónde está la sección de vinos?"],
+    ["てんいん","ちかいっかいです。","En el primer subterráneo."],
+    ["ベンハ","どうも。","Gracias."],
+    ["ベンハ","すみません、その ワインを みせて ください。","Disculpe, muéstreme ese vino, por favor."],
+    ["てんいん","はい、どうぞ。","Sí, aquí tiene."],
+    ["ベンハ","これは どこの ワインですか。","¿De dónde es este vino?"],
+    ["てんいん","チリの ワインです。","Es vino chileno."],
+    ["ベンハ","いくらですか。","¿Cuánto cuesta?"],
+    ["てんいん","さんぜん はっぴゃく えんです。","Cuesta 3.800 yenes."],
+    ["ベンハ","じゃ、これを ください。","Entonces, deme este."]],
+ q:[["¿En qué piso está la sección de vinos?",["En el primer subterráneo","En el tercer piso","En el primer piso","No lo dice"],"ちかいっかい: subterráneo (ちか) + piso 1 (いっかい)."],
+    ["¿De dónde es el vino?",["De Chile","De Japón","De Alemania","De Brasil"],"チリの ワインです."],
+    ["¿Cuánto cuesta el vino?",["3.800 yenes","8.300 yenes","3.600 yenes","38.000 yenes"],"さんぜん (3.000) はっぴゃく (800) えん."]]}
+};
+/* --- mazo de tarjetas de repaso (compartido por las páginas, guardado en este equipo) --- */
+const DECK={k:"jcards",
+  all(){try{return JSON.parse(localStorage.getItem(this.k))||{}}catch(e){return {}}},
+  save(d){try{localStorage.setItem(this.k,JSON.stringify(d))}catch(e){}},
+  txt(h){const d=document.createElement("div");d.innerHTML=String(h??"");return d.textContent.trim()},
+  add(id,c,good){const d=this.all(),now=Date.now();let x=d[id];
+    if(!x){if(good&&!c.keepGood)return;x=d[id]={f:this.txt(c.f),b:this.txt(c.b),say:c.say||"",src:c.src,box:good?1:0,due:good?now+864e5:now,miss:0,seen:0,t:now}}
+    else{x.f=this.txt(c.f);x.b=this.txt(c.b);x.say=c.say||x.say}
+    if(!good){x.miss++;x.box=0;x.due=now}
+    this.save(d)}};
+/* --- voz japonesa: pensado para iPhone (Safari) y Android (Chrome) --- */
+const JV={v:null,list:[],
+  best(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices();if(vs.length)this.list=vs;const ja=this.list.filter(v=>/^ja/i.test(v.lang)||/japan|日本/i.test(v.name)),sc=v=>(/natural|neural|online|premium|enhanced|mejorad|siri|google/i.test(v.name)?10:0)+(/nanami|keita|kyoko|otoya|o-ren|hattori/i.test(v.name)?3:0);this.v=ja.sort((a,b)=>sc(b)-sc(a))[0]||null;return this.v},
+  toast(m){let t=document.getElementById("jvToast");if(!t){t=document.createElement("div");t.id="jvToast";t.setAttribute("role","status");t.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:99;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:12px;background:#1d1b18;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.3)";document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(this._tt);this._tt=setTimeout(()=>t.hidden=true,7000)},
+  help:"No se escuchó nada. Revisa: 1) que el celular no esté en silencio y tenga volumen; 2) que abras la página en Safari o Chrome, no dentro de WhatsApp o Instagram; 3) que tengas una voz japonesa instalada (en iPhone: Ajustes › Accesibilidad › Contenido leído › Voces › Japonés).",
+  say(texts,rate,onfail){
+    if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance){this.toast("Este navegador no puede leer en voz alta. Abre la página en Safari o Chrome.");onfail&&onfail("sin soporte");return}
+    const s=speechSynthesis;texts=[].concat(texts).map(x=>String(x).replace(/[＿～]/g,"").trim()).filter(Boolean);if(!texts.length)return;
+    try{if(s.speaking||s.pending)s.cancel();s.resume()}catch(e){}
+    const v=this.best();let started=false;this._q=[];
+    texts.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(v)u.voice=v;u.rate=rate||.9;u.volume=1;u.pitch=1;
+      u.onstart=()=>{started=true};u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled"){this.toast("No sonó ("+e.error+"). "+this.help);onfail&&onfail(e.error)}};
+      this._q.push(u);s.speak(u)});
+    clearTimeout(this._ck);this._ck=setTimeout(()=>{if(!started&&!s.speaking){this.toast(this.help);onfail&&onfail("no empezó")}},2500);
+  }};
+if("speechSynthesis" in window){JV.best();try{speechSynthesis.addEventListener("voiceschanged",()=>JV.best())}catch(e){speechSynthesis.onvoiceschanged=()=>JV.best()}}
+/* diálogo: una línea a la vez, con pausa, y otra voz o tono para cada personaje */
+JV.jaList=function(){this.best();const sc=v=>(/natural|neural|online|premium|enhanced|mejorad|siri|google/i.test(v.name)?10:0)+(/nanami|keita|kyoko|otoya|o-ren|hattori/i.test(v.name)?3:0);return this.list.filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a))};
+JV.dialog=function(lines,onLine,onDone){
+  if(!("speechSynthesis" in window)){this.toast("Este navegador no puede leer en voz alta. Abre la página en Safari o Chrome.");return}
+  const s=speechSynthesis;try{if(s.speaking||s.pending)s.cancel();s.resume()}catch(e){}
+  const vs=this.jaList(),who=[...new Set(lines.map(l=>l[0]))],run=this._run=Symbol();let i=0,started=false;
+  const style=w=>{const k=who.indexOf(w);if(vs.length>=2)return{voice:vs[k%vs.length],pitch:1,rate:.9};return{voice:vs[0]||null,pitch:[1,1.4,.8][k%3],rate:[.9,.85,.95][k%3]}};
+  const next=()=>{if(this._run!==run)return;if(i>=lines.length){onLine(-1);onDone&&onDone();return}
+    const [w,t]=lines[i],st=style(w),u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(st.voice)u.voice=st.voice;u.pitch=st.pitch;u.rate=st.rate;u.volume=1;
+    let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(g);i++;setTimeout(next,1300)};
+    u.onstart=()=>{started=true};u.onend=fin;u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")fin()};
+    const g=setTimeout(fin,Math.max(3000,t.length*330));onLine(i);this._q=[u];s.speak(u)};
+  next();
+  setTimeout(()=>{if(this._run===run&&!started&&!s.speaking)this.toast(this.help)},2500);
+};
+JV.stop=function(){this._run=null;try{speechSynthesis.cancel()}catch(e){}};
+/* --- voz japonesa del navegador (sin archivos) --- */
+const TTS={ok:"speechSynthesis" in window,
+  pick(){JV.best();document.querySelectorAll(".novoice").forEach(n=>n.hidden=!this.ok||!!JV.v||!JV.list.length)},
+  say(t,slow){JV.say(t,slow?.6:.9)},
+  seq(ts){JV.say(ts,.9)}};
+if(TTS.ok){try{speechSynthesis.addEventListener("voiceschanged",()=>TTS.pick())}catch(e){}}
+const NOVOICE=`<p class="cnt">🔊 Usa la voz japonesa más natural que tenga tu equipo. Si suena muy robótica: en iPhone, Ajustes › Accesibilidad › Contenido leído › Voces › Japonés, y descarga Kyoko u Otoya (mejorada o premium); en Android, Ajustes › Texto a voz › Google, y descarga japonés; en Edge, las voces “Online (Natural)” suenan muy bien.</p><p class="novoice" hidden>🔇 Este equipo no tiene voz japonesa instalada, así que puede sonar raro o no sonar. En el celular: Ajustes › Accesibilidad › Contenido leído (iPhone) o Ajustes › Texto a voz (Android), y agrega japonés.</p>`;
+
+/* --- dictado --- */
+const toH=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const VOW={a:"あ",i:"い",u:"う",e:"え",o:"う"};
+function longV(h){let r="";for(const c of h){if(c==="ー"){const v=(rw(r.slice(-1))||"").slice(-1);r+=VOW[v]||""}else r+=c}return r}
+const clean=s=>s.normalize("NFKC").replace(/[\s、。？！?!.,・'’~～\-]/g,"").toLowerCase();
+const deMac=s=>s.replace(/ā/g,"aa").replace(/ī/g,"ii").replace(/ū/g,"uu").replace(/ē/g,"ee").replace(/ō/g,"ou");
+function dictOk(ans,inp){
+  const a=clean(ans),x=clean(inp);if(!x)return false;
+  const ka=[toH(a),longV(toH(a)),toH(a).replace(/ー/g,"")];
+  const xk=toH(x);if(ka.includes(xk)||ka.includes(longV(xk)))return true;
+  const nm=r=>{r=clean(deMac(r));return[r,r.replace(/ou/g,"oo"),r.replace(/([aeiu])\1/g,"$1").replace(/ou/g,"o")]};
+  const rs=[...nm(ro(ans)),...nm(rw(toH(a)))];
+  const xs=/[\u3040-\u30ff]/.test(x)?[rw(xk)]:[x];
+  return xs.some(y=>nm(y).some(z=>rs.includes(z)));
+}
+function dictItems(Ls){
+  const ws=[];Ls.voc.forEach(([g,list])=>{list.forEach(w=>{if(!/[～（(]/.test(w[0])&&w[0].length>=2)ws.push({j:w[0],kj:w[1],es:w[2],ex:g==="Expresiones"})})});
+  const sent=[];Ls.gram.forEach(g=>g.ex.forEach(([j,e])=>{const c=j.replace(/[、。？！\s]/g,"");if(c.length<=14&&!/[一-龯]/.test(j))sent.push({j,es:e,s:1})}));
+  ws.filter(w=>w.ex&&w.j.length<=12).forEach(w=>sent.push(w));
+  const nS=Math.min(3+Ls.n,sent.length,7);
+  const words=shuf(ws.filter(w=>!w.ex&&!/ /.test(w.j))).slice(0,10-nS),phr=shuf(sent).slice(0,nS);
+  return shuf([...words,...phr]);
+}
+let DQ=null;
+function startDict(){const Ls=LN(cur.l);DQ={items:dictItems(Ls),i:0,ok:0,miss:[],tries:0};drawDict()}
+function drawDict(){
+  const z=$("dict"),it=DQ.items[DQ.i],N=DQ.items.length;
+  z.innerHTML=`<div class="prog"><span>${DQ.i+1} / ${N}</span><span class="bar"><i style="width:${DQ.i/N*100}%"></i></span><span>✔ ${DQ.ok}</span></div>
+  <div class="qc"><p class="qs">Escucha y escribe lo que oyes${it.s||it.ex?" (es una frase)":" (es una palabra)"}. Vale en hiragana, katakana o rōmaji.</p>
+  <div class="spk"><button class="cta" id="dPlay">🔊 Escuchar</button><button class="kt" id="dSlow">🐢 Más lento</button></div>
+  <form id="dForm" autocomplete="off"><input id="dIn" lang="ja" placeholder="かなで かいて ください" aria-label="Lo que escuchaste" autocapitalize="off" spellcheck="false"><button class="cta" id="dChk">Revisar</button></form>
+  <p class="hint">Pista: ${esc(it.es)}</p><div id="dFb" class="fb" hidden></div></div>${NOVOICE}`;
+  $("dPlay").onclick=()=>TTS.say(it.j);$("dSlow").onclick=()=>TTS.say(it.j,true);
+  $("dForm").onsubmit=e=>{e.preventDefault();checkDict()};TTS.pick();
+}
+function checkDict(){
+  const it=DQ.items[DQ.i],v=$("dIn").value,good=dictOk(it.j,v),fb=$("dFb");
+  if(!v.trim())return;
+  DQ.tries++;fb.hidden=false;fb.className="fb "+(good?"g":"b");
+  if(good||DQ.tries>=2){
+    if(good&&DQ.tries===1)DQ.ok++;if(!good||DQ.tries>1)DQ.miss.push(it);
+    DECK.add("d:"+it.j,{f:"🎧 Escucha y escribe. Pista: "+it.es,b:it.j+(it.kj?" "+it.kj:"")+" · "+ro(it.j)+" · "+it.es,say:it.j,src:"Dictado lección "+cur.l,keepGood:1},good&&DQ.tries===1);
+    $("dIn").disabled=true;$("dChk").disabled=true;
+    fb.innerHTML=`<b>${good?"せいかい！ ¡Correcto!":"ざんねん… Era:"}</b>${JP(it.j)}${it.kj?`<span class="kjw" lang="ja">${esc(it.kj)}</span>`:""}<span class="es">${esc(it.es)}</span><div><button class="cta" id="dNx">${DQ.i+1<DQ.items.length?"Siguiente ›":"Ver mi puntaje ›"}</button></div>`;
+    $("dNx").onclick=()=>{DQ.i++;DQ.tries=0;DQ.i<DQ.items.length?drawDict():doneDict()};$("dNx").focus();
+  }else{fb.innerHTML=`<b>Casi.</b> Escúchala otra vez (prueba 🐢) e inténtalo de nuevo.`;$("dIn").select()}
+}
+function doneDict(){
+  const N=DQ.items.length;markProg(cur.l,"dict",Math.round(DQ.ok/N*100));
+  $("dict").innerHTML=`<div class="res"><div class="hanko"><b>${DQ.ok}</b><small>/ ${N}</small></div><div><h2>${DQ.ok===N?"かんぺき！ Perfecto.":DQ.ok>=N*.7?"すごい！ Muy bien.":"がんばって！ Una vuelta más."}</h2><p>Correctas al primer intento</p></div></div>
+  ${DQ.miss.length?`<h2 class="mh">Para repasar</h2><ul class="miss">`+DQ.miss.map(it=>`<li><button class="kt" data-say="${esc(it.j)}">🔊</button> ${JP(it.j)}<span class="es">${esc(it.es)}</span></li>`).join("")+`</ul>`:""}
+  <div class="next spk" style="justify-content:center">${DQ.miss.length?`<button class="cta no" data-mis="Dictado lección ${cur.l}">🃏 Repasar mis errores</button>`:""}<button class="cta" id="dAgain">Otro dictado ↻</button></div>`;
+  $("dAgain").onclick=()=>{startDict();window.scrollTo({top:0})};
+}
+const IV=[0,1,3,7,14,30];
+let FC={f:"",lim:0,n:0,back:null};
+function cardsView(){
+  const d=DECK.all(),now=Date.now(),ids=Object.keys(d);
+  if(FC.lim&&FC.n>=FC.lim){$("main").innerHTML=`<div class="hero"><h1>🔥 Calentamiento listo<small class="trom">junbi undō</small></h1><p>Repasaste ${FC.n} tarjetas. Ahora sí, a la lección.</p></div><div class="next"><button class="cta" data-v2="voc" data-l="${FC.back}">Ir a la lección ${FC.back} ›</button></div>`;return}
+  const due=ids.filter(i=>d[i].due<=now&&(!FC.f||d[i].src===FC.f)).sort((a,b)=>d[b].miss-d[a].miss||d[a].due-d[b].due);
+  const top=ids.filter(i=>d[i].miss>0).sort((a,b)=>d[b].miss-d[a].miss).slice(0,5);
+  const z=$("main");
+  let h=`<div class="hero"><h1>🃏 Tarjetas de repaso <span class="kj" lang="ja">ふくしゅうカード</span><small class="trom">fukushū kādo</small></h1>${FC.f?`<p class="xmas">Repasando tus errores de: <b>${esc(FC.f)}</b> · <button class="kt" id="fcAll">Ver todo el mazo</button></p>`:""}${FC.lim?`<p class="xmas">🔥 Calentamiento: tarjeta ${FC.n+1} de ${FC.lim}</p>`:""}<p>Se arman solas con lo que fallas en el dictado, los quizzes de las lecciones y los quizzes de kanji. Lo que más fallas vuelve más seguido; lo que ya sabes se va espaciando. Se guardan en este celular o computador.</p></div>`;
+  if(!ids.length){z.innerHTML=h+`<div class="qc"><p class="qs">Todavía no hay tarjetas.</p><p>Haz un <button class="kt" data-l="1" data-v2="dict">🎧 dictado</button> o un quiz, y lo que falles aparecerá aquí.</p></div>`;return}
+  h+=`<div class="stats"><span><b>${due.length}</b> para hoy</span><span><b>${ids.length}</b> en el mazo</span><span><b>${ids.filter(i=>d[i].box>=3).length}</b> ya dominadas</span></div>`;
+  if(due.length){const c=d[due[0]];
+    h+=`<div class="qc fc"><p class="src">${esc(c.src)}${c.miss?` · fallada ${c.miss} ${c.miss===1?"vez":"veces"}`:""}</p><p class="qs">${RI(c.f)}</p>${c.say?`<button class="cta" data-say="${esc(c.say)}">🔊 Escuchar</button>`:""}
+    <div id="fcBack" hidden><div class="fb g">${RI(c.b)}</div><p class="cnt">¿Te la sabías?</p><div class="spk"><button class="cta no" data-fc="0" data-id="${esc(due[0])}">✗ No me la sabía</button><button class="cta" data-fc="1" data-id="${esc(due[0])}">✓ Me la sabía</button></div></div>
+    <div class="next" id="fcShowW"><button class="cta" id="fcShow">Ver la respuesta</button></div></div>`;
+  }else{const nx=Math.min(...ids.map(i=>d[i].due));h+=`<div class="qc"><p class="qs">🎉 ¡Listo por hoy!</p><p>La próxima tarjeta vuelve ${new Date(nx).toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})}.</p></div>`}
+  if(top.length)h+=`<h2 class="mh">Las que más fallas</h2><ul class="miss">`+top.map(i=>`<li>${d[i].say?`<button class="kt" data-say="${esc(d[i].say)}">🔊</button>`:""}<p class="qs">${RI(d[i].f)}</p><p class="ans">${RI(d[i].b)}</p><p class="es">${esc(d[i].src)} · fallada ${d[i].miss} ${d[i].miss===1?"vez":"veces"}</p></li>`).join("")+`</ul>`;
+  h+=`<div class="next"><button class="kt" id="fcReset">Borrar todas las tarjetas</button></div>`;
+  z.innerHTML=h;
+}
+function fcAnswer(id,good){const d=DECK.all(),c=d[id];if(!c)return;const now=Date.now();c.seen++;
+  if(good){c.box=Math.min(c.box+1,IV.length-1);c.due=now+IV[c.box]*864e5}else{c.miss++;c.box=0;c.due=now+6e5}
+  DECK.save(d);FC.n++;cardsView();window.scrollTo({top:0})}
+
+function warmup(l){const d=DECK.all(),now=Date.now(),n=Object.keys(d).filter(i=>d[i].due<=now).length;if(!n)return "";
+  return `<div class="warm"><b>🔥 Calentamiento</b> · tienes ${n} ${n===1?"tarjeta pendiente":"tarjetas pendientes"} de lo que fallaste antes. <button class="cta" data-warm="${l}">Repasar ${Math.min(3,n)} antes de empezar</button></div>`}
+/* --- avance por lección (en este equipo) --- */
+const PARTS=[["voc","Vocabulario"],["gram","Gramática"],["dlg","Diálogo"],["dict","Dictado"],["draw","Dibujos"],["quiz","Quiz"]];
+function getProg(n){return store.get("prog"+n,{})}
+function progN(n){const p=getProg(n);return PARTS.filter(([k])=>p[k]!=null).length}
+function markProg(n,k,v){if(typeof n!=="number")return;const p=getProg(n);p[k]=Math.max(p[k]??-1,v);store.set("prog"+n,p);renderTabs()}
+function progBar(n){const p=getProg(n),c=progN(n);
+  return `<div class="pg"><div class="prog"><span>Tu avance: ${c} de ${PARTS.length}</span><span class="bar"><i style="width:${c/PARTS.length*100}%"></i></span></div><div class="pgp">${PARTS.map(([k,t])=>`<span class="${p[k]!=null?"on":""}">${p[k]!=null?"✓":"○"} ${t}${(k==="quiz"||k==="dict")&&p[k]!=null?` ${p[k]}%`:""}</span>`).join("")}</div></div>`}
+/* --- examen tipo JLPT (práctica propia, preguntas originales armadas con lo visto) --- */
+
+function rng(seed){let x=seed*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280}}
+function sshuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick4(pool,ans,key,r){return [ans,...sshuf(pool.filter(x=>x[key]!==ans[key]),r).slice(0,3)]}
+function examQs(v){
+  const r=rng(v*7919),qs=[];
+  const voc=[];L.forEach(Ls=>Ls.voc.forEach(([g,ws])=>{if(g!=="Expresiones")ws.forEach(w=>{if(!/[～]/.test(w[0]))voc.push({k:w[0],kj:w[1],es:w[2],l:Ls.n})})}));
+  /* 文字・語彙 */
+  sshuf(KW,r).slice(0,5).forEach(w=>{const o=pick4(KW,w,1,r);qs.push({sec:"moji",s:"¿Cómo se lee la palabra subrayada?",j:w[0],o:o.map(x=>x[1]),jo:1,e:`${w[0]} se lee ${w[1]} (${ro(w[1])}) = ${w[2]}.`})});
+  sshuf(voc.filter(x=>x.kj&&!/[a-zA-Z]/.test(x.kj)),r).slice(0,3).forEach(w=>{const pool=voc.filter(x=>x.kj&&x.kj!==w.kj);const o=[w.kj,...sshuf(pool,r).slice(0,3).map(x=>x.kj)];qs.push({sec:"moji",s:"¿Cómo se escribe con kanji?",j:w.k,o,jo:1,e:`${w.k} = ${w.kj} (${w.es}).`})});
+  sshuf(voc,r).slice(0,4).forEach(w=>{const o=pick4(voc,w,"es",r);qs.push({sec:"moji",s:"¿Qué significa?",j:w.k,o:o.map(x=>x.es),e:`${w.k} = ${w.es}.`})});
+  /* 文法・読解 */
+  const gram=[];L.forEach(Ls=>Ls.quiz.forEach(q=>gram.push(q)));
+  sshuf(gram,r).slice(0,8).forEach(q=>qs.push({...q,sec:"bunpo"}));
+  const dk=Object.keys(DLG);const D=DLG[dk[Math.floor(r()*dk.length)]];const lines=D.l.map(([who,j])=>`${who}：${j}`).join("\n");
+  D.q.forEach(q=>qs.push({sec:"bunpo",s:"Lee la conversación y responde: "+q[0],read:lines,o:q[1],e:q[2]}));
+  /* 聴解 */
+  const ex=[];L.forEach(Ls=>Ls.gram.forEach(g=>g.ex.forEach(x=>ex.push({j:x[0],es:x[1]}))));
+  sshuf(ex,r).slice(0,4).forEach(x=>{const o=pick4(ex,x,"es",r);qs.push({sec:"chokai",s:"Escucha y elige qué significa.",say:x.j,o:o.map(y=>y.es),e:`Se escuchó: ${x.j} (${ro(x.j)}).`})});
+  sshuf(voc,r).slice(0,3).forEach(w=>{const o=pick4(voc,w,"es",r);qs.push({sec:"chokai",s:"Escucha la palabra y elige su significado.",say:w.k,o:o.map(x=>x.es),e:`Se escuchó: ${w.k} (${ro(w.k)}) = ${w.es}.`})});
+  return qs;
+}
+const SECN={moji:["文字・語彙","もじ・ごい · moji goi","Vocabulario y escritura"],bunpo:["文法・読解","ぶんぽう・どっかい · bunpō dokkai","Gramática y lectura"],chokai:["聴解","ちょうかい · chōkai","Comprensión auditiva"]};
+function examHome(){
+  const res=store.get(LV==="N5"?"exam":"exam"+LV,{});
+  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 51 a 54 y kanji de las semanas ${KWS}. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
+  <div class="secs">${Object.values(SECN).map(([j,r,e])=>`<div><b lang="ja">${j}</b><small>${r}</small><span>${e}</span></div>`).join("")}</div>
+  <h2 class="mh">Elige una versión</h2><div class="vers">${Array.from({length:10},(_,i)=>i+1).map(v=>`<button class="vbtn" data-exam="${v}"><b>Versión ${v}</b><span>${res[v]!=null?`Tu mejor puntaje: ${res[v]}%`:"Sin hacer todavía"}</span></button>`).join("")}</div>
+  <p class="cnt">Para esta práctica cuenta como aprobado sacar 60% o más en total y al menos 40% en cada parte. El JLPT real tiene sus propios puntajes mínimos.</p>${NOVOICE}`;
+  TTS.pick();
+}
+function startExam(v){Q={l:"x",v,qs:examQs(v).map(q=>({...q,ord:shuf(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ok:0,miss:[],sec:{}};$("main").innerHTML=`<div class="hero"><p class="num">${LV} · Versión ${v}</p><h1>📝 Examen tipo JLPT ${LV}<small class="trom">mogi shiken</small></h1></div><div id="quiz"></div>`;drawQ();window.scrollTo({top:0})}
+function examDone(){
+  const S={};Q.qs.forEach(q=>{S[q.sec]=S[q.sec]||{n:0,ok:0};S[q.sec].n++;if(q.got)S[q.sec].ok++});
+  const N=Q.qs.length,p=Math.round(Q.ok/N*100),pass=p>=60&&Object.values(S).every(x=>x.ok/x.n>=.4);
+  const res=store.get(LV==="N5"?"exam":"exam"+LV,{});if(res[Q.v]==null||p>res[Q.v]){res[Q.v]=p;store.set(LV==="N5"?"exam":"exam"+LV,res)}
+  $("quiz").innerHTML=`<div class="res"><div class="hanko"><b>${p}%</b><small>${Q.ok}/${N}</small></div><div><h2>${pass?"ごうかく！ Aprobado":"もう すこし！ Te falta poco"}</h2><p>Versión ${Q.v}</p></div></div>
+  <div class="secs">${Object.entries(S).map(([k,x])=>`<div><b lang="ja">${SECN[k][0]}</b><small>${SECN[k][2]}</small><span class="bar"><i style="width:${x.ok/x.n*100}%"></i></span><span>${x.ok} / ${x.n}</span></div>`).join("")}</div>
+  ${Q.miss.length?`<h2 class="mh">Para repasar</h2><ul class="miss">`+Q.miss.map(q=>`<li><p class="qs">${RI(q.s)}</p>${q.j?JP(q.j):""}${q.say?`<button class="kt" data-say="${esc(q.say)}">🔊</button> `+JP(q.say):""}<p class="ans">Respuesta: ${q.jo?JP(q.o[0]):esc(q.o[0])}</p><p class="es">${RI(q.e)}</p></li>`).join("")+`</ul>`:""}
+  <div class="next spk" style="justify-content:center">${Q.miss.length?`<button class="cta no" data-mis="Examen ${LV} versión ${Q.v}">🃏 Repasar mis errores</button>`:""}<button class="cta" data-l="x">Elegir otra versión</button></div>`;
+}
+/* --- Describe el dibujo: escenas propias en SVG; cada uno escribe la frase --- */
+const DRAW={
+1:[
+ {s:[["bld",222,40,"だいがく"],["e",96,120,64,"🧑‍🎓"],["tag",96,150,"ケン"]],ans:["ケンさんは がくせいです。","ケンさんは だいがくの がくせいです。"],es:"Ken es estudiante.",h:"¿Qué es Ken?"},
+ {s:[["bld",222,40,"びょういん"],["e",96,120,64,"🧑‍⚕️"],["tag",96,150,"ディエゴ"]],ans:["ディエゴさんは いしゃです。","ディエゴさんは びょういんの いしゃです。"],es:"Diego es médico.",h:"¿Qué es Diego?"},
+ {s:[["e",100,112,64,"🙋‍♀️"],["tag",100,150,"パウラ"],["flag",225,90]],ans:["パウラさんは チリじんです。","パウラさんは チリから きました。"],es:"Paula es chilena.",h:"¿De dónde es Paula?"},
+ {s:[["e",80,112,58,"🧑‍🎓"],["tag",80,150,"カタ"],["e",240,112,58,"🧑‍🎓"],["tag",240,150,"わたし"],["t",160,95,"＋",28]],ans:["わたしも がくせいです。","カタさんは がくせいです。わたしも がくせいです。"],es:"Yo también soy estudiante.",h:"Ella es estudiante. ¿Y tú?"},
+ {s:[["e",90,112,64,"🧑‍🏫"],["tag",90,150,"フラン"],["e",232,92,46,"🧑‍⚕️"],["x",232,80]],ans:["フランさんは いしゃじゃ ありません。","フランさんは いしゃでは ありません。","フランさんは いしゃじゃ ありません。せんせいです。","フランさんは いしゃでは ありません。せんせいです。"],es:"Fran no es médica.",h:"¿Fran es médica?"},
+ {s:[["e",110,118,64,"🧒"],["tag",110,152,"ベンハ"],["t",235,108,"9さい",34]],ans:["ベンハくんは きゅうさいです。","ベンハくんは 9さいです。"],es:"Benja tiene nueve años.",h:"¿Cuántos años tiene Benja?"}],
+2:[
+ {s:[["p",70,"わたし"],["e",130,108,48,"📖"],["near",130]],ans:["これは ほんです。"],es:"Esto es un libro.",h:"Lo tienes tú en la mano."},
+ {s:[["p",70,"わたし"],["p",250,"あなた"],["e",200,108,44,"☂️"],["near",200]],ans:["それは かさです。"],es:"Eso es un paraguas.",h:"Lo tiene la otra persona."},
+ {s:[["p",50,"わたし"],["p",130,"あなた"],["e",270,70,40,"🚗"],["far",270]],ans:["あれは くるまです。"],es:"Aquello es un auto.",h:"Está lejos de los dos."},
+ {s:[["p",70,"わたし"],["e",140,108,48,"🎒"],["tag",175,150,"カタ"]],ans:["これは カタさんの かばんです。","カタさんの かばんです。"],es:"Esta es la mochila de Cata.",h:"¿De quién es la mochila?"},
+ {s:[["p",70,"わたし"],["book",150,72,"にほんご"],["near",150]],ans:["これは にほんごの ほんです。"],es:"Este es un libro de japonés.",h:"¿Libro de qué?"},
+ {s:[["p",70,"わたし"],["e",140,108,44,"⌚"],["tag",185,150,"わたし"]],ans:["この とけいは わたしのです。","これは わたしの とけいです。"],es:"Este reloj es mío.",h:"Di que es tuyo."}],
+3:[
+ {s:[["p",60,"わたし"],["sign",250,40,"🚻","トイレ"],["far",250]],ans:["トイレは あそこです。","おてあらいは あそこです。"],es:"El baño está allá.",h:"¿Dónde está el baño?"},
+ {s:[["p",70,"わたし"],["sign",190,30,"🏫","きょうしつ"],["herebox"]],ans:["ここは きょうしつです。"],es:"Aquí es la sala de clases.",h:"¿Qué es aquí?"},
+ {s:[["e",120,110,64,"🍷"],["flag",225,90]],ans:["これは チリの ワインです。","チリの ワインです。"],es:"Este es vino chileno.",h:"¿De dónde es el vino?"},
+ {s:[["e",120,110,64,"👔"],["price",235,96,"3,000えん"]],ans:["この ネクタイは さんぜんえんです。","この ネクタイは 3000えんです。","この ネクタイは さんぜん えんです。","ネクタイは さんぜんえんです。"],es:"Esta corbata cuesta 3.000 yenes.",h:"¿Cuánto cuesta la corbata?"},
+ {s:[["floors"],["e",232,62,36,"👟"]],ans:["くつ うりばは さんがいです。","くつうりばは さんがいです。","くつは さんがいです。"],es:"La sección de zapatos está en el tercer piso.",h:"¿En qué piso están los zapatos?"},
+ {s:[["p",60,"てんいん"],["e",250,90,54,"🛗"],["t",250,140,"エレベーター",13],["far",250]],ans:["エレベーターは あちらです。","エレベーターは あそこです。"],es:"El ascensor está por allá.",h:"Responde con cortesía: ¿dónde está el ascensor?"}]
+};
+const KRUN=/[\u3040-\u30ff][\u3040-\u30ffー～・ 　、。？]*/g;
+function svgRo(x,y,txt,fill){txt=String(txt);if(!/[\u3040-\u30ff]/.test(txt))return "";const r=txt.replace(KRUN,m=>ro(m.replace(/？/g,"").trim())+(/？/.test(m)?"?":"")+" ").replace(/\s+/g," ").trim();return `<text class="ri" x="${x}" y="${y}" font-size="11" text-anchor="middle" font-style="italic" fill="${fill||"currentColor"}" opacity=".8">${esc(r)}</text>`}
+function drawSVG(parts){
+  const E=[];
+  parts.forEach(p=>{const [k]=p;
+    if(k==="e")E.push(`<text x="${p[1]}" y="${p[2]}" font-size="${p[3]}" text-anchor="middle">${p[4]}</text>`);
+    else if(k==="t")E.push(`<text x="${p[1]}" y="${p[2]}" font-size="${p[4]||16}" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>${svgRo(p[1],p[2]+Math.round((p[4]||16)*.55)+9,p[3])}`);
+    else if(k==="tag")E.push(`<g><rect x="${p[1]-34}" y="${p[2]}" width="68" height="22" rx="11" fill="#c8102e"/><text x="${p[1]}" y="${p[2]+16}" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text>${svgRo(p[1],p[2]+35,p[3])}</g>`);
+    else if(k==="bld")E.push(`<g><rect x="${p[1]-52}" y="${p[2]}" width="104" height="110" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${p[1]-60} ${p[2]} L${p[1]} ${p[2]-24} L${p[1]+60} ${p[2]}Z" fill="none" stroke="currentColor" stroke-width="2"/>${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${p[1]-38+c*46}" y="${p[2]+14+r*30}" width="30" height="18" rx="3" fill="currentColor" opacity=".18"/>`).join("")).join("")}<text x="${p[1]}" y="${p[2]+130}" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>${svgRo(p[1],p[2]+145,p[3])}</g>`);
+    else if(k==="flag")E.push(`<g transform="translate(${p[1]-45},${p[2]-40})"><rect width="90" height="60" fill="#fff" stroke="currentColor"/><rect y="30" width="90" height="30" fill="#d52b1e"/><rect width="30" height="30" fill="#0039a6"/><text x="15" y="22" font-size="18" text-anchor="middle" fill="#fff">★</text><text x="45" y="82" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">チリ</text><text class="ri" x="45" y="96" font-size="11" text-anchor="middle" font-style="italic" fill="currentColor" opacity=".8">chiri</text></g>`);
+    else if(k==="x")E.push(`<g stroke="#c8102e" stroke-width="6" stroke-linecap="round"><line x1="${p[1]-26}" y1="${p[2]-26}" x2="${p[1]+26}" y2="${p[2]+26}"/><line x1="${p[1]+26}" y1="${p[2]-26}" x2="${p[1]-26}" y2="${p[2]+26}"/></g>`);
+    else if(k==="p")E.push(`<text x="${p[1]}" y="128" font-size="58" text-anchor="middle">🧍</text><text x="${p[1]}" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[2]}</text>${svgRo(p[1],173,p[2])}`);
+    else if(k==="near")E.push(`<circle cx="${p[1]}" cy="94" r="36" fill="none" stroke="#1f7a4d" stroke-width="2.5" stroke-dasharray="5 4"/>`);
+    else if(k==="far")E.push(`<path d="M95 150 Q ${(95+p[1])/2} 175 ${p[1]} 150" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><text x="${(95+p[1])/2}" y="176" font-size="12" text-anchor="middle" fill="currentColor">lejos</text>`);
+    else if(k==="book")E.push(`<g><rect x="${p[1]-30}" y="${p[2]}" width="60" height="44" rx="4" fill="#c8102e"/><text x="${p[1]}" y="${p[2]+27}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text>${svgRo(p[1],p[2]+58,p[3])}</g>`);
+    else if(k==="sign")E.push(`<g><rect x="${p[1]-50}" y="${p[2]}" width="100" height="74" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${p[1]}" y="${p[2]+44}" font-size="34" text-anchor="middle">${p[3]}</text><text x="${p[1]}" y="${p[2]+66}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[4]}</text>${svgRo(p[1],p[2]+86,p[4])}</g>`);
+    else if(k==="herebox")E.push(`<rect x="20" y="20" width="280" height="150" rx="14" fill="none" stroke="#1f7a4d" stroke-width="2.5" stroke-dasharray="6 5"/>`);
+    else if(k==="price")E.push(`<g><rect x="${p[1]-58}" y="${p[2]-26}" width="116" height="40" rx="8" fill="#ffd60a" stroke="currentColor"/><text x="${p[1]}" y="${p[2]+1}" font-size="18" text-anchor="middle" font-weight="900" fill="#1a1a1a">${p[3]}</text>${svgRo(p[1],p[2]+28,p[3])}</g>`);
+    else if(k==="clock"){const [,cx,cy,hh,mm]=p,r=46,ang=(d)=>(d-90)*Math.PI/180,ha=ang((hh%12)*30+mm*.5),ma=ang(mm*6);E.push(`<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fffdf8" stroke="currentColor" stroke-width="3"/>${[...Array(12)].map((_,i)=>{const a=ang(i*30);return `<line x1="${cx+Math.cos(a)*(r-8)}" y1="${cy+Math.sin(a)*(r-8)}" x2="${cx+Math.cos(a)*(r-3)}" y2="${cy+Math.sin(a)*(r-3)}" stroke="#1a1a1a" stroke-width="${i%3?1.5:3}"/>`}).join("")}<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ha)*24}" y2="${cy+Math.sin(ha)*24}" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ma)*36}" y2="${cy+Math.sin(ma)*36}" stroke="#b3122e" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="#1a1a1a"/></g>`)}
+    else if(k==="box")E.push(`<g><rect x="${p[1]-50}" y="${p[2]}" width="100" height="70" rx="4" fill="#d9a066" stroke="currentColor" stroke-width="2"/><line x1="${p[1]-50}" y1="${p[2]+18}" x2="${p[1]+50}" y2="${p[2]+18}" stroke="currentColor"/><text x="${p[1]}" y="${p[2]+52}" font-size="13" text-anchor="middle" font-weight="700" fill="#1a1a1a">はこ</text><text class="ri" x="${p[1]}" y="${p[2]+65}" font-size="11" text-anchor="middle" font-style="italic" fill="#1a1a1a">hako</text></g>`);
+    else if(k==="table")E.push(`<g><rect x="${p[1]-80}" y="${p[2]}" width="160" height="12" rx="3" fill="#8a5a2b"/><rect x="${p[1]-72}" y="${p[2]+12}" width="8" height="70" fill="#8a5a2b"/><rect x="${p[1]+64}" y="${p[2]+12}" width="8" height="70" fill="#8a5a2b"/><text x="${p[1]}" y="${p[2]-6}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">テーブル</text><text class="ri" x="${p[1]}" y="${p[2]-22}" font-size="11" text-anchor="middle" font-style="italic" fill="currentColor" opacity=".8">tēburu</text></g>`);
+    else if(k==="floors")E.push(`<g>${[3,2,1].map((f,i)=>`<rect x="150" y="${14+i*46}" width="150" height="44" rx="4" fill="${f===3?"#fdecee":"none"}" stroke="currentColor" stroke-width="2"/><text x="170" y="${42+i*46}" font-size="15" font-weight="700" fill="currentColor">${f}F</text>`).join("")}</g><text x="75" y="120" font-size="56" text-anchor="middle">🏬</text>`);
+  });
+  return `<svg class="scene" viewBox="0 0 320 194" role="img" aria-label="Dibujo para describir">${E.join("")}</svg>`;
+}
+function drawOk(it,inp){return it.ans.some(a=>dictOk(a,inp)||(!/^わたし/.test(a)&&dictOk("わたしは "+a,inp)))}
+function drawView(n){
+  const D=DRAW[n],ex=D[0];
+  let h=`<h2 class="mh">🖼️ Describe el dibujo · <span lang="ja">えを みて かきましょう</span><small class="trom">e o mite kakimashō</small></h2>
+  <p class="cnt">Mira cada dibujo y escribe la frase en japonés, en hiragana, katakana o rōmaji. Usa lo que vimos en esta lección. Primero va un ejemplo resuelto.</p>
+  <div class="qc dr ex"><p class="src">Ejemplo</p>${drawSVG(ex.s)}<p class="hint">${RI(ex.h)}</p><div class="fb g"><div class="bh">${JP(ex.ans[0])}<button class="say" data-say="${esc(ex.ans[0])}" aria-label="Escuchar">🔊</button></div><span class="es">${esc(ex.es)}</span></div></div>`;
+  D.slice(1).forEach((it,i)=>{h+=`<div class="qc dr" data-i="${i+1}"><p class="src">Dibujo ${i+1}</p>${drawSVG(it.s)}<p class="hint">${RI(it.h)}</p>
+    <form class="drf" autocomplete="off"><input lang="ja" placeholder="Escribe la frase…" aria-label="Tu frase para el dibujo ${i+1}" autocapitalize="off" spellcheck="false"><button class="cta">Revisar</button></form><div class="fb" hidden></div></div>`});
+  return h+`<div class="next"><button class="cta" data-go="quiz">Al quiz ›</button></div>`;
+}
+document.addEventListener("submit",e=>{const f=e.target.closest(".drf");if(!f)return;e.preventDefault();
+  const box=f.closest(".dr"),it=DRAW[cur.l][+box.dataset.i],inp=f.querySelector("input"),v=inp.value;if(!v.trim())return;
+  const good=drawOk(it,v),fb=box.querySelector(".fb"),tries=(+box.dataset.t||0)+1;box.dataset.t=tries;fb.hidden=false;fb.className="fb "+(good?"g":"b");
+  const model=`<div class="bh">${JP(it.ans[0])}<button class="say" data-say="${esc(it.ans[0])}" aria-label="Escuchar">🔊</button></div><span class="es">${esc(it.es)}</span>${it.ans.length>1?`<span class="es">También vale: ${it.ans.slice(1).map(RI).join(" · ")}</span>`:""}`;
+  if(good||tries>=2){inp.disabled=true;f.querySelector("button").disabled=true;fb.innerHTML=`<b>${good?"せいかい！ ¡Correcto!":"ざんねん… Una forma de decirlo:"}</b>`+model;
+    DECK.add("w:"+cur.l+":"+box.dataset.i,{f:"🖼️ Describe: "+it.h+" ("+it.es+")",b:it.ans[0]+" · "+ro(it.ans[0]),say:it.ans[0],src:"Dibujos lección "+cur.l},good&&tries===1);
+    if(document.querySelectorAll(".dr[data-i] input:disabled").length===DRAW[cur.l].length-1)markProg(cur.l,"draw",1);}
+  else fb.innerHTML=`<b>Casi.</b> `+RI("Revisa las partículas (は, の, も) y que termine en です, y prueba otra vez.");
+});
+/* Lecciones N3 51 a 54: vocabulario, explicaciones, ejemplos y preguntas propios. */
+L.push(
+{n:51,t:"Mientras todavía...",jt:"わかい うちに",
+intro:"Expresiones de tiempo del N3: うちに (mientras todavía), さいちゅうに (justo en medio de) y ところだった (casi pasa).",
+voc:[
+["Verbos",[["あたたまります","温まります","calentarse"],["さめます","冷めます","enfriarse"],["ひえます","冷えます","enfriarse (algo frío)"],["ゆでます","茹でます","cocer en agua"],["こげます","焦げます","quemarse (comida)"],["ねぼうします","寝坊します","quedarse dormido"],["ひかれます","轢かれます","ser atropellado"],["まにあいます","間に合います","alcanzar a tiempo"]]],
+["Cosas",[["わかい","若い","joven"],["げんきな","元気な","con energía"],["あかるい","明るい","con luz, de día"],["さいちゅう","最中","en pleno"],["しあい","試合","partido"],["かいぎ","会議","reunión"],["じゅぎょう","授業","clase"],["しけん","試験","examen"],["うちあわせ","打ち合わせ","reunión de coordinación"],["スピーチ","","discurso"],["ていでん","停電","corte de luz"],["あやうく","危うく","por poco"],["もうすこしで","もう少しで","por un pelo"],["いまの うちに","今のうちに","ahora que se puede"]]]
+],
+gram:[
+{p:"～うちに",t:"Mientras todavía...",d:"Para hacer algo antes de que una situación cambie. Va con adjetivos (わかい うちに), sustantivos (がくせいの うちに) y verbos en negativo (くらく ならない うちに).",
+ex:[["わかい うちに、いろいろな くにへ いきたいです。","Mientras soy joven, quiero ir a muchos países."],["あたたかい うちに、どうぞ めしあがって ください。","Sírvase mientras está caliente."],["くらく ならない うちに、かえりましょう。","Volvamos antes de que oscurezca."]]},
+{p:"～うちに (sin darse cuenta)",t:"Mientras..., de repente",d:"Con un verbo en ～て いる: mientras pasaba algo, sin darte cuenta ocurrió otra cosa.",
+ex:[["テレビを みて いる うちに、ねて しまいました。","Mientras veía tele, me quedé dormido."],["はなして いる うちに、なかよく なりました。","Mientras conversábamos, nos hicimos amigos."]]},
+{p:"～の さいちゅうに",t:"Justo en medio de...",d:"Algo inesperado que pasa en pleno desarrollo de otra cosa.",
+ex:[["かいぎの さいちゅうに、でんわが なりました。","En plena reunión, sonó el teléfono."],["スピーチを して いる さいちゅうに、ていでんに なりました。","Justo en medio del discurso, se cortó la luz."]]},
+{p:"～ところだった",t:"Casi...",d:"Algo malo que estuvo a punto de pasar, pero no pasó. Suele ir con あやうく o もうすこしで.",
+ex:[["あやうく くるまに ひかれる ところでした。","Por poco me atropella un auto."],["ねぼうして、もうすこしで でんしゃに おくれる ところだった。","Me quedé dormido y por poco pierdo el tren."]]}
+],
+quiz:[
+{s:"¿Cómo dices “mientras soy joven”?",o:["わかい うちに","わかい あいだで","わかく うちに","わかいの うちに"],jo:1,e:"い-adj + うちに."},
+{s:"Completa: “mientras soy estudiante”.",j:"がくせい＿ うちに",o:["の","な","だ","で"],e:"Sustantivo + の うちに."},
+{s:"¿Cómo dices “antes de que oscurezca”?",o:["くらく ならない うちに","くらく なる うちに","くらい うちに ならない","くらく なった うちに"],jo:1,e:"Negativo + うちに = antes de que."},
+{s:"¿Qué significa “テレビを みて いる うちに、ねて しまいました”?",o:["Mientras veía tele, me quedé dormido.","Antes de ver tele, dormí.","Dormí y después vi tele.","No pude dormir por la tele."],e:"～て いる うちに = sin darse cuenta."},
+{s:"¿Cómo dices “en plena reunión”?",o:["かいぎの さいちゅうに","かいぎな さいちゅうに","かいぎで さいちゅうに","かいぎ さいちゅうで"],jo:1,e:"N + の さいちゅうに."},
+{s:"¿Qué significa “あやうく くるまに ひかれる ところでした”?",o:["Por poco me atropella un auto.","Me atropelló un auto.","Casi compro un auto.","Me subí a un auto."],e:"～ところだった = casi (no pasó)."},
+{s:"¿Qué palabra suele ir con ～ところだった?",o:["もうすこしで","ぜひ","かならず","たぶん"],e:"あやうく / もうすこしで."},
+{s:"¿Qué significa “さめます”?",o:["enfriarse","calentarse","quemarse","hervir"],e:"スープが さめる = se enfría la sopa."},
+{s:"¿Qué significa “ねぼうしました”?",o:["me quedé dormido","me desperté temprano","no dormí","dormí siesta"],e:"ねぼう = quedarse dormido."},
+{s:"¿Qué significa “ていでん”?",o:["corte de luz","terremoto","atraso del tren","accidente"],e:"ていでん = corte de luz."}
+]},
+{n:52,t:"Apenas...",jt:"ドアを あけた とたん",
+intro:"Más expresiones de tiempo: たとたん (apenas), てからでないと (no hasta que), たびに (cada vez que) y たら～た (al hacer, descubrí).",
+voc:[
+["Verbos",[["とびだします","飛び出します","salir de golpe"],["なきだします","泣き出します","ponerse a llorar"],["ふりだします","降り出します","largarse a llover"],["きがえます","着替えます","cambiarse de ropa"],["おもいだします","思い出します","recordar"],["けんさします","検査します","examinar, revisar"],["そうだんします","相談します","consultar"]]],
+["Cosas",[["せいせき","成績","notas"],["けっか","結果","resultado"],["きょか","許可","permiso"],["ほごしゃ","保護者","apoderado"],["ふるさと","故郷","tierra natal"],["しゃしん","写真","foto"],["ねこ","猫","gato"],["かみなり","雷","trueno"],["とつぜん","突然","de repente"],["そのとき","","en ese momento"]]]
+],
+gram:[
+{p:"V た とたん(に)",t:"Apenas..., de inmediato",d:"Algo inesperado pasa justo después de otra acción. No se usa para tus planes ni pedidos.",
+ex:[["ドアを あけた とたん、ねこが とびだして きました。","Apenas abrí la puerta, salió un gato de golpe."],["たちあがった とたん、めまいが しました。","Apenas me paré, me mareé."]]},
+{p:"V て からでないと / からでなければ",t:"No... hasta que...",d:"Algo no se puede hacer antes de que pase otra cosa.",
+ex:[["ほごしゃと そうだんして からでないと、きめられません。","No puedo decidir hasta consultar con mis apoderados."],["けんさの けっかが でて からでなければ、くすりは だせません。","No se puede dar el remedio hasta que salga el resultado del examen."]]},
+{p:"V (diccionario) / N の たびに",t:"Cada vez que...",d:"Siempre que pasa una cosa, pasa también la otra.",
+ex:[["この しゃしんを みる たびに、ふるさとを おもいだします。","Cada vez que veo esta foto, recuerdo mi tierra."],["しけんの たびに、ねむれなく なります。","Cada vez que hay examen, no puedo dormir."]]},
+{p:"V たら、～た",t:"Al hacer..., descubrí",d:"Con たら en pasado se cuenta un descubrimiento o algo que pasó sin que lo controlaras.",
+ex:[["いえに かえったら、にもつが とどいて いました。","Cuando llegué a la casa, había llegado el paquete."],["そとに でたら、あめが ふりだしました。","Al salir, se largó a llover."]]}
+],
+quiz:[
+{s:"¿Cómo dices “apenas abrí la puerta”?",o:["ドアを あけた とたん","ドアを あける とたん","ドアを あけて とたん","ドアを あけない とたん"],jo:1,e:"Forma た + とたん."},
+{s:"¿Cuál NO puede ir después de とたん?",o:["una invitación (～ましょう)","algo inesperado","un cambio repentino","algo que pasó solo"],e:"とたん no va con planes ni pedidos."},
+{s:"¿Qué significa “そうだんして からでないと、きめられません”?",o:["No puedo decidir hasta consultar.","Decidí después de consultar.","Consulté porque decidí.","No quiero consultar."],e:"～て からでないと = no hasta que."},
+{s:"¿Cómo dices “cada vez que veo esta foto”?",o:["この しゃしんを みる たびに","この しゃしんを みた たびで","この しゃしんの みる たびに","この しゃしんを みて たびに"],jo:1,e:"Diccionario + たびに."},
+{s:"Completa: “Cada vez que hay examen”.",j:"しけん＿ たびに",o:["の","な","が","に"],e:"N + の たびに."},
+{s:"¿Qué significa “いえに かえったら、にもつが とどいて いました”?",o:["Cuando llegué a la casa, había llegado el paquete.","Si vuelvo a la casa, llegará el paquete.","Volví a la casa por el paquete.","El paquete llegó antes que yo saliera."],e:"たら～た = descubrimiento."},
+{s:"¿Qué significa “ふりだしました”?",o:["se largó a llover","dejó de llover","está nublado","hizo calor"],e:"ふりだす = empezar a llover."},
+{s:"¿Qué significa “おもいだします”?",o:["recordar","olvidar","pensar","creer"],e:"おもいだす = recordar."},
+{s:"¿Qué significa “とつぜん”?",o:["de repente","poco a poco","al final","otra vez"],e:"とつぜん = de repente."},
+{s:"¿Qué significa “けっか”?",o:["resultado","causa","examen","permiso"],e:"けっか = resultado."}
+]},
+{n:53,t:"Solo eso",jt:"あそんで ばかり いる",
+intro:"Las formas de ばかり: solo hacer algo, recién haber hecho algo, y “no solo... sino también”.",
+voc:[
+["Verbos",[["もんくを いいます","文句を言います","quejarse"],["なまけます","怠けます","flojear"],["さぼります","","saltarse (clases)"],["しかります","叱ります","retar"],["こうかいします","後悔します","arrepentirse"],["しんぱいします","心配します","preocuparse"]]],
+["Cosas",[["ゲーム","","videojuego"],["スマホ","","celular"],["あまいもの","甘いもの","cosas dulces"],["ジャンクフード","","comida chatarra"],["しゅくだい","宿題","tarea"],["おや","親","padres"],["こうはい","後輩","compañero menor"],["せんぱい","先輩","compañero mayor"],["しんにゅうしゃいん","新入社員","empleado nuevo"],["ミス","","error"],["ちゅうい","注意","advertencia"]]]
+],
+gram:[
+{p:"V て ばかり いる / N ばかり",t:"No hace más que...",d:"Hacer siempre lo mismo, muchas veces con crítica.",
+ex:[["おとうとは ゲームを して ばかり いる。","Mi hermano no hace más que jugar videojuegos."],["あまいもの ばかり たべて いると、からだに わるいですよ。","Si solo comes dulces, te hace mal."],["かれは もんくばかり いって います。","Él no hace más que quejarse."]]},
+{p:"V た ばかり",t:"Recién...",d:"Algo que pasó hace muy poco (ya lo viste en N4). Muy útil para dar excusas.",
+ex:[["にゅうしゃした ばかりなので、まだ わからない ことが おおいです。","Como recién entré a la empresa, todavía hay muchas cosas que no sé."]]},
+{p:"～ばかりか / ～ばかりでなく",t:"No solo... sino también",d:"Agrega algo más, casi siempre más fuerte. Suele ir con も.",
+ex:[["かれは えいごばかりか、ちゅうごくごも はなせる。","Él no solo habla inglés, sino también chino."],["この みせは やすい ばかりでなく、りょうも おおい。","Este local no solo es barato, sino que además sirve harto."]]},
+{p:"～ばかりに",t:"Solo por...",d:"Por una sola causa pasó algo malo.",
+ex:[["ひとこと いった ばかりに、けんかに なって しまった。","Solo por decir una palabra, terminamos peleando."]]}
+],
+quiz:[
+{s:"¿Cómo dices “no hace más que jugar videojuegos”?",o:["ゲームを して ばかり いる。","ゲームを する ばかり いる。","ゲームばかりを して いた ばかり。","ゲームを した ばかりだ。"],jo:1,e:"～て ばかり いる."},
+{s:"¿Qué significa “あまいもの ばかり たべて いる”?",o:["Solo come dulces.","Recién comió dulces.","No come dulces.","Come dulces a veces."],e:"N ばかり = solo eso."},
+{s:"¿Qué significa “にゅうしゃした ばかり”?",o:["recién entré a la empresa","solo entro a la empresa","no entré a la empresa","entré hace mucho"],e:"～た ばかり = recién."},
+{s:"¿Cómo dices “no solo habla inglés, sino también chino”?",o:["えいごばかりか、ちゅうごくごも はなせる。","えいごばかり、ちゅうごくごを はなせる。","えいごだけ、ちゅうごくごも はなせない。","えいごの ばかりに、ちゅうごくごも。"],jo:1,e:"～ばかりか ～も."},
+{s:"¿Qué expresa “ひとこと いった ばかりに”?",o:["Solo por decir una palabra (pasó algo malo)","Recién dije una palabra","Solo dije una palabra (y nada más)","Dije muchas palabras"],e:"～ばかりに = por esa sola causa."},
+{s:"Completa: “No solo es barato, sino que...”.",j:"やすい ＿でなく、りょうも おおい。",o:["ばかり","だけに","ほど","くらい"],e:"～ばかりでなく."},
+{s:"¿Qué significa “もんくを いう”?",o:["quejarse","agradecer","excusarse","felicitar"],e:"もんく = queja."},
+{s:"¿Qué significa “さぼります”?",o:["saltarse (clases)","estudiar mucho","llegar temprano","salir antes por permiso"],e:"さぼる = hacer la cimarra."},
+{s:"¿Qué significa “こうかいします”?",o:["arrepentirse","preocuparse","alegrarse","enojarse"],e:"こうかい = arrepentimiento."},
+{s:"¿Qué significa “せんぱい”?",o:["compañero mayor","compañero menor","profesor","jefe"],e:"せんぱい ↔ こうはい."}
+]},
+{n:54,t:"Hasta eso",jt:"こどもで さえ わかる",
+intro:"Partículas que destacan: さえ (hasta, incluso), こそ (justamente), なんか / なんて (cosas como) y しか / だけ en el N3.",
+voc:[
+["Verbos",[["ゆるします","許します","perdonar"],["わすれます","忘れます","olvidar"],["みとめます","認めます","reconocer, admitir"],["あやまります","謝ります","pedir perdón"],["まけます","負けます","perder"],["がまんします","我慢します","aguantar"]]],
+["Cosas",[["なまえ","名前","nombre"],["ひらがな","","hiragana"],["みず","水","agua"],["ひま","暇","tiempo libre"],["こんかい","今回","esta vez"],["こんど","今度","esta vez, la próxima"],["こちらこそ","","yo también (a ti)"],["ほんとうに","本当に","de verdad"],["かんたん(な)","簡単","fácil"],["くだらない","","tonto, sin sentido"]]]
+],
+gram:[
+{p:"N (で) さえ",t:"Incluso, hasta",d:"Muestra un ejemplo extremo: si hasta eso pasa, lo demás con mayor razón.",
+ex:[["いそがしくて、みずを のむ じかんさえ ありません。","Estoy tan ocupado que no tengo tiempo ni para tomar agua."],["こんな かんたんな もんだいは、こどもで さえ わかります。","Un problema tan fácil lo entiende hasta un niño."]]},
+{p:"～さえ ～ば",t:"Basta con...",d:"Solo hace falta una condición para que todo salga bien.",
+ex:[["じかんさえ あれば、もっと べんきょうしたいです。","Con solo tener tiempo, me gustaría estudiar más."],["この くすりを のみさえ すれば、すぐ なおります。","Basta con tomar este remedio y te mejoras altiro."]]},
+{p:"N こそ",t:"Justamente, precisamente",d:"Destaca algo con fuerza: “esto y no otra cosa”.",
+ex:[["こんどこそ、しあいに かちたい。","Esta vez sí que quiero ganar el partido."],["「よろしく おねがいします」「こちらこそ」","—Encantado. —El gusto es mío."]]},
+{p:"N なんか / なんて",t:"Cosas como... (con desprecio o modestia)",d:"Para restarle valor a algo, o para mostrar sorpresa.",
+ex:[["わたしなんか、まだ まだです。","Alguien como yo todavía tiene mucho que aprender."],["しゅくだいを わすれるなんて、しんじられない。","¡No puedo creer que hayas olvidado la tarea!"]]}
+],
+quiz:[
+{s:"¿Cómo dices “no tengo tiempo ni para tomar agua”?",o:["みずを のむ じかんさえ ありません。","みずを のむ じかんこそ ありません。","みずを のむ じかんだけ あります。","みずを のむ じかんしか あります。"],jo:1,e:"さえ = ni siquiera / incluso."},
+{s:"Completa: “Lo entiende hasta un niño”.",j:"こども＿ さえ わかります。",o:["で","に","が","を"],e:"N で さえ."},
+{s:"¿Qué significa “じかんさえ あれば”?",o:["con solo tener tiempo","aunque tenga tiempo","si no tengo tiempo","solo tengo tiempo"],e:"～さえ ～ば = basta con."},
+{s:"¿Cómo dices “esta vez sí que quiero ganar”?",o:["こんどこそ、かちたい。","こんどさえ、かちたい。","こんどなんか、かちたい。","こんどばかり、かちたい。"],jo:1,e:"こそ destaca con fuerza."},
+{s:"Te dicen “よろしく おねがいします”. ¿Qué respondes?",o:["こちらこそ。","こちらさえ。","こちらなんか。","こちらばかり。"],jo:1,e:"こちらこそ = igualmente."},
+{s:"¿Qué tono tiene “わたしなんか、まだ まだです”?",o:["modestia","orgullo","enojo","alegría"],e:"なんか resta valor a uno mismo."},
+{s:"¿Qué expresa “わすれるなんて、しんじられない”?",o:["sorpresa y crítica","admiración","pena","duda"],e:"なんて = sorpresa."},
+{s:"¿Qué significa “がまんします”?",o:["aguantar","perdonar","admitir","rendirse"],e:"がまん = aguante."},
+{s:"¿Qué significa “あやまります”?",o:["pedir perdón","agradecer","felicitar","quejarse"],e:"あやまる = disculparse."},
+{s:"¿Qué significa “くだらない”?",o:["tonto, sin sentido","interesante","difícil","importante"],e:"くだらない = sin valor."}
+]}
+);
+Object.assign(DLG,{
+51:{t:"Mientras está caliente",jt:"あたたかい うちに",sc:"Coni invita a Ken a comer a su casa.",
+ l:[["コニ","カスエラが できたよ。あたたかい うちに たべて。","Está lista la cazuela. Cómetela mientras está caliente."],["ケン","いただきます。…おいしい！","¡Gracias! ...¡Qué rica!"],["コニ","よかった。さっき つくって いる さいちゅうに、ていでんに なったの。","Qué bueno. Recién, en plena cocinada, se cortó la luz."],["ケン","えっ、だいじょうぶだった？","¿Y estuvo todo bien?"],["コニ","うん。でも あやうく こがす ところだった。","Sí. Pero por poco se me quema."],["ケン","わかい うちに、りょうりを ならって おいて よかったね。","Qué bueno que aprendiste a cocinar mientras eras joven."]],
+ q:[["¿Qué preparó Coni?",["Cazuela","Empanadas","Sushi","Ramen"],"カスエラが できたよ."],["¿Qué pasó mientras cocinaba?",["Se cortó la luz","Se le acabó el gas","Llegó Ken","Se quemó"],"さいちゅうに、ていでんに なった."],["¿Qué casi pasó?",["Casi se quema la comida","Casi se corta","Casi no llega Ken","Casi se le cae"],"あやうく こがす ところだった."]]},
+52:{t:"La tormenta",jt:"かみなり",sc:"Benja le cuenta a Paula lo que le pasó.",
+ l:[["パウラ","きのうの あめ、すごかったね。","¡Qué lluvia la de ayer!"],["ベンハ","うん。いえを でた とたん、ふりだしたんだ。","Sí. Apenas salí de la casa, se largó a llover."],["パウラ","かさは？","¿Y el paraguas?"],["ベンハ","もって いなかった。えきに ついたら、でんしゃも とまって いた。","No lo llevaba. Cuando llegué a la estación, el tren estaba detenido."],["パウラ","かみなりの たびに、でんしゃが とまるよね。","Cada vez que hay truenos, se detiene el tren, ¿no?"],["ベンハ","てんきよほうを みて からでないと、もう でかけないよ。","Ya no salgo sin ver antes el pronóstico."]],
+ q:[["¿Cuándo empezó a llover?",["Apenas salió de la casa","En la noche","Al llegar al trabajo","No llovió"],"いえを でた とたん、ふりだした."],["¿Qué encontró en la estación?",["El tren detenido","Mucha gente","A Paula","Nada raro"],"でんしゃも とまって いた."],["¿Qué hará de ahora en adelante?",["Ver el pronóstico antes de salir","Comprar un auto","No salir nunca","Llevar dos paraguas"],"てんきよほうを みて からでないと."]]},
+53:{t:"El hermano chico",jt:"おとうと",sc:"Diego se queja de su hermano menor con Javiera.",
+ l:[["ディエゴ","おとうとが ゲームを して ばかり いて、こまって いるんだ。","Mi hermano no hace más que jugar videojuegos y estoy complicado."],["ハビエラ","しゅくだいは？","¿Y las tareas?"],["ディエゴ","ぜんぜん しない。それに、あまいもの ばかり たべて いる。","No las hace nunca. Además, solo come dulces."],["ハビエラ","でも、こうこうに はいった ばかりでしょう？","Pero recién entró a la media, ¿no?"],["ディエゴ","そう。おやが ちゅういした ばかりに、けんかに なって しまって…","Sí. Solo porque mis papás le llamaron la atención, terminaron peleando..."],["ハビエラ","たいへんだね。でも、すぐ かわるよ。","Qué complicado. Pero va a cambiar pronto."]],
+ q:[["¿Qué hace el hermano de Diego?",["Solo juega videojuegos","Estudia mucho","Trabaja","Hace deporte"],"ゲームを して ばかり."],["¿Qué come?",["Solo dulces","Solo verduras","Casi nada","Comida casera"],"あまいもの ばかり たべて いる."],["¿Por qué pelearon?",["Solo porque los papás le llamaron la atención","Por la tarea","Por plata","Por el celular"],"ちゅういした ばかりに、けんかに."]]},
+54:{t:"Esta vez sí",jt:"こんどこそ",sc:"Matías y Hana hablan de un concurso de japonés.",
+ l:[["ハナ","マティアスさん、スピーチ たいかいに でるんですか。","Matías, ¿vas a participar en el concurso de discursos?"],["マティアス","ええ。きょねんは まけたので、こんどこそ かちたいです。","Sí. El año pasado perdí, así que esta vez sí quiero ganar."],["ハナ","すごいですね。わたしなんか、ひとの まえで はなす ことさえ できません。","¡Qué bueno! Alguien como yo ni siquiera puede hablar frente a la gente."],["マティアス","れんしゅうさえ すれば、だれでも できますよ。","Basta con practicar, cualquiera puede."],["ハナ","おうえんして います。","Te voy a apoyar."],["マティアス","ありがとう ございます。","Muchas gracias."]],
+ q:[["¿En qué va a participar Matías?",["Un concurso de discursos","Un partido","Un examen","Una maratón"],"スピーチ たいかい."],["¿Qué pasó el año pasado?",["Perdió","Ganó","No participó","Se enfermó"],"きょねんは まけた."],["¿Qué dice Matías que hace falta?",["Solo practicar","Talento","Dinero","Suerte"],"れんしゅうさえ すれば."]]}
+});
+Object.assign(DRAW,{
+51:[
+ {s:[["e",100,112,60,"🧑"],["t",220,108,"わかい 🌍",18]],ans:["わかい うちに、いろいろな くにへ いきたいです。"],es:"Mientras soy joven, quiero ir a muchos países.",h:"¿Qué quieres hacer mientras eres joven? (うちに)"},
+ {s:[["e",100,112,60,"🍲"],["t",220,108,"あたたかい",18]],ans:["あたたかい うちに、どうぞ めしあがって ください。","あたたかい うちに、たべて ください。"],es:"Sírvase mientras está caliente.",h:"Invita a comer mientras está caliente."},
+ {s:[["e",100,112,60,"🌆"],["t",220,108,"✗ くらい",18]],ans:["くらく ならない うちに、かえりましょう。"],es:"Volvamos antes de que oscurezca.",h:"Volvamos antes de que oscurezca (ない うちに)."},
+ {s:[["e",100,112,60,"📺"],["t",220,108,"😴",30]],ans:["テレビを みて いる うちに、ねて しまいました。"],es:"Mientras veía tele, me quedé dormido.",h:"¿Qué pasó mientras veías tele?"},
+ {s:[["e",100,112,60,"📞"],["t",220,108,"かいぎ",18]],ans:["かいぎの さいちゅうに、でんわが なりました。"],es:"En plena reunión, sonó el teléfono.",h:"¿Qué pasó en plena reunión? (さいちゅうに)"},
+ {s:[["e",100,112,60,"🚗"],["t",220,108,"あやうく",18]],ans:["あやうく くるまに ひかれる ところでした。"],es:"Por poco me atropella un auto.",h:"¿Qué casi te pasa? (ところだった)"}],
+52:[
+ {s:[["e",80,112,50,"🚪"],["t",150,108,"→",26],["e",230,112,50,"🐈"]],ans:["ドアを あけた とたん、ねこが とびだして きました。"],es:"Apenas abrí la puerta, salió un gato.",h:"¿Qué pasó apenas abriste? (とたん)"},
+ {s:[["e",100,112,60,"🧍"],["t",220,108,"😵",30]],ans:["たちあがった とたん、めまいが しました。"],es:"Apenas me paré, me mareé.",h:"¿Qué pasó al pararte?"},
+ {s:[["e",100,112,60,"👨‍👩‍👧"],["t",220,108,"そうだん",18]],ans:["ほごしゃと そうだんして からでないと、きめられません。"],es:"No puedo decidir hasta consultar con mis apoderados.",h:"¿Cuándo puedes decidir? (からでないと)"},
+ {s:[["e",100,112,60,"🖼️"],["t",220,108,"ふるさと",18]],ans:["この しゃしんを みる たびに、ふるさとを おもいだします。"],es:"Cada vez que veo esta foto, recuerdo mi tierra.",h:"¿Qué pasa cada vez que ves la foto? (たびに)"},
+ {s:[["e",100,112,60,"📝"],["t",220,108,"😣 ねむれない",14]],ans:["しけんの たびに、ねむれなく なります。"],es:"Cada vez que hay examen, no puedo dormir.",h:"¿Qué te pasa con cada examen?"},
+ {s:[["e",100,112,60,"🏠"],["t",220,108,"📦 ！",26]],ans:["いえに かえったら、にもつが とどいて いました。"],es:"Cuando llegué a la casa, había llegado el paquete.",h:"¿Qué encontraste al llegar? (たら～た)"}],
+53:[
+ {s:[["e",100,112,60,"🎮"],["t",220,108,"おとうと",18]],ans:["おとうとは ゲームを して ばかり いる。","おとうとは ゲームを して ばかり います。"],es:"Mi hermano no hace más que jugar videojuegos.",h:"¿Qué hace tu hermano todo el día? (ばかり)"},
+ {s:[["e",100,112,60,"🍩"],["t",220,108,"✗ からだ",18]],ans:["あまいもの ばかり たべて いると、からだに わるいですよ。"],es:"Si solo comes dulces, te hace mal.",h:"Advierte sobre comer solo dulces."},
+ {s:[["e",100,112,60,"🗣️"],["t",220,108,"もんく",18]],ans:["かれは もんくばかり いって います。"],es:"Él no hace más que quejarse.",h:"¿Qué hace él siempre?"},
+ {s:[["e",100,112,60,"🏢"],["t",220,108,"にゅうしゃ",18]],ans:["にゅうしゃした ばかりなので、まだ わからない ことが おおいです。"],es:"Como recién entré a la empresa, todavía hay muchas cosas que no sé.",h:"Excúsate porque eres nuevo (た ばかり)."},
+ {s:[["e",100,112,60,"🗣️"],["t",220,108,"🇬🇧 + 🇨🇳",22]],ans:["かれは えいごばかりか、ちゅうごくごも はなせる。","えいごばかりか、ちゅうごくごも はなせます。"],es:"Él no solo habla inglés, sino también chino.",h:"No solo... sino también (ばかりか)."},
+ {s:[["e",100,112,60,"💬"],["t",220,108,"→ 😠",26]],ans:["ひとこと いった ばかりに、けんかに なって しまった。"],es:"Solo por decir una palabra, terminamos peleando.",h:"Solo por una palabra... (ばかりに)"}],
+54:[
+ {s:[["e",100,112,60,"💧"],["t",220,108,"✗ じかん",18]],ans:["いそがしくて、みずを のむ じかんさえ ありません。","みずを のむ じかんさえ ありません。"],es:"No tengo tiempo ni para tomar agua.",h:"Exagera lo ocupado que estás (さえ)."},
+ {s:[["e",100,112,60,"🧒"],["t",220,108,"✓ わかる",18]],ans:["こんな かんたんな もんだいは、こどもで さえ わかります。"],es:"Un problema tan fácil lo entiende hasta un niño.",h:"Hasta un niño lo entiende (で さえ)."},
+ {s:[["e",100,112,60,"⏳"],["t",220,108,"あれば",18]],ans:["じかんさえ あれば、もっと べんきょうしたいです。"],es:"Con solo tener tiempo, me gustaría estudiar más.",h:"Con solo tener tiempo... (さえ ～ば)"},
+ {s:[["e",100,112,60,"🏆"],["t",220,108,"こんど",18]],ans:["こんどこそ、しあいに かちたい。","こんどこそ、かちたいです。"],es:"Esta vez sí que quiero ganar el partido.",h:"¡Esta vez sí! (こそ)"},
+ {s:[["e",100,112,60,"🙇"],["t",220,108,"まだ まだ",18]],ans:["わたしなんか、まだ まだです。"],es:"Alguien como yo todavía tiene mucho que aprender.",h:"Responde con modestia (なんか)."},
+ {s:[["e",100,112,60,"📝"],["t",220,108,"😱",30]],ans:["しゅくだいを わすれるなんて、しんじられない。"],es:"¡No puedo creer que hayas olvidado la tarea!",h:"Muestra sorpresa (なんて)."}]
+});
+/* --- kana → rōmaji (Hepburn, con macrones) --- */
+const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const YO={きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo",てぃ:"ti",でぃ:"di",ふぁ:"fa",ふぃ:"fi",ふぇ:"fe",ふぉ:"fo",うぃ:"wi",うぇ:"we",しぇ:"she",じぇ:"je",ちぇ:"che"};
+const KA={あ:"a",い:"i",う:"u",え:"e",お:"o",か:"ka",き:"ki",く:"ku",け:"ke",こ:"ko",さ:"sa",し:"shi",す:"su",せ:"se",そ:"so",た:"ta",ち:"chi",つ:"tsu",て:"te",と:"to",な:"na",に:"ni",ぬ:"nu",ね:"ne",の:"no",は:"ha",ひ:"hi",ふ:"fu",へ:"he",ほ:"ho",ま:"ma",み:"mi",む:"mu",め:"me",も:"mo",や:"ya",ゆ:"yu",よ:"yo",ら:"ra",り:"ri",る:"ru",れ:"re",ろ:"ro",わ:"wa",を:"o",ん:"n",が:"ga",ぎ:"gi",ぐ:"gu",げ:"ge",ご:"go",ざ:"za",じ:"ji",ず:"zu",ぜ:"ze",ぞ:"zo",だ:"da",ぢ:"ji",づ:"zu",で:"de",ど:"do",ば:"ba",び:"bi",ぶ:"bu",べ:"be",ぼ:"bo",ぱ:"pa",ぴ:"pi",ぷ:"pu",ぺ:"pe",ぽ:"po",ぁ:"a",ぃ:"i",ぅ:"u",ぇ:"e",ぉ:"o"};
+const MAC={a:"ā",i:"ī",u:"ū",e:"ē",o:"ō"};
+function rw(w){
+  const PART={"は":"wa","へ":"e","を":"o"}; if(PART[w])return PART[w];
+  w=K2H(w);let r="",dbl=false;
+  for(let i=0;i<w.length;i++){
+    const c=w[i],two=w.slice(i,i+2);let s;
+    if(c==="っ"){dbl=true;continue}
+    if(c==="ー"){const v=r.slice(-1);if(MAC[v])r=r.slice(0,-1)+MAC[v];continue}
+    if(YO[two]){s=YO[two];i++}else if(KA[c]!==undefined)s=KA[c];
+    else{r+= {"。":".","、":",","？":"?","！":"!","～":"~","・":"·","…":"…","＿":"___"}[c]??c;continue}
+    if(dbl){r+=s.startsWith("ch")?"t":s[0];dbl=false}
+    if(r.endsWith("n")&&w[i-1]==="ん"&&/^[aeiouy]/.test(s))r+="'";
+    r+=s;
+  }
+  return r.replace(/ou/g,"ō").replace(/oo/g,"ō").replace(/uu/g,"ū").replace(/aa/g,"ā");
+}
+const SUF=["ませんでしたか","からでないと","からでなければ","ばかりでなく","ばかりか","ばかり","さえ","こそ","なんか","なんて","かどうか","ので","ように","なら","ほど","しか","ますね","ますよ","かも","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でしょう","だった","けど","だ","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["こども","ふるさと","そと","ひとこと","あまいもの","ばかり","さえ","こそ","なんか","なんて","どこ","そこ","あそこ","ここ","せいと","あと","いもうと","おとうと","どうか","あとで","さようなら","なになら","よう","ように","ほど","もと","おと","たしか","むかしか","のんだ","よんだ","あそんだ","しんだ","やすんだ","すんだ","えらんだ","からだ","まだ","ただ","あいだ","やまだ","くだ","いただ","ほんだ","しまだ","はなだ","くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
+const OVR={"からでないと":"kara denai to","からでなければ":"kara denakereba","ばかりでなく":"bakari denaku","おせわに":"osewa ni","ほんや":"hon ya","パンや":"pan ya","CDなどが":"CD nado ga","ですか":"desu ka"};
+function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(/^ま.*[かねよ]$/.test(x)){out.unshift(x.slice(-1));t=t.slice(0,-1);changed=true;break}const SPL={"からでないと":["から","でないと"],"からでなければ":["から","でなければ"],"ばかりでなく":["ばかり","でなく"],"ばかりか":["ばかり","か"],"かどうか":["か","どうか"],"ように":["よう","に"],"かも":["か","も"],"ですが":["です","が"],"ですか":["です","か"],"ですよ":["です","よ"],"ですね":["です","ね"],"では":["de","wa"]};if(SPL[x])out.unshift(...SPL[x]);else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
+const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").replace(/・/g," ・ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！…]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const JP=(s,big)=>`<span class="jp${big?" big":""}" lang="ja">${esc(s)}</span><span class="ro">${esc(ro(s))}</span>`;
+const $=id=>document.getElementById(id);
+/* rōmaji debajo/al lado del kana que va dentro de un texto en español */
+const RIH=h=>String(h).replace(/[\u3040-\u30ff][\u3040-\u30ffー～・ 　、。]*[\u3040-\u30ffー。]|[\u3040-\u30ff]/g,m=>`${m}<span class="ri"> (${esc(ro(m.trim()))})</span>`);
+const RI=t=>RIH(esc(t));
+
+/* --- estado --- */
+const LN=n=>L.find(x=>x.n==n);
+let cur={l:L[0]?L[0].n:1,v:"voc"};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("mnn:"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("mnn:"+k,JSON.stringify(v))}catch(e){}}};
+
+function setRo(on){document.body.classList.toggle("noro",!on);$("roBtn").setAttribute("aria-pressed",on?"false":"true");store.set("ro",on)}
+
+function daiK(n){const K=["","いち","に","さん","よん","ご","ろく","なな","はち","きゅう"],R=["","ichi","ni","san","yon","go","roku","nana","hachi","kyū"],t=Math.floor(n/10),u=n%10;
+  let k=t?(t>1?K[t]:"")+"じゅう":"",r=t?(t>1?R[t]:"")+"jū":"";
+  if(u===0){k=k.slice(0,-1)+"っ";r=r.slice(0,-1)+"ukka"}else if(u===1||u===6||u===8){k+=["","いっ","","","","","ろっ","","はっ"][u];r+=["","ikka","","","","","rokka","","hakka"][u]}else{k+=K[u];r+=R[u]+" ka"}
+  return [k,r]}
+function renderTabs(){
+  document.querySelectorAll("#ltabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.l==String(cur.l))));
+  document.querySelectorAll("#vtabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===cur.v)));
+  $("vtabs").hidden=cur.l==="r"||cur.l==="c"||cur.l==="x";
+  L.forEach(({n})=>{const b=document.querySelector(`#ltabs [data-l="${n}"]`);if(b)b.classList.toggle("done",progN(n)===PARTS.length)});
+}
+function go(l,v){cur={l,v:l==="r"?"quiz":l==="c"?"cards":l==="x"?"exam":(v||"voc")};history.replaceState(null,"","#"+(l==="r"?"repaso":l==="c"?"tarjetas":l==="x"?"examen":"l"+l+"-"+cur.v));renderTabs();render();window.scrollTo({top:0})}
+
+function render(){
+  const m=$("main");
+  if(cur.l==="c"){cardsView();return}
+  if(cur.l==="x"){examHome();return}
+  if(cur.v==="voc"||cur.v==="gram")markProg(cur.l,cur.v,1);
+  if(cur.l==="r"){m.innerHTML=`<div class="hero"><h1>🎄 <span class="kj">ふくしゅう</span> · Repaso de todas las lecciones<small class="trom">fukushū</small></h1><p>Mezcla de preguntas de todas las lecciones: gramática y vocabulario. Cada vez salen otras.</p></div><div id="quiz"></div>`;startQuiz("r");return}
+  const Ls=LN(cur.l);
+  let h=`<div class="hero"><p class="num">第${Ls.n}課 · だい${daiK(Ls.n)[0]}か · dai ${daiK(Ls.n)[1]} · Lección ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span><small class="trom">${esc(ro(Ls.jt))}</small></h1><p>${esc(Ls.intro)}</p>${progBar(Ls.n)}</div>`;
+  if(cur.v==="voc"){
+    let n=0;Ls.voc.forEach(g=>n+=g[1].length);
+    h+=warmup(Ls.n)+`<p class="cnt">${n} palabras. Toca una tarjeta para ver su significado y 🔊 para oírla.</p>${NOVOICE}<button class="kt" id="showAll" aria-pressed="false">Mostrar todos los significados</button>`;
+    Ls.voc.forEach(([g,ws])=>{h+=`<h2 class="mh">${esc(g)}</h2><div class="vg">`+ws.map(([k,kj,es])=>`<button class="vc" aria-expanded="false"><span class="vh"><span class="jp big" lang="ja">${esc(k)}</span><span class="sayi" data-say="${esc(k.replace(/～/g,""))}" role="button" aria-label="Escuchar">🔊</span></span>${kj?`<span class="kjw" lang="ja">${esc(kj)}</span>`:""}<span class="ro">${esc(ro(k))}</span><span class="es">${RI(es)}</span></button>`).join("")+`</div>`});
+    h+=`<div class="next"><button class="cta" data-go="gram">Ahora la gramática ›</button></div>`;
+  }else if(cur.v==="gram"){
+    Ls.gram.forEach((g,i)=>{h+=`<section class="gp"><div class="gh"><span class="gn">${i+1}</span><div><h2 lang="ja">${esc(g.p)}</h2>${/[\u3040-\u30ff]/.test(g.p)?`<p class="trom">${esc(ro(g.p))}</p>`:""}<p class="gt">${esc(g.t)}</p></div></div><p>${RIH(g.d)}</p><ul class="ex">`+g.ex.map(([j,e])=>`<li><div class="bt">${JP(j)}<span class="es">${esc(e)}</span></div><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button></li>`).join("")+`</ul></section>`});
+    h+=`<div class="next"><button class="cta" data-go="dlg">Al diálogo ›</button></div>`;
+  }else if(cur.v==="dlg"){
+    const D=DLG[Ls.n];
+    h+=`<section class="dlg"><h2 class="mh">💬 ${esc(D.t)} · <span lang="ja">${esc(D.jt)}</span><small class="trom">${esc(ro(D.jt))}</small></h2><p class="sc">${esc(D.sc)}</p>
+    <div class="spk"><button class="cta" id="playAll">🔊 Escuchar todo</button><button class="kt" id="showEs" aria-pressed="false">Mostrar la traducción</button></div>${NOVOICE}
+    <ol class="dl">`+D.l.map(([who,j,e],i)=>`<li class="${i%2?"b":"a"}${D.l[i-1]&&D.l[i-1][0]===who?" same":""}"><span class="who" lang="ja">${esc(who)}<small>${esc(ro(who))}</small></span><div class="bub"><div class="bt">${JP(j)}<span class="es tr">${esc(e)}</span></div><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button></div></li>`).join("")+`</ol>
+    <h2 class="mh">¿Entendiste? · <span lang="ja">わかりましたか</span><small class="trom">wakarimashita ka</small></h2>`+
+    D.q.map((q,i)=>{const ord=shuf(q[1].map((t,k)=>({t,ok:k===0})));return `<div class="qc dq" data-a="${ord.findIndex(o=>o.ok)}"><p class="qs">${i+1}. ${RI(q[0])}</p><div class="ops">${ord.map((o,k)=>`<button class="op dop" data-k="${k}">${esc(o.t)}</button>`).join("")}</div><div class="fb" hidden data-e="${esc(RI(q[2]))}"></div></div>`}).join("")+
+    `</section><div class="next"><button class="cta" data-go="dict">Al dictado ›</button></div>`;
+  }else if(cur.v==="dict"){
+    h+=`<h2 class="mh">🎧 Dictado · <span lang="ja">ディクテーション</span><small class="trom">dikutēshon</small></h2><p class="cnt">10 dictados por lección, entre palabras y frases (más frases en cada lección nueva). Puedes escribir en hiragana, katakana o rōmaji, y tienes dos intentos por cada una.</p><div id="dict"></div><div class="next"><button class="cta" data-go="draw">A los dibujos ›</button></div>`;
+  }else if(cur.v==="draw"){
+    h+=drawView(Ls.n);
+  }else{h+=`<div id="quiz"></div>`}
+  m.innerHTML=h;
+  if(cur.v==="quiz")startQuiz(cur.l);
+  if(cur.v==="dict")startDict();
+  if(cur.v==="dlg")TTS.pick();
+}
+
+/* --- quiz --- */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function vocabQs(Ls,n){
+  const all=[];Ls.voc.forEach(([g,ws])=>{if(g!=="Expresiones")ws.forEach(w=>all.push([...w,g]))});
+  return shuf(all).slice(0,n).map((w,i)=>{
+    const pool=shuf(all.filter(x=>x[0]!==w[0]&&x[2]!==w[2]));
+    const same=pool.filter(x=>x[3]===w[3]),other=pool.filter(x=>x[3]!==w[3]);
+    const d=[...same,...other].slice(0,3);
+    if(i%2===0)return{s:"¿Qué significa esta palabra?",j:w[0],o:[w[2],...d.map(x=>x[2])],e:`${w[0]}${w[1]?" ("+w[1]+")":""} = ${w[2]}.`,vk:1};
+    return{s:`¿Cómo se dice “${w[2]}”?`,o:[w[0],...d.map(x=>x[0])],jo:1,e:`${w[2]} = ${w[0]}${w[1]?" ("+w[1]+")":""}.`,vk:1};
+  });
+}
+let Q=null;
+function startQuiz(l){
+  let qs;
+  if(l==="r"){qs=[];const kq=L.length>3?(L.length>6?2:3):5,kv=L.length>3?1:2;L.forEach(Ls=>{qs.push(...shuf(Ls.quiz).slice(0,kq),...vocabQs(Ls,kv))});qs=shuf(qs).slice(0,30)}
+  else{const Ls=LN(l);qs=[...shuf(Ls.quiz),...vocabQs(Ls,6)]}
+  Q={l,qs:qs.map(q=>({...q,ord:shuf(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ok:0,miss:[]};
+  drawQ();
+}
+function opt(t,jo){return jo?JP(t):`<span>${esc(t)}</span>`}
+function drawQ(){
+  const z=$("quiz"),q=Q.qs[Q.i],N=Q.qs.length,best=store.get("best"+Q.l,null);
+  z.innerHTML=`<div class="prog"><span>${Q.i+1} / ${N}</span><span class="bar"><i style="width:${Q.i/N*100}%"></i></span><span>✔ ${Q.ok}</span></div>
+  <div class="qc">${q.sec?`<p class="src" lang="ja">${SECN[q.sec][0]} · ${SECN[q.sec][2]}</p>`:""}<p class="qs">${q.nr?esc(q.s):RI(q.s)}</p>${q.read?`<div class="qj read">${q.read.split("\n").map(x=>JP(x)).join("")}</div>`:""}${q.j?`<div class="qj">${JP(q.j,true)}</div>`:""}${q.say?`<div class="qj"><button class="cta" data-say="${esc(q.say)}">🔊 Escuchar</button> <button class="kt" data-slow="${esc(q.say)}">🐢 Más lento</button></div>`:""}
+  <div class="ops">${q.ord.map((o,k)=>`<button class="op" data-k="${k}">${opt(o.t,q.jo)}</button>`).join("")}</div>
+  <div id="fb" class="fb" hidden></div></div>${best!=null&&Q.i===0?`<p class="cnt">Tu mejor puntaje aquí: ${best}%</p>`:""}`;
+  z.querySelectorAll(".op").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+}
+function answer(k){
+  const q=Q.qs[Q.i],z=$("quiz"),good=q.ord[k].ok;
+  z.querySelectorAll(".op").forEach((b,i)=>{b.disabled=true;if(q.ord[i].ok)b.classList.add("right");else if(i===k)b.classList.add("wrong")});
+  q.got=good;if(good)Q.ok++;else Q.miss.push(q);
+  DECK.add("q:"+(q.vk?q.o[0]:q.s+"|"+(q.j||"")),{f:q.s+(q.j?" "+q.j:""),b:q.o[0]+(q.jo?" ("+ro(q.o[0])+")":"")+" · "+q.e,say:q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""),src:Q.l==="x"?"Examen "+LV+" versión "+Q.v:Q.l==="r"?"Quiz repaso":"Quiz lección "+Q.l,say:q.say||(q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""))},good);
+  const fb=$("fb");fb.hidden=false;fb.className="fb "+(good?"g":"b");
+  fb.innerHTML=`<b>${good?"せいかい！ ¡Correcto!":"ざんねん… No era esa."}</b> ${RI(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Siguiente ›":"Ver mi puntaje ›"}</button></div>`;
+  $("nx").onclick=()=>{Q.i++;Q.i<Q.qs.length?drawQ():done()};$("nx").focus();
+}
+function done(){
+  if(Q.l==="x"){examDone();return}
+  if(typeof Q.l==="number")markProg(Q.l,"quiz",Math.round(Q.ok/Q.qs.length*100));
+  const N=Q.qs.length,p=Math.round(Q.ok/N*100),best=store.get("best"+Q.l,0);
+  if(p>best)store.set("best"+Q.l,p);
+  const msg=p===100?"かんぺき！ Perfecto.":p>=80?"すごい！ Muy bien.":p>=50?"いいね！ Vas bien.":"がんばって！ Una vuelta más.";
+  $("quiz").innerHTML=`<div class="res"><div class="hanko"><b>${Q.ok}</b><small>/ ${N}</small></div><div><h2>${msg}</h2><p>${p}% correcto${p>best&&best>0?" · ¡nuevo récord!":""}</p></div></div>
+  ${Q.miss.length?`<h2 class="mh">Para repasar</h2><ul class="miss">`+Q.miss.map(q=>`<li><p class="qs">${RI(q.s)}</p>${q.j?JP(q.j):""}<p class="ans">Respuesta: ${q.jo?JP(q.o[0]):esc(q.o[0])}</p><p class="es">${RI(q.e)}</p></li>`).join("")+`</ul>`:""}
+  <div class="next spk" style="justify-content:center">${Q.miss.length?`<button class="cta no" data-mis="${Q.l==="r"?"Quiz repaso":"Quiz lección "+Q.l}">🃏 Repasar mis errores</button>`:""}<button class="cta" id="again">Otra vez (con otras preguntas) ↻</button></div>`;
+  $("again").onclick=()=>{startQuiz(Q.l);window.scrollTo({top:0})};
+}
+
+/* --- eventos --- */
+document.addEventListener("click",e=>{
+  const sy=e.target.closest(".sayi");if(sy){TTS.say(sy.dataset.say);return}
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.say!==undefined){TTS.say(t.dataset.say);return}
+  if(t.dataset.slow!==undefined){TTS.say(t.dataset.slow,true);return}
+  if(t.dataset.exam){startExam(+t.dataset.exam);return}
+  if(t.id==="playAll"){if(t.dataset.on==="1"){JV.stop();t.dataset.on="";t.textContent="🔊 Escuchar todo";document.querySelectorAll(".dl li").forEach(x=>x.classList.remove("playing"));return}
+    t.dataset.on="1";t.textContent="⏹ Detener";const lis=document.querySelectorAll(".dl li");
+    JV.dialog(DLG[cur.l].l,i=>{lis.forEach((x,k)=>x.classList.toggle("playing",k===i));if(i>=0)lis[i].scrollIntoView?.({block:"nearest",behavior:"smooth"})},()=>{t.dataset.on="";t.textContent="🔊 Escuchar todo"});return}
+  if(t.dataset.mis){FC={f:t.dataset.mis,lim:0,n:0,back:null};go("c");return}
+  if(t.dataset.warm){FC={f:"",lim:3,n:0,back:+t.dataset.warm};go("c");return}
+  if(t.id==="fcAll"){FC={f:"",lim:0,n:0,back:null};cardsView();return}
+  if(t.dataset.fc!==undefined){fcAnswer(t.dataset.id,t.dataset.fc==="1");return}
+  if(t.id==="fcShow"){$("fcBack").hidden=false;$("fcShowW").hidden=true;return}
+  if(t.id==="fcReset"){if(confirm("¿Borrar todas las tarjetas de este equipo?")){DECK.save({});cardsView()}return}
+  if(t.dataset.v2){FC={f:"",lim:0,n:0,back:null};go(+t.dataset.l,t.dataset.v2);return}
+  if(t.dataset.l)go(/^[rcx]$/.test(t.dataset.l)?t.dataset.l:+t.dataset.l,/^[rcx]$/.test(String(cur.l))?"voc":cur.v);
+  else if(t.dataset.v)go(cur.l,t.dataset.v);
+  else if(t.dataset.go)go(cur.l,t.dataset.go);
+  else if(t.classList.contains("vc")){t.setAttribute("aria-expanded",String(t.getAttribute("aria-expanded")!=="true"))}
+  else if(t.id==="showAll"){const on=t.getAttribute("aria-pressed")!=="true";t.setAttribute("aria-pressed",String(on));t.textContent=on?"Ocultar los significados":"Mostrar todos los significados";document.querySelectorAll(".vc").forEach(c=>c.setAttribute("aria-expanded",String(on)))}
+  else if(t.classList.contains("dop")){const box=t.closest(".dq"),a=+box.dataset.a,k=+t.dataset.k;box.querySelectorAll(".dop").forEach((b,i)=>{b.disabled=true;if(i===a)b.classList.add("right");else if(i===k)b.classList.add("wrong")});const fb=box.querySelector(".fb");fb.hidden=false;fb.className="fb "+(k===a?"g":"b");fb.innerHTML=`<b>${k===a?"せいかい！ ¡Correcto!":"ざんねん… No era esa."}</b> `+fb.dataset.e;if(document.querySelectorAll(".dq .fb:not([hidden])").length===document.querySelectorAll(".dq").length)markProg(cur.l,"dlg",1)}
+  else if(t.id==="showEs"){const on=t.getAttribute("aria-pressed")!=="true";t.setAttribute("aria-pressed",String(on));t.textContent=on?"Ocultar la traducción":"Mostrar la traducción";document.querySelector(".dlg").classList.toggle("showes",on)}
+  else if(t.id==="roBtn")setRo(document.body.classList.contains("noro"));
+});
+(function init(){
+  setRo(store.get("ro",true));
+  const nav=$("ltabs"),ref=nav.querySelector('[data-l="r"]');L.forEach(({n})=>{if(!nav.querySelector(`[data-l="${n}"]`)){const b=document.createElement("button");b.dataset.l=n;b.innerHTML=`L${n}<span class="kk"> 第${n}課</span>`;nav.insertBefore(b,ref)}});
+  let h=location.hash.slice(1);const m=h.match(/^l([0-9]{1,3})-(voc|gram|dlg|dict|draw|quiz)$/);
+  const mf=h.match(/^tarjetas-(.+)$/);if(mf){FC.f=decodeURIComponent(mf[1]);h="tarjetas"}
+  if(h==="examen")cur={l:"x",v:"exam"};else if(h==="repaso")cur={l:"r",v:"quiz"};else if(h==="tarjetas")cur={l:"c",v:"cards"};else if(m&&LN(+m[1]))cur={l:+m[1],v:m[2]};
+  renderTabs();render();
+})();
+</script></body></html>
