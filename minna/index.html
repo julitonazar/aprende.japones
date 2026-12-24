@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estudio JLPT · Vocabulario y gramática</title>
+<title>Minna no Nihongo · Lecciones 1 a 3</title>
 <meta name="claude:search" content="Lecciones 1, 2 y 3 de Minna no Nihongo para principiantes: vocabulario en tarjetas con kana, kanji, rōmaji y significado; gramática explicada en español con ejemplos propios; y quiz de alternativas por lección más un repaso mezclado, con corrección y explicación.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -34,6 +34,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:2px 0 6px;font-weight:900;text-wrap:balance}
 .hero .kj{color:var(--red)}
 .hero p{margin:4px 0;color:var(--mut);max-width:62ch}
+.trom{display:block;font-size:15px;font-weight:700;color:var(--mut);letter-spacing:.02em;margin:2px 0 0}
+.hero h1 .trom{font-size:16px;margin-top:6px}
 .cnt{color:var(--mut);font-size:14px;margin:10px 0}
 .mh{font-size:18px;margin:26px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
 .jp{display:block;font-weight:700;font-size:18px;line-height:1.5}.jp.big{font-size:24px}
@@ -76,8 +78,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style></head><body>
 <header class="top"><div class="wrap">
   <a class="home" href="../">‹ Menú</a>
-  <div class="brand">Estudio JLPT <span>·</span> Vocabulario y gramática</div>
-  <nav class="tabs" id="ltabs" aria-label="Lección"><button data-l="1">第1課</button><button data-l="2">第2課</button><button data-l="3">第3課</button><button data-l="r">🎄 Repaso</button></nav>
+  <div class="brand">みんなの日本語 <span>·</span> Lecciones</div>
+  <nav class="tabs" id="ltabs" aria-label="Lección"><button data-l="1">L1 第1課</button><button data-l="2">L2 第2課</button><button data-l="3">L3 第3課</button><button data-l="r">🎄 Repaso</button></nav>
   <button class="kt" id="roBtn" aria-pressed="false">Ocultar rōmaji</button>
 </div></header>
 <div class="wrap">
@@ -199,7 +201,7 @@ quiz:[
 {n:3,t:"¿Dónde está?",jt:"ここ・そこ・あそこ",
 intro:"Cómo preguntar dónde están las cosas y los lugares, de dónde viene algo, y cuánto cuesta en una tienda.",
 voc:[
-["Lugares (こ・そ・あ・ど)",[
+["Lugares (こ・そ・あ・ど · ko so a do)",[
 ["ここ","","aquí"],["そこ","","ahí (cerca de ti)"],["あそこ","","allá"],["どこ","","dónde"],
 ["こちら","","aquí, por acá (cortés)"],["そちら","","ahí, por ahí (cortés)"],["あちら","","allá, por allá (cortés)"],["どちら","","dónde, cuál (cortés)"]]],
 ["En un edificio",[
@@ -271,7 +273,7 @@ function rw(w){
 const SUF=["ですが","ですか","でした","です","じゃ","では","から","は","も","を","の"],KEEP=new Set(["この","その","あの","どの","どうも","じゃ","では","から","は","も","を","の","に"]);
 const OVR={"おせわに":"osewa ni","ですか":"desu ka"};
 function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(x==="ですが"){out.unshift("です","が")}else if(x==="ですか"){out.unshift("です","か")}else if(x==="では"){out.unshift("de","wa")}else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
-const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");
+const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").replace(/・/g," ・ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const JP=(s,big)=>`<span class="jp${big?" big":""}" lang="ja">${esc(s)}</span><span class="ro">${esc(ro(s))}</span>`;
 const $=id=>document.getElementById(id);
@@ -291,16 +293,16 @@ function go(l,v){cur={l,v:l==="r"?"quiz":(v||"voc")};history.replaceState(null,"
 
 function render(){
   const m=$("main");
-  if(cur.l==="r"){m.innerHTML=`<div class="hero"><h1>🎄 <span class="kj">ふくしゅう</span> · Repaso 1 a 3</h1><p>Mezcla de preguntas de las tres lecciones: gramática y vocabulario. Cada vez salen otras.</p></div><div id="quiz"></div>`;startQuiz("r");return}
+  if(cur.l==="r"){m.innerHTML=`<div class="hero"><h1>🎄 <span class="kj">ふくしゅう</span> · Repaso 1 a 3<small class="trom">fukushū</small></h1><p>Mezcla de preguntas de las tres lecciones: gramática y vocabulario. Cada vez salen otras.</p></div><div id="quiz"></div>`;startQuiz("r");return}
   const Ls=L[cur.l-1];
-  let h=`<div class="hero"><p class="num">だい${["","いち","に","さん"][Ls.n]}か · Lección ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span></h1><p>${esc(Ls.intro)}</p></div>`;
+  let h=`<div class="hero"><p class="num">第${Ls.n}課 · だい${["","いっ","に","さん"][Ls.n]}か · ${["","dai ikka","dai ni ka","dai san ka"][Ls.n]} · Lección ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span><small class="trom">${esc(ro(Ls.jt))}</small></h1><p>${esc(Ls.intro)}</p></div>`;
   if(cur.v==="voc"){
     let n=0;Ls.voc.forEach(g=>n+=g[1].length);
     h+=`<p class="cnt">${n} palabras. Toca una tarjeta para ver su significado.</p><button class="kt" id="showAll" aria-pressed="false">Mostrar todos los significados</button>`;
     Ls.voc.forEach(([g,ws])=>{h+=`<h2 class="mh">${esc(g)}</h2><div class="vg">`+ws.map(([k,kj,es])=>`<button class="vc" aria-expanded="false"><span class="jp big" lang="ja">${esc(k)}</span>${kj?`<span class="kjw" lang="ja">${esc(kj)}</span>`:""}<span class="ro">${esc(ro(k))}</span><span class="es">${esc(es)}</span></button>`).join("")+`</div>`});
     h+=`<div class="next"><button class="cta" data-go="gram">Ahora la gramática ›</button></div>`;
   }else if(cur.v==="gram"){
-    Ls.gram.forEach((g,i)=>{h+=`<section class="gp"><div class="gh"><span class="gn">${i+1}</span><div><h2 lang="ja">${esc(g.p)}</h2><p class="gt">${esc(g.t)}</p></div></div><p>${g.d}</p><ul class="ex">`+g.ex.map(([j,e])=>`<li>${JP(j)}<span class="es">${esc(e)}</span></li>`).join("")+`</ul></section>`});
+    Ls.gram.forEach((g,i)=>{h+=`<section class="gp"><div class="gh"><span class="gn">${i+1}</span><div><h2 lang="ja">${esc(g.p)}</h2><p class="trom">${esc(ro(g.p))}</p><p class="gt">${esc(g.t)}</p></div></div><p>${g.d}</p><ul class="ex">`+g.ex.map(([j,e])=>`<li>${JP(j)}<span class="es">${esc(e)}</span></li>`).join("")+`</ul></section>`});
     h+=`<div class="next"><button class="cta" data-go="quiz">Al quiz ›</button></div>`;
   }else{h+=`<div id="quiz"></div>`}
   m.innerHTML=h;
