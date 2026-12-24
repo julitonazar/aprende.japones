@@ -40,11 +40,29 @@ h1{font:800 clamp(34px,8vw,52px)/1.05 "M PLUS Rounded 1c",sans-serif;margin:0 0 
 .sec{color:light-dark(#1d6b45,#8fd3a8)!important}.lvl b{background:#b3122e!important;color:#fff!important}
 h1{color:light-dark(#b3122e,#ff8a99)}.snd button{background:#1d6b45!important;color:#fff!important}
 body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#d4a72c;background:linear-gradient(90deg,#b3122e,#1d6b45 50%,#b3122e);}
+
+/* menú desplegable */
+details.menu{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:0 0 16px;box-shadow:0 6px 0 var(--red)}
+details.menu>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;-webkit-tap-highlight-color:transparent;min-height:64px}
+details>summary::-webkit-details-marker{display:none}
+.burger{width:44px;height:44px;flex:none;border-radius:12px;background:#1d6b45;color:#f2c94c;display:grid;place-items:center;font-size:24px}
+.mt{flex:1}.mt small{display:block;font:500 15px/1.3 "Zen Maru Gothic",sans-serif;color:var(--mute);margin-top:2px}
+.chev{font-style:normal;font-size:28px;font-weight:800;color:var(--red);transition:transform .2s}
+details[open]>summary .chev{transform:rotate(90deg)}
+details.menu>.panel{padding:4px 14px 14px}
+details.nivel,div.nivel{border:2px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}
+details.nivel>summary,.sumx{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font:500 16px/1.2 "Zen Maru Gothic",sans-serif;color:var(--mute);min-height:56px}
+details.nivel>summary b,.sumx b{font:800 20px/1 "M PLUS Rounded 1c",sans-serif;background:#b3122e;color:#fff;border-radius:10px;padding:8px 12px}
+details.nivel>summary span{flex:1}
+details.nivel>.panel{padding:0 10px 4px}
+.soonlv{opacity:.55}.soonlv .sumx{cursor:default}.soonlv .sumx b{background:var(--mute)}
+details.nivel .song{margin-bottom:10px}
 </style></head><body><div class="wrap">
 <h1>日本語 ⚡ Aprende japonés con Julito<small class="trom">nihongo · japonés</small></h1>
 <p class="sub">Canciones línea por línea y estudio para el JLPT por nivel: vocabulario, gramática y kanji. Todo con quizzes, para estudiar juntos.</p>
 
-<h2 class="sec">🎧 Canciones</h2>
+<details class="menu" data-k="canciones"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">🎧 Canciones<small>ビリビリ, アメヲマツ</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
 <a class="song" href="https://julitonazar.github.io/aprende.japones/biribiri/#d=ydVVbTxtXEP4r2_N8kHwH8hK1felDf0BbxENUucQKBERxqjaq5DlrjO01xF6Xu11jMMbYYUGkAWNz-THj3fX-i2pm7SCS9mX27M6358zlm-_MzASlwFQB4RxhBxUg3CNsIzQxtc6LmrN9jGCgyolZOROSAmEP4QihZd-v8qKJkEaokTtM7jKCRT8p09E_fI6ISIHqDPXTkYUqguXuWwgd23pgNOOiUtirOVTmsGkg1FCVEQ7IEZPC7ukIBVSGf5bdOLErF3Tc2Skf1CTcpBTO1gX9Cm17rTe43WNfZ3jSRFXgmNb9PAg9JQUf1EAo2Ws9hH1UBjmmKaN1hAeEA4QSgoWqi_oxqhbqHUIEAwShNIb9wvC6jspE1Uf9FvUt9gcplZant3yrfZdcXv5dSy6xMyTF8GPDq5rudWmYu0RoocojnKLKsz8shW1VnY1DhG2Ns7mnUp2nUeU9KDMmIoWTM-xiFtU7hH2vvoOQ0SgmSnQHlT7optxrE8EPOOq3nBpQQ-hQftT4GqbW2R-TYtDPcwuVfbOJUPC2DE6eWxOclAL1HP_PlnqhEDLsnJLCOTukMFUOoY2QplcF9Erh0BcGTkvhHrUQ1t2rvcfNQwEpBt2UY-pUR72MentkoTXoc01CQSlcYxchbVt7HHlTexWPL2mJFTleaMmlrxgbovrVuKYKleH-_d7bKqMyvZMMHUocshgYlmJYLzCjMtrrRW0-sUD78UNDlWUQsfdpTNqgnx8ThJkUouoSRdpja2pziTdxbSEuHxcLi8txRsdoR5N3ZAuWNp94k3g9Jz89F18ykqquLN7Rt4o_U72P72hUVWqcy7QU3lrJy6dQnTP0BtXDiK7hgBTO-0ue7TTRmSa_yvPVZkt88dv0OHThIE_ToNd7rnGst6inUL99zk7icPsC4QSVck4MZqH_P3c6TKU1b-3GKYI16Boaz06dpl_vEIXAcj5eD69WEbjKYeIzE54ncdf9Z5X4q27YGZXC2z_yw7c333n1AuolypBViyExKbzqobt7xxkW3MoBKmNY30bosn9SCnf3zuubg_6OTwL-PCWFWzseCZYyUC-inqUQwdJeLv6mrSxqXCMWwvC0FF9PfDPxra-NP0z8OPET61vgUTA6LDrZsfKR0qr0SDtJJ_JP_aHPx2p7FIjf1Uj4085K2UWebDAQ2uyMSOFRwgX72kLYdSrVEUEiUSmcShahwAKXRWXYjcrYGZPCPaU9B908gjmWxRoPtH8s8Q6uRtJYzCLkadTlWxEWz8QL8SdhqHSVmp07so3q8JIpE2HlPEXI-NfIuK4kFGOBKD_KQTQghd04JIFmwedvwfF1Qv3VM0Q71UU4YSdNNt1A9cH9DsIHPoKvnl1F0gGbCJxjNDyq6_nI-nMaJZala8x3w7st28Ym3SWrWQphLAQMjH4pVPKtCIhnYiEx90JIERLPxMqvyT-SXIwojTQRr-FPxP-JSZQH-gZVxy-QV_-Lx3HUYYZMSTHo9YZNg4hJGtZ-6p8msTTsYsm_92gX2LA3-qTqehFVY2SVyVcnjX6l7VSP-Y66RF1HnWOJBaX4Pr6iLcT52oCMNu-__RKPzzOAL34qqbaU-PmVtphckf-xErOz_wI">
  <span class="ico">⚡</span>
  <span><h2>ビリビリ · Biri-Biri</h2><p>YOASOBI · 73 líneas · 74 quizzes</p></span>
@@ -55,9 +73,12 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
  <span><h2>アメヲマツ、· Ame wo Matsu</h2><p>Minami · próximamente</p></span>
  <span class="go">›</span>
 </div>
+</div></details>
 
-<h2 class="sec">📘 Estudio JLPT</h2>
-<h3 class="lvl"><b>N5</b> el primer nivel</h3>
+<details class="menu" data-k="jlpt"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">📘 Estudio JLPT<small>N5 · N4 · N3 · N2 · N1</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<details class="nivel" data-k="N5"><summary><b>N5</b><span>el primer nivel</span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
 <a class="song" href="n5/">
  <span class="ico">文</span>
  <span><h2>Vocabulario y gramática N5<span class="new">🎄 nuevo</span></h2><p>N5 · lecciones 1 a 25 (todo el N5) · con audio, dibujos para describir y un quiz por lección</p><p id="avance" class="av"></p></span>
@@ -78,7 +99,9 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
  <span><h2>Examen tipo JLPT N5</h2><p>もぎしけん · mogi shiken · 10 versiones · vocabulario, gramática y lectura, y comprensión auditiva</p></span>
  <span class="go">›</span>
 </a>
-<h3 class="lvl"><b>N4</b> el segundo nivel</h3>
+</div></details>
+<details class="nivel" data-k="N4"><summary><b>N4</b><span>el segundo nivel</span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
 <a class="song" href="n4/">
  <span class="ico">語</span>
  <span><h2>Vocabulario y gramática N4<span class="new">✨ nuevo</span></h2><p>N4 · lecciones 26 a 50 (todo el N4) · con audio, dibujos para describir y un quiz por lección</p><p id="avance4" class="av"></p></span>
@@ -89,35 +112,39 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
  <span><h2>Kanji N4<span class="new">✨ nuevo</span></h2><p>漢字 · semanas 19 a 36 · 180 kanjis más, 10 por semana · lecturas, significados, escritura, radicales y orden de trazos · 612 preguntas</p></span>
  <span class="go">›</span>
 </a>
+<a class="song" href="n4/#tarjetas">
+ <span class="ico">🃏</span>
+ <span><h2>Tarjetas de repaso N4</h2><p>ふくしゅうカード · se arman con lo que fallas en dictados y quizzes</p></span>
+ <span class="go">›</span>
+</a>
 <a class="song" href="n4/#examen">
  <span class="ico">📝</span>
  <span><h2>Examen tipo JLPT N4</h2><p>もぎしけん · mogi shiken · 10 versiones · lecciones 26 a 50 y kanji de las semanas 19 a 36</p></span>
  <span class="go">›</span>
 </a>
-<h3 class="lvl"><b>N3</b> el nivel intermedio</h3>
+</div></details>
+<details class="nivel" data-k="N3"><summary><b>N3</b><span>el nivel intermedio</span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
 <a class="song" href="n3/">
  <span class="ico">読</span>
  <span><h2>Vocabulario y gramática N3<span class="new">✨ nuevo</span></h2><p>N3 · lecciones 51 a 74, todo el N3 · con audio, dibujos para describir y un quiz por lección</p></span>
  <span class="go">›</span>
 </a>
+<a class="song" href="n3/#tarjetas">
+ <span class="ico">🃏</span>
+ <span><h2>Tarjetas de repaso N3</h2><p>ふくしゅうカード · se arman con lo que fallas en dictados y quizzes</p></span>
+ <span class="go">›</span>
+</a>
 <a class="song" href="n3/#examen">
  <span class="ico">📝</span>
- <span><h2>Examen tipo JLPT N3</h2><p>もぎしけん · mogi shiken · 10 versiones · crece con cada lección nueva</p></span>
+ <span><h2>Examen tipo JLPT N3</h2><p>もぎしけん · mogi shiken · 10 versiones · lecciones 51 a 74</p></span>
  <span class="go">›</span>
 </a>
 <p class="sub" style="margin:4px 0 0">Kanji N3: próximamente.</p>
-<h3 class="lvl"><b>N2</b> el nivel avanzado</h3>
-<div class="song soon" aria-disabled="true">
- <span class="ico">2</span>
- <span><h2>N2 · Vocabulario, gramática, kanji y examen</h2><p>próximamente</p></span>
- <span class="go">›</span>
-</div>
-<h3 class="lvl"><b>N1</b> el nivel más alto</h3>
-<div class="song soon" aria-disabled="true">
- <span class="ico">1</span>
- <span><h2>N1 · Vocabulario, gramática, kanji y examen</h2><p>próximamente</p></span>
- <span class="go">›</span>
-</div>
+</div></details>
+<div class="nivel soonlv"><div class="sumx"><b>N2</b><span>el nivel avanzado · próximamente</span></div></div>
+<div class="nivel soonlv"><div class="sumx"><b>N1</b><span>el nivel más alto · próximamente</span></div></div>
+</div></details>
 
 <div class="snd"><button id="shareHome" type="button">🔗 Compartir esta página</button><p id="shOut" aria-live="polite">Manda al grupo el enlace del menú principal, con canciones, kanji y lecciones.</p></div>
 <div class="snd"><button id="sndTest" type="button">🔊 Probar sonido</button><p id="sndOut" aria-live="polite">Tócalo para revisar si tu celular puede leer japonés en voz alta.</p></div>
@@ -155,4 +182,9 @@ document.getElementById("sndTest").onclick=()=>{const o=document.getElementById(
 try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const NL=25,t=Array.from({length:NL},(_,i)=>c(i+1)),s=t.reduce((a,b)=>a+b,0);
 const t4=Array.from({length:25},(_,i)=>c(i+26)),s4=t4.reduce((a,b)=>a+b,0);if(s4)document.getElementById("avance4").innerHTML="Tu avance: "+t4.map((x,i)=>x?"L"+(i+26)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s4/150*100)+'%"></i></span>';
 if(s)document.getElementById("avance").innerHTML="Tu avance: "+t.map((x,i)=>x?"L"+(i+1)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s/(NL*6)*100)+'%"></i></span>';}catch(e){}
+
+/* recuerda qué menús dejaste abiertos */
+try{const K="menu:open",st=JSON.parse(localStorage.getItem(K)||"{}");document.querySelectorAll("details[data-k]").forEach(d=>{if(st[d.dataset.k])d.open=true;d.addEventListener("toggle",()=>{st[d.dataset.k]=d.open;localStorage.setItem(K,JSON.stringify(st))})});
+if(location.hash){const d=document.querySelector('details[data-k="'+decodeURIComponent(location.hash.slice(1))+'"]');if(d){d.open=true;let p=d.parentElement.closest("details");if(p)p.open=true;}}}catch(e){}
+try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const t3=Array.from({length:24},(_,i)=>c(i+51)),s3=t3.reduce((a,b)=>a+b,0);if(s3)document.getElementById("avance3").innerHTML="Tu avance: "+t3.map((x,i)=>x?"L"+(i+51)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s3/144*100)+'%"></i></span>';}catch(e){}
 </script></body></html>
