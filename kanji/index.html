@@ -23,6 +23,8 @@ button,select,input{font:inherit;color:inherit}
 td.rr{color:var(--red)}
 .home{font-size:13px;font-weight:700;color:var(--mut);text-decoration:none;white-space:nowrap}.home:hover{color:var(--red)}
 .trom{display:block;font-size:15px;font-weight:700;color:var(--mut);margin-top:6px;letter-spacing:.02em}
+.chip.mis{background:var(--red);color:#fff;border-color:var(--red);text-decoration:none;display:inline-flex;align-items:center}
+td .say{width:30px;height:30px;margin-right:6px;border:1px solid var(--line);border-radius:50%;background:var(--paper);font-size:13px;cursor:pointer;vertical-align:middle}
 </style></head><body>
 
 <style>
@@ -784,6 +786,16 @@ const $=id=>document.getElementById(id), L="abcd";
 const strip=h=>h.replace(/<[^>]+>/g,"");
 const norm=s=>strip(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* --- mazo de tarjetas de repaso (compartido por las páginas, guardado en este equipo) --- */
+const DECK={k:"jcards",
+  all(){try{return JSON.parse(localStorage.getItem(this.k))||{}}catch(e){return {}}},
+  save(d){try{localStorage.setItem(this.k,JSON.stringify(d))}catch(e){}},
+  txt(h){const d=document.createElement("div");d.innerHTML=String(h??"");return d.textContent.trim()},
+  add(id,c,good){const d=this.all(),now=Date.now();let x=d[id];
+    if(!x){if(good&&!c.keepGood)return;x=d[id]={f:this.txt(c.f),b:this.txt(c.b),say:c.say||"",src:c.src,box:good?1:0,due:good?now+864e5:now,miss:0,seen:0,t:now}}
+    else{x.f=this.txt(c.f);x.b=this.txt(c.b);x.say=c.say||x.say}
+    if(!good){x.miss++;x.box=0;x.due=now}
+    this.save(d)}};
 let wk, W, checked=false, picked=new Set(), hi=-1, shown=[];
 
 const keys=Object.keys(WEEKS).sort((a,b)=>b-a);
@@ -825,6 +837,7 @@ function check(){
     const box=$("q"+i), me=a[i];
     box.querySelectorAll(".op").forEach(op=>{const j=+op.dataset.j; if(j===c)op.classList.add("right"); else if(j===me)op.classList.add("wrong"); op.querySelector("input").disabled=true});
     const good=me===c; if(good)ok++; else wrongIdx.push(i);
+    if(!good){const B=WEEKS[wk].q[i];DECK.add("k:"+wk+":"+i,{f:"Semana "+wk+" · "+B[1],b:B[2][B[3]]+" · "+B[4],say:"",src:"Quiz kanji semana "+wk},false)}
     box.classList.add(good?"ok":"bad");
     box.querySelector(".fb").innerHTML=good?`<b class="t">${U().ok}</b>${e}`:
       `<b class="t">${me===undefined?U().none:U().chose(L[me])}${U().right(L[c],RO(ops[c]))}</b>${e}`;
@@ -834,6 +847,7 @@ function check(){
   $("rh").textContent=p>=.875?U().h1:p>=.6?U().h2:U().h3;
   $("rp").textContent=wrongIdx.length?U().wr(wrongIdx.length):U().perfect;
   $("wrongs").innerHTML=wrongIdx.map(i=>`<button class="chip" type="button" data-i="${i}">${U().chip(i+1)}</button>`).join("");
+  if(wrongIdx.length)$("wrongs").insertAdjacentHTML("beforeend",`<a class="chip mis" href="../minna/#tarjetas-${encodeURIComponent("Quiz kanji semana "+wk)}">🃏 Repasar mis errores</a>`);
   $("res").classList.remove("on"); void $("res").offsetWidth; $("res").classList.add("on");
   $("res").scrollIntoView({behavior:"smooth",block:"start"});
   $("check").disabled=true; $("check").textContent=U().check; renderTags();
@@ -1133,7 +1147,8 @@ function strokeCell(ch,k,final){
 function strokes(ch){const n=STROKES[ch]?STROKES[ch].p.length:0;let s="";for(let k=1;k<=n;k++)s+=strokeCell(ch,k);return s+strokeCell(ch,0,true)}
 function table(t){
   const rc=t.cols.indexOf("Rōmaji"), cl=i=>i===rc?' class="rcol r"':"";
-  return `${t.h?`<h3 class="mh">${t.h}</h3>`:""}<div class="scroll"><table class="mt"><thead><tr>${t.cols.map((c,i)=>`<th${cl(i)}>${c}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr${r[t.cols.length]?' class="x"':""}>${t.cols.map((_,i)=>`<td${i===rc?' class="rcol r"':(i===0||(t.kc||[]).includes(i))?` class="k${t.big?" big":""}"`:""}>${r[i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${t.note?`<p class="mn">${t.note}</p>`:""}`}
+  const hc=t.cols.indexOf("Hiragana"),SAY=r=>hc>=0?`<button class="say" type="button" data-say="${String(r[hc]).replace(/<[^>]+>/g,"").replace(/"/g,"")}" aria-label="Escuchar">🔊</button>`:"";
+  return `${t.h?`<h3 class="mh">${t.h}</h3>`:""}<div class="scroll"><table class="mt"><thead><tr>${t.cols.map((c,i)=>`<th${cl(i)}>${c}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr${r[t.cols.length]?' class="x"':""}>${t.cols.map((_,i)=>`<td${i===rc?' class="rcol r"':(i===0||(t.kc||[]).includes(i))?` class="k${t.big?" big":""}"`:""}>${i===0?SAY(r):""}${r[i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${t.note?`<p class="mn">${t.note}</p>`:""}`}
 const GOJ=[["あいうえお", "アイウエオ", ["a", "i", "u", "e", "o"]], ["かきくけこ", "カキクケコ", ["ka", "ki", "ku", "ke", "ko"]], ["さしすせそ", "サシスセソ", ["sa", "shi", "su", "se", "so"]], ["たちつてと", "タチツテト", ["ta", "chi", "tsu", "te", "to"]], ["なにぬねの", "ナニヌネノ", ["na", "ni", "nu", "ne", "no"]], ["はひふへほ", "ハヒフヘホ", ["ha", "hi", "fu", "he", "ho"]], ["まみむめも", "マミムメモ", ["ma", "mi", "mu", "me", "mo"]], ["や・ゆ・よ", "ヤ・ユ・ヨ", ["ya", "·", "yu", "·", "yo"]], ["らりるれろ", "ラリルレロ", ["ra", "ri", "ru", "re", "ro"]], ["わ・・・を", "ワ・・・ヲ", ["wa", "·", "·", "·", "wo"]], ["ん・・・・", "ン・・・・", ["n", "·", "·", "·", "·"]]];
 function chart(col,learned,id){
   return `<div class="goj">${GOJ.map(r=>[...r[col]].map((c,i)=>c==="・"?`<span class="gc e"></span>`:`<${learned.has(c)?`a href="#" data-go="${id}-${c}"`:"span"} class="gc${learned.has(c)?" on":""}"><b>${c}</b><small class="ro">${r[2][i]}</small></${learned.has(c)?"a":"span"}>`).join("")).join("")}</div>`;
@@ -1349,5 +1364,11 @@ load(WEEKS[last]?last:"8");
 setView(location.hash.slice(1));
 {const sm=store.get("kq-mode");setMode(sm||(store.get("kq-lang")==="ja"?"j":store.get("kq-kana")?"k":"r"))}
 }
+
+/* voz japonesa del navegador para las lecturas */
+const KTTS={v:null,pick(){if(!("speechSynthesis" in window))return;const ja=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)),sc=v=>(/natural|neural|online|premium|enhanced|mejorad|siri|google/i.test(v.name)?10:0)+(/nanami|keita|kyoko|otoya/i.test(v.name)?3:0);this.v=ja.sort((a,b)=>sc(b)-sc(a))[0]||null},
+ say(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(this.v)u.voice=this.v;u.rate=.85;speechSynthesis.speak(u)}};
+if("speechSynthesis" in window){KTTS.pick();speechSynthesis.addEventListener?.("voiceschanged",()=>KTTS.pick())}
+document.addEventListener("click",e=>{const b=e.target.closest("button.say");if(b){e.preventDefault();KTTS.say(b.dataset.say)}});
 </script>
 </body></html>
