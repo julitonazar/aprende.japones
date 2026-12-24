@@ -90,7 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #dForm{display:flex;gap:8px;margin:12px 0 4px}#dIn{flex:1;min-height:48px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);font-size:20px}
 .hint{color:var(--mut);font-size:14px;margin:4px 0}.fb .kjw{color:var(--red);font-weight:700}
 .miss .kt{float:right}
-@media(max-width:560px){#vtabs{display:grid;grid-template-columns:repeat(5,1fr)}#vtabs button{padding:6px 2px;font-size:12px}}
+@media(max-width:560px){#vtabs{display:grid;grid-template-columns:repeat(3,1fr)}#vtabs button{padding:6px 2px;font-size:12px}}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.stats span{flex:1;min-width:90px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--mut)}.stats b{display:block;font-size:26px;color:var(--ink)}
 .fc .src{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--red)}.fc .qs{font-size:19px}
 .cta.no{background:var(--red)}
@@ -108,6 +108,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .jp,.kjw,.ro{overflow-wrap:anywhere}
 .miss li{display:flow-root}
 .dl li.playing .bub{border-color:var(--red);box-shadow:0 0 0 3px var(--redbg)}.dl li.playing .who{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.dl li.playing .who::before{content:"🗣️ ";}
+.scene{display:block;width:100%;max-width:420px;margin:4px auto 6px;color:var(--ink);background:light-dark(#fbf8f1,#1b1814);border-radius:12px}
+.drf{display:flex;gap:8px;margin:8px 0 4px}.drf input{flex:1;min-width:0;min-height:48px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);font-size:18px}
+.bh{display:flex;gap:8px;align-items:flex-start}.bh .jp{flex:1}.dr .fb .es{margin-top:4px}
 .foot{color:var(--mut);font-size:13px;margin:30px 0 40px;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
 <header class="top"><div class="wrap">
@@ -118,7 +121,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div></header>
 <div class="wrap">
   <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las tres primeras lecciones del libro, con quizzes.</p>
-  <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="dlg">💬 Diálogo</button><button data-v="dict">🎧 Dictado</button><button data-v="quiz">✅ Quiz</button></nav>
+  <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="dlg">💬 Diálogo</button><button data-v="dict">🎧 Dictado</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
   <main id="main"></main>
   <p class="foot">El vocabulario sigue el orden de las lecciones 1 a 3 de Minna no Nihongo I (みんなの日本語 初級I). Las explicaciones, los ejemplos y las preguntas son nuestros: para los diálogos y ejercicios, usa tu libro.</p>
 </div>
@@ -460,12 +463,12 @@ function fcAnswer(id,good){const d=DECK.all(),c=d[id];if(!c)return;const now=Dat
 function warmup(l){const d=DECK.all(),now=Date.now(),n=Object.keys(d).filter(i=>d[i].due<=now).length;if(!n)return "";
   return `<div class="warm"><b>🔥 Calentamiento</b> · tienes ${n} ${n===1?"tarjeta pendiente":"tarjetas pendientes"} de lo que fallaste antes. <button class="cta" data-warm="${l}">Repasar ${Math.min(3,n)} antes de empezar</button></div>`}
 /* --- avance por lección (en este equipo) --- */
-const PARTS=[["voc","Vocabulario"],["gram","Gramática"],["dlg","Diálogo"],["dict","Dictado"],["quiz","Quiz"]];
+const PARTS=[["voc","Vocabulario"],["gram","Gramática"],["dlg","Diálogo"],["dict","Dictado"],["draw","Dibujos"],["quiz","Quiz"]];
 function getProg(n){return store.get("prog"+n,{})}
 function progN(n){const p=getProg(n);return PARTS.filter(([k])=>p[k]!=null).length}
 function markProg(n,k,v){if(typeof n!=="number")return;const p=getProg(n);p[k]=Math.max(p[k]??-1,v);store.set("prog"+n,p);renderTabs()}
 function progBar(n){const p=getProg(n),c=progN(n);
-  return `<div class="pg"><div class="prog"><span>Tu avance: ${c} de 5</span><span class="bar"><i style="width:${c/5*100}%"></i></span></div><div class="pgp">${PARTS.map(([k,t])=>`<span class="${p[k]!=null?"on":""}">${p[k]!=null?"✓":"○"} ${t}${(k==="quiz"||k==="dict")&&p[k]!=null?` ${p[k]}%`:""}</span>`).join("")}</div></div>`}
+  return `<div class="pg"><div class="prog"><span>Tu avance: ${c} de ${PARTS.length}</span><span class="bar"><i style="width:${c/PARTS.length*100}%"></i></span></div><div class="pgp">${PARTS.map(([k,t])=>`<span class="${p[k]!=null?"on":""}">${p[k]!=null?"✓":"○"} ${t}${(k==="quiz"||k==="dict")&&p[k]!=null?` ${p[k]}%`:""}</span>`).join("")}</div></div>`}
 /* --- examen tipo JLPT N5 (práctica propia, preguntas originales armadas con lo visto) --- */
 const KW=[["一つ","ひとつ","uno (cosa)"],["二人","ふたり","dos personas"],["三月","さんがつ","marzo"],["四日","よっか","día 4"],["五百","ごひゃく","quinientos"],["六時","ろくじ","las seis"],["七つ","ななつ","siete (cosas)"],["八百","はっぴゃく","ochocientos"],["九月","くがつ","septiembre"],["十日","とおか","día 10"],["百円","ひゃくえん","cien yenes"],["千円","せんえん","mil yenes"],["一万","いちまん","diez mil"],["日曜日","にちようび","domingo"],["月曜日","げつようび","lunes"],["火曜日","かようび","martes"],["水","みず","agua"],["木","き","árbol"],["金曜日","きんようび","viernes"],["土曜日","どようび","sábado"],["今年","ことし","este año"],["何時","なんじ","¿qué hora?"],["三十分","さんじゅっぷん","treinta minutos"],["半分","はんぶん","la mitad"],["大きい","おおきい","grande"],["小さい","ちいさい","pequeño"],["中国","ちゅうごく","China"],["上","うえ","arriba"],["下","した","abajo"],["日本人","にほんじん","japonés (persona)"],["三人","さんにん","tres personas"],["入口","いりぐち","entrada"],["目","め","ojo"],["手","て","mano"],["足","あし","pie"],["山","やま","montaña"],["川","かわ","río"],["田中","たなか","Tanaka (apellido)"],["力","ちから","fuerza"],["男の人","おとこのひと","hombre"],["女の子","おんなのこ","niña"],["子ども","こども","niño"],["本","ほん","libro"],["休み","やすみ","descanso"],["学生","がくせい","estudiante"],["先生","せんせい","profesor"]];
 function rng(seed){let x=seed*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280}}
@@ -508,6 +511,69 @@ function examDone(){
   ${Q.miss.length?`<h2 class="mh">Para repasar</h2><ul class="miss">`+Q.miss.map(q=>`<li><p class="qs">${esc(q.s)}</p>${q.j?JP(q.j):""}${q.say?`<button class="kt" data-say="${esc(q.say)}">🔊</button> `+JP(q.say):""}<p class="ans">Respuesta: ${q.jo?JP(q.o[0]):esc(q.o[0])}</p><p class="es">${esc(q.e)}</p></li>`).join("")+`</ul>`:""}
   <div class="next spk" style="justify-content:center">${Q.miss.length?`<button class="cta no" data-mis="Examen N5 versión ${Q.v}">🃏 Repasar mis errores</button>`:""}<button class="cta" data-l="x">Elegir otra versión</button></div>`;
 }
+/* --- Describe el dibujo: escenas propias en SVG; cada uno escribe la frase --- */
+const DRAW={
+1:[
+ {s:[["bld",222,40,"だいがく"],["e",96,120,64,"🧑‍🎓"],["tag",96,150,"ケン"]],ans:["ケンさんは がくせいです。","ケンさんは だいがくの がくせいです。"],es:"Ken es estudiante.",h:"¿Qué es Ken?"},
+ {s:[["bld",222,40,"びょういん"],["e",96,120,64,"🧑‍⚕️"],["tag",96,150,"トマス"]],ans:["トマスさんは いしゃです。","トマスさんは びょういんの いしゃです。"],es:"Tomás es médico.",h:"¿Qué es Tomás?"},
+ {s:[["e",100,112,64,"🙋‍♀️"],["tag",100,150,"アナ"],["flag",225,90]],ans:["アナさんは チリじんです。","アナさんは チリから きました。"],es:"Ana es chilena.",h:"¿De dónde es Ana?"},
+ {s:[["e",80,112,58,"🧑‍🎓"],["tag",80,150,"マリア"],["e",240,112,58,"🧑‍🎓"],["tag",240,150,"わたし"],["t",160,95,"＋",28]],ans:["わたしも がくせいです。","マリアさんは がくせいです。わたしも がくせいです。"],es:"Yo también soy estudiante.",h:"Ella es estudiante. ¿Y tú?"},
+ {s:[["e",90,112,64,"🧑‍🏫"],["tag",90,150,"リン"],["e",232,92,46,"🧑‍⚕️"],["x",232,80]],ans:["リンさんは いしゃじゃ ありません。","リンさんは いしゃでは ありません。","リンさんは いしゃじゃ ありません。せんせいです。","リンさんは いしゃでは ありません。せんせいです。"],es:"Lin no es médica.",h:"¿Lin es médica?"},
+ {s:[["e",110,118,64,"🧒"],["tag",110,152,"ルカス"],["t",235,108,"9さい",34]],ans:["ルカスくんは きゅうさいです。","ルカスくんは 9さいです。"],es:"Lucas tiene nueve años.",h:"¿Cuántos años tiene Lucas?"}],
+2:[
+ {s:[["p",70,"わたし"],["e",130,108,48,"📖"],["near",130]],ans:["これは ほんです。"],es:"Esto es un libro.",h:"Lo tienes tú en la mano."},
+ {s:[["p",70,"わたし"],["p",250,"あなた"],["e",200,108,44,"☂️"],["near",200]],ans:["それは かさです。"],es:"Eso es un paraguas.",h:"Lo tiene la otra persona."},
+ {s:[["p",50,"わたし"],["p",130,"あなた"],["e",270,70,40,"🚗"],["far",270]],ans:["あれは くるまです。"],es:"Aquello es un auto.",h:"Está lejos de los dos."},
+ {s:[["p",70,"わたし"],["e",140,108,48,"🎒"],["tag",175,150,"マリア"]],ans:["これは マリアさんの かばんです。","マリアさんの かばんです。"],es:"Esta es la mochila de María.",h:"¿De quién es la mochila?"},
+ {s:[["p",70,"わたし"],["book",150,72,"にほんご"],["near",150]],ans:["これは にほんごの ほんです。"],es:"Este es un libro de japonés.",h:"¿Libro de qué?"},
+ {s:[["p",70,"わたし"],["e",140,108,44,"⌚"],["tag",185,150,"わたし"]],ans:["この とけいは わたしのです。","これは わたしの とけいです。"],es:"Este reloj es mío.",h:"Di que es tuyo."}],
+3:[
+ {s:[["p",60,"わたし"],["sign",250,40,"🚻","トイレ"],["far",250]],ans:["トイレは あそこです。","おてあらいは あそこです。"],es:"El baño está allá.",h:"¿Dónde está el baño?"},
+ {s:[["p",70,"わたし"],["sign",190,30,"🏫","きょうしつ"],["herebox"]],ans:["ここは きょうしつです。"],es:"Aquí es la sala de clases.",h:"¿Qué es aquí?"},
+ {s:[["e",120,110,64,"🍷"],["flag",225,90]],ans:["これは チリの ワインです。","チリの ワインです。"],es:"Este es vino chileno.",h:"¿De dónde es el vino?"},
+ {s:[["e",120,110,64,"👔"],["price",235,96,"3,000えん"]],ans:["この ネクタイは さんぜんえんです。","この ネクタイは 3000えんです。","この ネクタイは さんぜん えんです。","ネクタイは さんぜんえんです。"],es:"Esta corbata cuesta 3.000 yenes.",h:"¿Cuánto cuesta la corbata?"},
+ {s:[["floors"],["e",232,62,36,"👟"]],ans:["くつ うりばは さんがいです。","くつうりばは さんがいです。","くつは さんがいです。"],es:"La sección de zapatos está en el tercer piso.",h:"¿En qué piso están los zapatos?"},
+ {s:[["p",60,"てんいん"],["e",250,90,54,"🛗"],["t",250,140,"エレベーター",13],["far",250]],ans:["エレベーターは あちらです。","エレベーターは あそこです。"],es:"El ascensor está por allá.",h:"Responde con cortesía: ¿dónde está el ascensor?"}]
+};
+function drawSVG(parts){
+  const E=[];
+  parts.forEach(p=>{const [k]=p;
+    if(k==="e")E.push(`<text x="${p[1]}" y="${p[2]}" font-size="${p[3]}" text-anchor="middle">${p[4]}</text>`);
+    else if(k==="t")E.push(`<text x="${p[1]}" y="${p[2]}" font-size="${p[4]||16}" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>`);
+    else if(k==="tag")E.push(`<g><rect x="${p[1]-34}" y="${p[2]}" width="68" height="22" rx="11" fill="#c8102e"/><text x="${p[1]}" y="${p[2]+16}" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text></g>`);
+    else if(k==="bld")E.push(`<g><rect x="${p[1]-52}" y="${p[2]}" width="104" height="110" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${p[1]-60} ${p[2]} L${p[1]} ${p[2]-24} L${p[1]+60} ${p[2]}Z" fill="none" stroke="currentColor" stroke-width="2"/>${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${p[1]-38+c*46}" y="${p[2]+14+r*30}" width="30" height="18" rx="3" fill="currentColor" opacity=".18"/>`).join("")).join("")}<text x="${p[1]}" y="${p[2]+130}" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text></g>`);
+    else if(k==="flag")E.push(`<g transform="translate(${p[1]-45},${p[2]-40})"><rect width="90" height="60" fill="#fff" stroke="currentColor"/><rect y="30" width="90" height="30" fill="#d52b1e"/><rect width="30" height="30" fill="#0039a6"/><text x="15" y="22" font-size="18" text-anchor="middle" fill="#fff">★</text><text x="45" y="82" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">チリ</text></g>`);
+    else if(k==="x")E.push(`<g stroke="#c8102e" stroke-width="6" stroke-linecap="round"><line x1="${p[1]-26}" y1="${p[2]-26}" x2="${p[1]+26}" y2="${p[2]+26}"/><line x1="${p[1]+26}" y1="${p[2]-26}" x2="${p[1]-26}" y2="${p[2]+26}"/></g>`);
+    else if(k==="p")E.push(`<text x="${p[1]}" y="128" font-size="58" text-anchor="middle">🧍</text><text x="${p[1]}" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[2]}</text>`);
+    else if(k==="near")E.push(`<circle cx="${p[1]}" cy="94" r="36" fill="none" stroke="#1f7a4d" stroke-width="2.5" stroke-dasharray="5 4"/>`);
+    else if(k==="far")E.push(`<path d="M95 150 Q ${(95+p[1])/2} 175 ${p[1]} 150" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><text x="${(95+p[1])/2}" y="176" font-size="12" text-anchor="middle" fill="currentColor">lejos</text>`);
+    else if(k==="book")E.push(`<g><rect x="${p[1]-30}" y="${p[2]}" width="60" height="44" rx="4" fill="#c8102e"/><text x="${p[1]}" y="${p[2]+27}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text></g>`);
+    else if(k==="sign")E.push(`<g><rect x="${p[1]-50}" y="${p[2]}" width="100" height="74" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${p[1]}" y="${p[2]+44}" font-size="34" text-anchor="middle">${p[3]}</text><text x="${p[1]}" y="${p[2]+66}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[4]}</text></g>`);
+    else if(k==="herebox")E.push(`<rect x="20" y="20" width="280" height="150" rx="14" fill="none" stroke="#1f7a4d" stroke-width="2.5" stroke-dasharray="6 5"/>`);
+    else if(k==="price")E.push(`<g><rect x="${p[1]-58}" y="${p[2]-26}" width="116" height="40" rx="8" fill="#ffd60a" stroke="currentColor"/><text x="${p[1]}" y="${p[2]+1}" font-size="18" text-anchor="middle" font-weight="900" fill="#1a1a1a">${p[3]}</text></g>`);
+    else if(k==="floors")E.push(`<g>${[3,2,1].map((f,i)=>`<rect x="150" y="${14+i*46}" width="150" height="44" rx="4" fill="${f===3?"#fdecee":"none"}" stroke="currentColor" stroke-width="2"/><text x="170" y="${42+i*46}" font-size="15" font-weight="700" fill="currentColor">${f}F</text>`).join("")}</g><text x="75" y="120" font-size="56" text-anchor="middle">🏬</text>`);
+  });
+  return `<svg class="scene" viewBox="0 0 320 180" role="img" aria-label="Dibujo para describir">${E.join("")}</svg>`;
+}
+function drawOk(it,inp){return it.ans.some(a=>dictOk(a,inp))}
+function drawView(n){
+  const D=DRAW[n],ex=D[0];
+  let h=`<h2 class="mh">🖼️ Describe el dibujo · <span lang="ja">えを みて かきましょう</span><small class="trom">e o mite kakimashō</small></h2>
+  <p class="cnt">Mira cada dibujo y escribe la frase en japonés, en hiragana, katakana o rōmaji. Usa lo que vimos en esta lección. Primero va un ejemplo resuelto.</p>
+  <div class="qc dr ex"><p class="src">Ejemplo</p>${drawSVG(ex.s)}<p class="hint">${esc(ex.h)}</p><div class="fb g"><div class="bh">${JP(ex.ans[0])}<button class="say" data-say="${esc(ex.ans[0])}" aria-label="Escuchar">🔊</button></div><span class="es">${esc(ex.es)}</span></div></div>`;
+  D.slice(1).forEach((it,i)=>{h+=`<div class="qc dr" data-i="${i+1}"><p class="src">Dibujo ${i+1}</p>${drawSVG(it.s)}<p class="hint">${esc(it.h)}</p>
+    <form class="drf" autocomplete="off"><input lang="ja" placeholder="Escribe la frase…" aria-label="Tu frase para el dibujo ${i+1}" autocapitalize="off" spellcheck="false"><button class="cta">Revisar</button></form><div class="fb" hidden></div></div>`});
+  return h+`<div class="next"><button class="cta" data-go="quiz">Al quiz ›</button></div>`;
+}
+document.addEventListener("submit",e=>{const f=e.target.closest(".drf");if(!f)return;e.preventDefault();
+  const box=f.closest(".dr"),it=DRAW[cur.l][+box.dataset.i],inp=f.querySelector("input"),v=inp.value;if(!v.trim())return;
+  const good=drawOk(it,v),fb=box.querySelector(".fb"),tries=(+box.dataset.t||0)+1;box.dataset.t=tries;fb.hidden=false;fb.className="fb "+(good?"g":"b");
+  const model=`<div class="bh">${JP(it.ans[0])}<button class="say" data-say="${esc(it.ans[0])}" aria-label="Escuchar">🔊</button></div><span class="es">${esc(it.es)}</span>${it.ans.length>1?`<span class="es">También vale: ${it.ans.slice(1).map(esc).join(" · ")}</span>`:""}`;
+  if(good||tries>=2){inp.disabled=true;f.querySelector("button").disabled=true;fb.innerHTML=`<b>${good?"せいかい！ ¡Correcto!":"ざんねん… Una forma de decirlo:"}</b>`+model;
+    DECK.add("w:"+cur.l+":"+box.dataset.i,{f:"🖼️ Describe: "+it.h+" ("+it.es+")",b:it.ans[0]+" · "+ro(it.ans[0]),say:it.ans[0],src:"Dibujos lección "+cur.l},good&&tries===1);
+    if(document.querySelectorAll(".dr[data-i] input:disabled").length===DRAW[cur.l].length-1)markProg(cur.l,"draw",1);}
+  else fb.innerHTML=`<b>Casi.</b> Revisa las partículas (は, の, も) y que termine en です, y prueba otra vez.`;
+});
 /* --- kana → rōmaji (Hepburn, con macrones) --- */
 const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const YO={きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo",てぃ:"ti",でぃ:"di",ふぁ:"fa",ふぃ:"fi",ふぇ:"fe",ふぉ:"fo",うぃ:"wi",うぇ:"we",しぇ:"she",じぇ:"je",ちぇ:"che"};
@@ -546,7 +612,7 @@ function renderTabs(){
   document.querySelectorAll("#ltabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.l==String(cur.l))));
   document.querySelectorAll("#vtabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===cur.v)));
   $("vtabs").hidden=cur.l==="r"||cur.l==="c"||cur.l==="x";
-  [1,2,3].forEach(n=>{const b=document.querySelector(`#ltabs [data-l="${n}"]`);if(b)b.classList.toggle("done",progN(n)===5)});
+  [1,2,3].forEach(n=>{const b=document.querySelector(`#ltabs [data-l="${n}"]`);if(b)b.classList.toggle("done",progN(n)===PARTS.length)});
 }
 function go(l,v){cur={l,v:l==="r"?"quiz":l==="c"?"cards":l==="x"?"exam":(v||"voc")};history.replaceState(null,"","#"+(l==="r"?"repaso":l==="c"?"tarjetas":l==="x"?"examen":"l"+l+"-"+cur.v));renderTabs();render();window.scrollTo({top:0})}
 
@@ -575,7 +641,9 @@ function render(){
     D.q.map((q,i)=>{const ord=shuf(q[1].map((t,k)=>({t,ok:k===0})));return `<div class="qc dq" data-a="${ord.findIndex(o=>o.ok)}"><p class="qs">${i+1}. ${esc(q[0])}</p><div class="ops">${ord.map((o,k)=>`<button class="op dop" data-k="${k}">${esc(o.t)}</button>`).join("")}</div><div class="fb" hidden data-e="${esc(q[2])}"></div></div>`}).join("")+
     `</section><div class="next"><button class="cta" data-go="dict">Al dictado ›</button></div>`;
   }else if(cur.v==="dict"){
-    h+=`<h2 class="mh">🎧 Dictado · <span lang="ja">ディクテーション</span><small class="trom">dikutēshon</small></h2><p class="cnt">10 dictados por lección, entre palabras y frases (más frases en cada lección nueva). Puedes escribir en hiragana, katakana o rōmaji, y tienes dos intentos por cada una.</p><div id="dict"></div><div class="next"><button class="cta" data-go="quiz">Al quiz ›</button></div>`;
+    h+=`<h2 class="mh">🎧 Dictado · <span lang="ja">ディクテーション</span><small class="trom">dikutēshon</small></h2><p class="cnt">10 dictados por lección, entre palabras y frases (más frases en cada lección nueva). Puedes escribir en hiragana, katakana o rōmaji, y tienes dos intentos por cada una.</p><div id="dict"></div><div class="next"><button class="cta" data-go="draw">A los dibujos ›</button></div>`;
+  }else if(cur.v==="draw"){
+    h+=drawView(Ls.n);
   }else{h+=`<div id="quiz"></div>`}
   m.innerHTML=h;
   if(cur.v==="quiz")startQuiz(cur.l);
@@ -661,7 +729,7 @@ document.addEventListener("click",e=>{
 });
 (function init(){
   setRo(store.get("ro",true));
-  let h=location.hash.slice(1);const m=h.match(/^l([123])-(voc|gram|dlg|dict|quiz)$/);
+  let h=location.hash.slice(1);const m=h.match(/^l([123])-(voc|gram|dlg|dict|draw|quiz)$/);
   const mf=h.match(/^tarjetas-(.+)$/);if(mf){FC.f=decodeURIComponent(mf[1]);h="tarjetas"}
   if(h==="examen")cur={l:"x",v:"exam"};else if(h==="repaso")cur={l:"r",v:"quiz"};else if(h==="tarjetas")cur={l:"c",v:"cards"};else if(m)cur={l:+m[1],v:m[2]};
   renderTabs();render();

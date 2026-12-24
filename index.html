@@ -53,7 +53,7 @@ h1{font:800 clamp(34px,8vw,52px)/1.05 "M PLUS Rounded 1c",sans-serif;margin:0 0 
 <h3 class="lvl"><b>N5</b> el primer nivel</h3>
 <a class="song" href="minna/">
  <span class="ico">み</span>
- <span><h2>Vocabulario, gramática, diálogo y dictado<span class="new">🎄 nuevo</span></h2><p>みんなの日本語 · Minna no Nihongo · lecciones 1 a 3 · con audio y un quiz por lección</p><p id="avance" class="av"></p></span>
+ <span><h2>Vocabulario, gramática, diálogo y dictado<span class="new">🎄 nuevo</span></h2><p>みんなの日本語 · Minna no Nihongo · lecciones 1 a 3 · con audio, dibujos para describir y un quiz por lección</p><p id="avance" class="av"></p></span>
  <span class="go">›</span>
 </a>
 <a class="song" href="kanji/">
@@ -112,5 +112,5 @@ document.getElementById("sndTest").onclick=()=>{const o=document.getElementById(
   setTimeout(()=>{if(!o.textContent.startsWith("❌"))o.textContent=o.textContent.replace("⏳ Probando…","✅ Si escuchaste “konnichiwa”, el audio funciona.")+" Si no escuchaste nada, revisa el modo silencio y el volumen.";},2600);
 };
 try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const t=[1,2,3].map(c),s=t.reduce((a,b)=>a+b,0);
-if(s)document.getElementById("avance").innerHTML="Tu avance: "+t.map((x,i)=>"L"+(i+1)+" "+x+"/5").join(" · ")+' <span class="pb"><i style="width:'+(s/15*100)+'%"></i></span>';}catch(e){}
+if(s)document.getElementById("avance").innerHTML="Tu avance: "+t.map((x,i)=>"L"+(i+1)+" "+x+"/6").join(" · ")+' <span class="pb"><i style="width:'+(s/18*100)+'%"></i></span>';}catch(e){}
 </script></body></html>
