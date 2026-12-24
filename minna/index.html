@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estudio JLPT N5 · Minna no Nihongo 1 a 3</title>
+<title>Estudio JLPT N5 · Minna no Nihongo 1 a 6</title>
 <meta name="claude:search" content="Lecciones 1, 2 y 3 de Minna no Nihongo para principiantes: vocabulario en tarjetas con kana, kanji, rōmaji y significado; gramática explicada en español con ejemplos propios; y quiz de alternativas por lección más un repaso mezclado, con corrección y explicación.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -124,14 +124,14 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
 <header class="top"><div class="wrap">
   <a class="home" href="../">‹ Menú</a>
   <div class="brand">Estudio JLPT <span>·</span> N5</div>
-  <nav class="tabs" id="ltabs" aria-label="Lección"><button data-l="1">L1 第1課</button><button data-l="2">L2 第2課</button><button data-l="3">L3 第3課</button><button data-l="r">🎄 Repaso</button><button data-l="c">🃏 Tarjetas</button><button data-l="x">📝 Examen</button></nav>
+  <nav class="tabs" id="ltabs" aria-label="Lección"><button data-l="1">L1 第1課</button><button data-l="2">L2 第2課</button><button data-l="3">L3 第3課</button><button data-l="4">L4 第4課</button><button data-l="5">L5 第5課</button><button data-l="6">L6 第6課</button><button data-l="r">🎄 Repaso</button><button data-l="c">🃏 Tarjetas</button><button data-l="x">📝 Examen</button></nav>
   <button class="kt" id="roBtn" aria-pressed="false">Ocultar rōmaji</button>
 </div></header>
 <div class="wrap">
-  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las tres primeras lecciones del libro, con quizzes.</p>
+  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 1 a 6 del libro, con quizzes.</p>
   <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="dlg">💬 Diálogo</button><button data-v="dict">🎧 Dictado</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
   <main id="main"></main>
-  <p class="foot">El vocabulario sigue el orden de las lecciones 1 a 3 de Minna no Nihongo I (みんなの日本語 初級I). Las explicaciones, los ejemplos y las preguntas son nuestros: para los diálogos y ejercicios, usa tu libro.</p>
+  <p class="foot">El vocabulario sigue el orden de las lecciones 1 a 6 de Minna no Nihongo I (みんなの日本語 初級I). Las explicaciones, los ejemplos y las preguntas son nuestros: para los diálogos y ejercicios, usa tu libro.</p>
 </div>
 <script>
 /* Datos de las lecciones. Vocabulario según la lista de Minna no Nihongo I; explicaciones, ejemplos y preguntas escritos por Julito para el grupo. */
@@ -409,7 +409,7 @@ function dictItems(Ls){
   const ws=[];Ls.voc.forEach(([g,list])=>{list.forEach(w=>{if(!/[～（(]/.test(w[0])&&w[0].length>=2)ws.push({j:w[0],kj:w[1],es:w[2],ex:g==="Expresiones"})})});
   const sent=[];Ls.gram.forEach(g=>g.ex.forEach(([j,e])=>{const c=j.replace(/[、。？！\s]/g,"");if(c.length<=14&&!/[一-龯]/.test(j))sent.push({j,es:e,s:1})}));
   ws.filter(w=>w.ex&&w.j.length<=12).forEach(w=>sent.push(w));
-  const nS=Math.min(3+Ls.n,sent.length,9);
+  const nS=Math.min(3+Ls.n,sent.length,7);
   const words=shuf(ws.filter(w=>!w.ex&&!/ /.test(w.j))).slice(0,10-nS),phr=shuf(sent).slice(0,nS);
   return shuf([...words,...phr]);
 }
@@ -492,7 +492,7 @@ function examQs(v){
   /* 文法・読解 */
   const gram=[];L.forEach(Ls=>Ls.quiz.forEach(q=>gram.push(q)));
   sshuf(gram,r).slice(0,8).forEach(q=>qs.push({...q,sec:"bunpo"}));
-  const D=DLG[1+Math.floor(r()*3)];const lines=D.l.map(([who,j])=>`${who}：${j}`).join("\n");
+  const dk=Object.keys(DLG);const D=DLG[dk[Math.floor(r()*dk.length)]];const lines=D.l.map(([who,j])=>`${who}：${j}`).join("\n");
   D.q.forEach(q=>qs.push({sec:"bunpo",s:"Lee la conversación y responde: "+q[0],read:lines,o:q[1],e:q[2]}));
   /* 聴解 */
   const ex=[];L.forEach(Ls=>Ls.gram.forEach(g=>g.ex.forEach(x=>ex.push({j:x[0],es:x[1]}))));
@@ -503,7 +503,7 @@ function examQs(v){
 const SECN={moji:["文字・語彙","もじ・ごい · moji goi","Vocabulario y escritura"],bunpo:["文法・読解","ぶんぽう・どっかい · bunpō dokkai","Gramática y lectura"],chokai:["聴解","ちょうかい · chōkai","Comprensión auditiva"]};
 function examHome(){
   const res=store.get("exam",{});
-  $("main").innerHTML=`<div class="hero"><p class="num">N5 · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT N5 <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 1 a 3 de Minna no Nihongo y kanji de las semanas 1 a 9. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
+  $("main").innerHTML=`<div class="hero"><p class="num">N5 · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT N5 <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 1 a 6 de Minna no Nihongo y kanji de las semanas 1 a 9. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
   <div class="secs">${Object.values(SECN).map(([j,r,e])=>`<div><b lang="ja">${j}</b><small>${r}</small><span>${e}</span></div>`).join("")}</div>
   <h2 class="mh">Elige una versión</h2><div class="vers">${[1,2,3].map(v=>`<button class="vbtn" data-exam="${v}"><b>Versión ${v}</b><span>${res[v]!=null?`Tu mejor puntaje: ${res[v]}%`:"Sin hacer todavía"}</span></button>`).join("")}</div>
   <p class="cnt">Para esta práctica cuenta como aprobado sacar 60% o más en total y al menos 40% en cada parte. El JLPT real tiene sus propios puntajes mínimos.</p>${NOVOICE}`;
@@ -559,11 +559,12 @@ function drawSVG(parts){
     else if(k==="sign")E.push(`<g><rect x="${p[1]-50}" y="${p[2]}" width="100" height="74" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${p[1]}" y="${p[2]+44}" font-size="34" text-anchor="middle">${p[3]}</text><text x="${p[1]}" y="${p[2]+66}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[4]}</text></g>`);
     else if(k==="herebox")E.push(`<rect x="20" y="20" width="280" height="150" rx="14" fill="none" stroke="#1f7a4d" stroke-width="2.5" stroke-dasharray="6 5"/>`);
     else if(k==="price")E.push(`<g><rect x="${p[1]-58}" y="${p[2]-26}" width="116" height="40" rx="8" fill="#ffd60a" stroke="currentColor"/><text x="${p[1]}" y="${p[2]+1}" font-size="18" text-anchor="middle" font-weight="900" fill="#1a1a1a">${p[3]}</text></g>`);
+    else if(k==="clock"){const [,cx,cy,hh,mm]=p,r=46,ang=(d)=>(d-90)*Math.PI/180,ha=ang((hh%12)*30+mm*.5),ma=ang(mm*6);E.push(`<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fffdf8" stroke="currentColor" stroke-width="3"/>${[...Array(12)].map((_,i)=>{const a=ang(i*30);return `<line x1="${cx+Math.cos(a)*(r-8)}" y1="${cy+Math.sin(a)*(r-8)}" x2="${cx+Math.cos(a)*(r-3)}" y2="${cy+Math.sin(a)*(r-3)}" stroke="#1a1a1a" stroke-width="${i%3?1.5:3}"/>`}).join("")}<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ha)*24}" y2="${cy+Math.sin(ha)*24}" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ma)*36}" y2="${cy+Math.sin(ma)*36}" stroke="#b3122e" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="#1a1a1a"/></g>`)}
     else if(k==="floors")E.push(`<g>${[3,2,1].map((f,i)=>`<rect x="150" y="${14+i*46}" width="150" height="44" rx="4" fill="${f===3?"#fdecee":"none"}" stroke="currentColor" stroke-width="2"/><text x="170" y="${42+i*46}" font-size="15" font-weight="700" fill="currentColor">${f}F</text>`).join("")}</g><text x="75" y="120" font-size="56" text-anchor="middle">🏬</text>`);
   });
   return `<svg class="scene" viewBox="0 0 320 180" role="img" aria-label="Dibujo para describir">${E.join("")}</svg>`;
 }
-function drawOk(it,inp){return it.ans.some(a=>dictOk(a,inp))}
+function drawOk(it,inp){return it.ans.some(a=>dictOk(a,inp)||(!/^わたし/.test(a)&&dictOk("わたしは "+a,inp)))}
 function drawView(n){
   const D=DRAW[n],ex=D[0];
   let h=`<h2 class="mh">🖼️ Describe el dibujo · <span lang="ja">えを みて かきましょう</span><small class="trom">e o mite kakimashō</small></h2>
@@ -581,6 +582,169 @@ document.addEventListener("submit",e=>{const f=e.target.closest(".drf");if(!f)re
     DECK.add("w:"+cur.l+":"+box.dataset.i,{f:"🖼️ Describe: "+it.h+" ("+it.es+")",b:it.ans[0]+" · "+ro(it.ans[0]),say:it.ans[0],src:"Dibujos lección "+cur.l},good&&tries===1);
     if(document.querySelectorAll(".dr[data-i] input:disabled").length===DRAW[cur.l].length-1)markProg(cur.l,"draw",1);}
   else fb.innerHTML=`<b>Casi.</b> `+RI("Revisa las partículas (は, の, も) y que termine en です, y prueba otra vez.");
+});
+/* Lecciones 4 a 6 (agregadas 24 dic 2026). Vocabulario según Minna no Nihongo I; explicaciones, ejemplos y preguntas propios. */
+L.push(
+{n:4,t:"La hora y la rutina",jt:"なんじですか",
+intro:"Cómo decir la hora, de qué hora a qué hora pasa algo, y tus primeros verbos: levantarse, dormir, trabajar y estudiar, en presente y en pasado.",
+voc:[
+["Verbos",[["おきます","起きます","levantarse, despertar"],["ねます","寝ます","dormir, acostarse"],["はたらきます","働きます","trabajar"],["やすみます","休みます","descansar, faltar"],["べんきょうします","勉強します","estudiar"],["おわります","終わります","terminar"]]],
+["Lugares",[["ぎんこう","銀行","banco"],["ゆうびんきょく","郵便局","correo"],["としょかん","図書館","biblioteca"],["びじゅつかん","美術館","museo de arte"],["デパート","","tienda por departamentos"]]],
+["La hora",[["いま","今","ahora"],["～じ","～時","~ en punto (hora)"],["～ふん","～分","~ minutos"],["はん","半","y media"],["なんじ","何時","¿qué hora?"],["なんぷん","何分","¿cuántos minutos?"],["ごぜん","午前","a. m., en la mañana"],["ごご","午後","p. m., en la tarde"]]],
+["Momentos del día",[["あさ","朝","mañana (temprano)"],["ひる","昼","mediodía"],["ばん","晩","noche"],["きのう","昨日","ayer"],["きょう","今日","hoy"],["あした","明日","mañana (el día siguiente)"],["けさ","今朝","esta mañana"],["こんばん","今晩","esta noche"],["まいにち","毎日","todos los días"],["まいあさ","毎朝","todas las mañanas"],["まいばん","毎晩","todas las noches"],["やすみ","休み","descanso, día libre"],["ひるやすみ","昼休み","hora de almuerzo"],["しけん","試験","examen"],["かいぎ","会議","reunión"]]],
+["Días de la semana",[["げつようび","月曜日","lunes"],["かようび","火曜日","martes"],["すいようび","水曜日","miércoles"],["もくようび","木曜日","jueves"],["きんようび","金曜日","viernes"],["どようび","土曜日","sábado"],["にちようび","日曜日","domingo"],["なんようび","何曜日","¿qué día?"]]],
+["Expresiones",[["～から ～まで","","desde ~ hasta ~"],["たいへんですね","大変ですね","¡qué difícil!, ¡qué duro!"],["ばんごう","番号","número"],["なんばん","何番","¿qué número?"]]]
+],
+gram:[
+{p:"いま ～じ ～ふん です",t:"Decir la hora",d:"La hora es el número + じ, y los minutos el número + ふん (a veces suena ぷん). Ojo con las horas especiales: よじ (4), しちじ (7), くじ (9). Y media es はん.",
+ex:[["いま しちじです。","Son las siete."],["いま よじはんです。","Son las cuatro y media."],["いま くじ じゅっぷんです。","Son las nueve y diez."]]},
+{p:"V ます",t:"Verbo en presente (y futuro)",d:"La forma ます es cortés y sirve para lo que haces siempre y para lo que vas a hacer. El japonés no tiene un futuro aparte.",
+ex:[["わたしは まいあさ ろくじに おきます。","Me levanto a las seis todas las mañanas."],["あした べんきょうします。","Mañana voy a estudiar."]]},
+{p:"V ません ・ ました ・ ませんでした",t:"No, pasado y pasado negativo",d:"Cambia el final: ます (hago), ません (no hago), ました (hice), ませんでした (no hice).",
+ex:[["どようびは はたらきません。","Los sábados no trabajo."],["きのう べんきょうしました。","Ayer estudié."],["けさ あさごはんを たべませんでした。","Esta mañana no tomé desayuno."]]},
+{p:"(hora) に V",t:"A tal hora",d:"に marca el momento exacto en que pasa algo: una hora o un día de la semana. Con palabras como きょう, あした o まいにち no va に.",
+ex:[["じゅうじに ねます。","Me acuesto a las diez."],["にちようびに やすみます。","Descanso el domingo."],["あした やすみます。","Mañana descanso. (sin に)"]]},
+{p:"～から ～まで",t:"Desde ~ hasta ~",d:"から marca el inicio y まで el final, de horas, días o lugares. Se pueden usar solos.",
+ex:[["ぎんこうは くじから さんじまでです。","El banco abre de nueve a tres."],["ひるやすみは じゅうにじからです。","La hora de almuerzo es desde las doce."]]},
+{p:"N1 と N2",t:"N1 y N2",d:"と une sustantivos, como “y”. No une frases ni verbos: solo cosas o personas.",
+ex:[["やすみは どようびと にちようびです。","Los días libres son el sábado y el domingo."],["ぎんこうと ゆうびんきょく","el banco y el correo"]]},
+{p:"～ね",t:"¿Cierto? ¡Qué...!",d:"ね al final busca que el otro esté de acuerdo o muestra empatía, como “¿no?” o “¡qué...!”.",
+ex:[["まいにち じゅうじまで はたらきます。","Trabajo hasta las diez todos los días."],["たいへんですね。","¡Qué duro!"]]},
+{p:"なんじ ・ なんようび",t:"¿Qué hora? ¿Qué día?",d:"なん + じ pregunta la hora y なん + ようび el día de la semana. El número de teléfono se pregunta con なんばん.",
+ex:[["しけんは なんようびですか。","¿Qué día es el examen?"],["もくようびです。","Es el jueves."],["かいぎは なんじからですか。","¿A qué hora empieza la reunión?"]]}
+],
+quiz:[
+{s:"¿Cómo se dice “las cuatro”?",o:["よじ","しじ","よんじ","よっじ"],jo:1,e:"4 en punto es よじ, una de las horas especiales."},
+{s:"¿Cómo se dice “las siete”?",o:["しちじ","ななじ","ひちじ","しっじ"],jo:1,e:"7 en punto es しちじ."},
+{s:"¿Cómo se dice “las nueve”?",o:["くじ","きゅうじ","くうじ","ここのじ"],jo:1,e:"9 en punto es くじ."},
+{s:"¿Qué significa “はん”?",o:["y media","en punto","a. m.","p. m."],e:"よじはん = las cuatro y media."},
+{s:"¿Cuál es el pasado de “はたらきます”?",o:["はたらきました","はたらきません","はたらきませんでした","はたらきです"],jo:1,e:"ます → ました."},
+{s:"¿Cómo dices “ayer no estudié”?",o:["きのう べんきょうしませんでした。","きのう べんきょうしません。","きのう べんきょうしました。","あした べんきょうしませんでした。"],jo:1,e:"Pasado negativo: ませんでした."},
+{s:"Completa con la partícula que va.",j:"じゅういちじ ＿ ねます。",o:["に","と","から","まで"],e:"La hora exacta va con に."},
+{s:"¿En cuál NO se usa に?",o:["あした やすみます","ろくじに おきます","にちようびに やすみます","しちじはんに おきます"],jo:1,e:"Con きょう, あした o まいにち no va に."},
+{s:"Completa: “El correo abre de nueve a cinco”.",j:"ゆうびんきょくは くじ ＿ ごじ ＿ です。",o:["から ・ まで","まで ・ から","に ・ に","と ・ と"],e:"から = desde, まで = hasta."},
+{s:"¿Qué día es “もくようび”?",o:["jueves","martes","miércoles","viernes"],e:"もく = 木 (árbol): jueves."},
+{s:"Tu amigo trabaja hasta las once todos los días. ¿Qué le dices?",o:["たいへんですね。","そうですか。","どうぞ。","いらっしゃいませ。"],jo:1,e:"たいへんですね muestra empatía: ¡qué duro!"},
+{s:"¿Qué une と en “どようびと にちようび”?",o:["dos sustantivos: sábado y domingo","dos frases","un verbo y un sustantivo","una hora y un lugar"],e:"と une solo sustantivos."}
+]},
+{n:5,t:"¿Adónde vas?",jt:"どこへ いきますか",
+intro:"Cómo decir adónde vas, cómo vas (en tren, en bus, a pie), con quién y cuándo, más los meses y los días del mes.",
+voc:[
+["Verbos",[["いきます","行きます","ir"],["きます","来ます","venir"],["かえります","帰ります","volver (a casa o a tu país)"]]],
+["Lugares",[["がっこう","学校","colegio, escuela"],["スーパー","","supermercado"],["えき","駅","estación"]]],
+["Transporte",[["でんしゃ","電車","tren"],["ちかてつ","地下鉄","metro"],["しんかんせん","新幹線","tren bala"],["バス","","bus"],["タクシー","","taxi"],["じてんしゃ","自転車","bicicleta"],["ひこうき","飛行機","avión"],["ふね","船","barco"],["あるいて","歩いて","a pie, caminando"]]],
+["Personas",[["ひと","人","persona"],["ともだち","友達","amigo, amiga"],["かれ","彼","él, novio"],["かのじょ","彼女","ella, novia"],["かぞく","家族","familia"],["ひとりで","一人で","solo, sola"]]],
+["Semanas, meses y años",[["せんしゅう","先週","la semana pasada"],["こんしゅう","今週","esta semana"],["らいしゅう","来週","la próxima semana"],["せんげつ","先月","el mes pasado"],["こんげつ","今月","este mes"],["らいげつ","来月","el próximo mes"],["きょねん","去年","el año pasado"],["ことし","今年","este año"],["らいねん","来年","el próximo año"],["～がつ","～月","mes ~ (ろくがつ = junio)"],["なんがつ","何月","¿qué mes?"],["いつ","","¿cuándo?"],["たんじょうび","誕生日","cumpleaños"]]],
+["Días del mes",[["ついたち","1日","día 1"],["ふつか","2日","día 2"],["みっか","3日","día 3"],["よっか","4日","día 4"],["いつか","5日","día 5"],["むいか","6日","día 6"],["なのか","7日","día 7"],["ようか","8日","día 8"],["ここのか","9日","día 9"],["とおか","10日","día 10"],["はつか","20日","día 20"],["なんにち","何日","¿qué día del mes?"]]],
+["Expresiones",[["どう いたしまして","","de nada"],["そうですね","","mmm, sí... (pensando)"],["いいですね","","¡qué bueno!"]]]
+],
+gram:[
+{p:"(lugar) へ いきます",t:"Ir a un lugar",d:"へ marca el destino con いきます, きます y かえります. Cuando へ es partícula se lee <b>e</b>, no he.",
+ex:[["わたしは スーパーへ いきます。","Voy al supermercado."],["らいねん にほんへ いきます。","El próximo año voy a Japón."],["ろくじに うちへ かえります。","Vuelvo a casa a las seis."]]},
+{p:"どこ(へ)も いきません",t:"No voy a ningún lado",d:"Pregunta + も con verbo negativo significa “ninguno”. どこも = a ningún lado, なにも = nada.",
+ex:[["きのう どこも いきませんでした。","Ayer no fui a ningún lado."],["にちようび どこへも いきません。","El domingo no voy a ningún lado."]]},
+{p:"(transporte) で いきます",t:"Ir en tren, en bus...",d:"で marca el medio con el que vas. Pero “a pie” es あるいて, y va sin で.",
+ex:[["でんしゃで かいしゃへ いきます。","Voy a la empresa en tren."],["あるいて がっこうへ いきます。","Voy al colegio a pie."]]},
+{p:"(persona) と いきます",t:"Ir con alguien",d:"と después de una persona significa “con”. Si vas solo, se dice ひとりで.",
+ex:[["ともだちと えきへ いきます。","Voy a la estación con un amigo."],["ひとりで かえります。","Vuelvo solo."]]},
+{p:"いつ",t:"¿Cuándo?",d:"いつ pregunta el momento en general. No lleva に.",
+ex:[["いつ にほんへ きましたか。","¿Cuándo viniste a Japón?"],["せんげつ きました。","Vine el mes pasado."]]},
+{p:"なんで ・ だれと",t:"¿En qué? ¿Con quién?",d:"なんで pregunta el medio de transporte y だれと con quién. Se responde cambiando la palabra de pregunta por el dato.",
+ex:[["なんで いきますか。","¿En qué vas?"],["バスで いきます。","Voy en bus."],["だれと いきますか。","¿Con quién vas?"],["かぞくと いきます。","Voy con mi familia."]]},
+{p:"～がつ ～にち",t:"Las fechas",d:"El mes es número + がつ y el día número + にち. Los días 1 a 10, el 14 y el 20 tienen nombres especiales: ついたち, ふつか, みっか... とおか, はつか.",
+ex:[["たんじょうびは なんがつ なんにちですか。","¿Qué día es tu cumpleaños?"],["くがつ はつかです。","Es el 20 de septiembre."]]},
+{p:"～よ",t:"¡Te cuento!",d:"よ al final avisa algo que el otro no sabe. Úsalo con cuidado: muy seguido suena brusco.",
+ex:[["この でんしゃは いきますか。","¿Este tren va?"],["いいえ、いきませんよ。","No, no va, ojo."]]}
+],
+quiz:[
+{s:"Completa con la partícula del destino.",j:"わたしは ぎんこう ＿ いきます。",o:["へ","で","と","を"],e:"へ marca adónde vas."},
+{s:"En “えきへ いきます”, ¿cómo se lee へ?",nr:1,o:["e","he","he (larga)","ni"],e:"Como partícula, へ se lee e."},
+{s:"Completa: “Voy en metro”.",j:"ちかてつ ＿ いきます。",o:["で","へ","と","に"],e:"で marca el medio de transporte."},
+{s:"¿Cómo dices “voy a pie”?",o:["あるいて いきます。","あるいてで いきます。","あしで いきます。","あるいてへ いきます。"],jo:1,e:"あるいて va sin で."},
+{s:"Completa: “Vuelvo con mi novia”.",j:"かのじょ ＿ かえります。",o:["と","で","へ","に"],e:"と con persona = con."},
+{s:"¿Cómo dices “ayer no fui a ningún lado”?",o:["きのう どこも いきませんでした。","きのう どこへ いきました。","きのう どこも いきました。","きのう なにも いきません。"],jo:1,e:"どこも + verbo negativo."},
+{s:"¿Cómo se dice el día 1 del mes?",o:["ついたち","いちにち","いっか","ひとか"],jo:1,e:"El día 1 es especial: ついたち."},
+{s:"¿Cómo se dice el día 20?",o:["はつか","にじゅうにち","ふつか","にじゅっか"],jo:1,e:"El día 20 es especial: はつか."},
+{s:"¿Qué mes es “しがつ”?",o:["abril","marzo","julio","septiembre"],e:"し (4) + がつ = abril."},
+{s:"Te preguntan “なんで いきますか”. ¿Qué respondes?",o:["バスで いきます。","ともだちと いきます。","らいしゅう いきます。","スーパーへ いきます。"],jo:1,e:"なんで pregunta el transporte."},
+{s:"¿Qué significa “らいげつ”?",o:["el próximo mes","el mes pasado","este mes","el próximo año"],e:"らい = próximo, げつ = mes."},
+{s:"Alguien te da las gracias. ¿Qué respondes?",o:["どう いたしまして。","いいですね。","そうですね。","たいへんですね。"],jo:1,e:"どう いたしまして = de nada."}
+]},
+{n:6,t:"¿Comemos juntos?",jt:"いっしょに たべませんか",
+intro:"Verbos de todos los días (comer, beber, ver, leer, comprar), la partícula を para lo que haces, で para dónde lo haces, y cómo invitar a alguien.",
+voc:[
+["Verbos",[["たべます","食べます","comer"],["のみます","飲みます","beber"],["すいます","吸います","fumar (たばこを)"],["みます","見ます","ver, mirar"],["ききます","聞きます","escuchar"],["よみます","読みます","leer"],["かきます","書きます","escribir, dibujar"],["かいます","買います","comprar"],["とります","撮ります","sacar (una foto)"],["します","","hacer"],["あいます","会います","juntarse con (ともだちに)"]]],
+["Comidas",[["ごはん","","comida, arroz"],["あさごはん","朝ご飯","desayuno"],["ひるごはん","昼ご飯","almuerzo"],["ばんごはん","晩ご飯","cena"],["パン","","pan"],["たまご","卵","huevo"],["にく","肉","carne"],["さかな","魚","pescado"],["やさい","野菜","verduras"],["くだもの","果物","fruta"]]],
+["Bebidas",[["みず","水","agua"],["おちゃ","お茶","té (verde)"],["こうちゃ","紅茶","té negro"],["ぎゅうにゅう","牛乳","leche"],["ジュース","","jugo"],["ビール","","cerveza"]]],
+["Cosas y actividades",[["えいが","映画","película"],["てがみ","手紙","carta"],["レポート","","informe"],["しゃしん","写真","foto"],["みせ","店","tienda"],["こうえん","公園","parque"],["しゅくだい","宿題","tarea"],["テニス","","tenis"],["サッカー","","fútbol"]]],
+["Palabras útiles",[["なに","何","qué"],["いっしょに","","juntos"],["ちょっと","","un poco"],["いつも","","siempre"],["ときどき","","a veces"],["それから","","después, luego"],["ええ","","sí (más suave)"],["わかりました","","entendido"]]]
+],
+gram:[
+{p:"N を V",t:"Lo que haces",d:"を marca la cosa sobre la que actúa el verbo: lo que comes, bebes, lees o compras. Se escribe を y se lee <b>o</b>.",
+ex:[["パンを たべます。","Como pan."],["コーヒーを のみます。","Tomo café."],["ほんを よみます。","Leo un libro."]]},
+{p:"N を します",t:"Hacer algo",d:"します se usa con deportes, juegos y tareas: テニスを します, しゅくだいを します.",
+ex:[["にちようび サッカーを します。","El domingo juego fútbol."],["ばん しゅくだいを します。","En la noche hago la tarea."]]},
+{p:"なにを しますか",t:"¿Qué haces?",d:"なに pregunta “qué”. Delante de で, の o de un contador se dice なん; delante de を se dice なに.",
+ex:[["あした なにを しますか。","¿Qué vas a hacer mañana?"],["えいがを みます。","Voy a ver una película."]]},
+{p:"(lugar) で V",t:"Dónde haces algo",d:"で marca el lugar donde pasa la acción. No confundir con へ, que es adónde vas.",
+ex:[["としょかんで ほんを よみます。","Leo libros en la biblioteca."],["デパートで くつを かいます。","Compro zapatos en la tienda."]]},
+{p:"(persona) に あいます",t:"Juntarse con alguien",d:"あいます lleva に con la persona que ves. Se dice ともだちに あいます, no ともだちを.",
+ex:[["えきで ともだちに あいます。","Me junto con un amigo en la estación."]]},
+{p:"V ませんか",t:"¿Por qué no...? (invitar)",d:"La forma ませんか invita con cortesía, con いっしょに (juntos). Para aceptar: ええ、いいですね. Para decir que no con suavidad: ちょっと...",
+ex:[["いっしょに ひるごはんを たべませんか。","¿Almorzamos juntos?"],["ええ、いいですね。","Sí, ¡qué buena idea!"]]},
+{p:"V ましょう",t:"¡Hagámoslo!",d:"ましょう propone o acepta hacer algo juntos.",
+ex:[["じゅうじに えきで あいましょう。","Juntémonos a las diez en la estación."],["ちょっと やすみましょう。","Descansemos un poco."]]},
+{p:"いつも ・ ときどき ・ それから",t:"Siempre, a veces, después",d:"いつも y ときどき van antes del verbo. それから une dos acciones en orden: primero una, después la otra.",
+ex:[["いつも うちで ばんごはんを たべます。","Siempre ceno en casa."],["ときどき こうえんで しゃしんを とります。","A veces saco fotos en el parque."],["スーパーで パンを かいました。それから うちへ かえりました。","Compré pan en el súper. Después volví a casa."]]}
+],
+quiz:[
+{s:"Completa con la partícula de lo que comes.",j:"にく ＿ たべます。",o:["を","で","へ","に"],e:"を marca la cosa: carne."},
+{s:"En “みずを のみます”, ¿cómo se lee を?",nr:1,o:["o","wo","wa","e"],e:"La partícula を se lee o."},
+{s:"Completa: “Leo en la biblioteca”.",j:"としょかん ＿ よみます。",o:["で","へ","を","と"],e:"で marca dónde pasa la acción."},
+{s:"¿Cuál significa “voy al parque”?",o:["こうえんへ いきます。","こうえんで いきます。","こうえんを いきます。","こうえんに します。"],jo:1,e:"Adónde vas: へ. で es dónde haces algo."},
+{s:"Completa: “Me junto con mi amiga”.",j:"ともだち ＿ あいます。",o:["に","を","で","へ"],e:"あいます va con に."},
+{s:"¿Cómo invitas a ver una película juntos?",o:["いっしょに えいがを みませんか。","いっしょに えいがを みません。","いっしょに えいがを みました。","えいがを みますか、みませんか。"],jo:1,e:"ませんか invita."},
+{s:"Te invitan y quieres decir que sí. ¿Qué dices?",o:["ええ、いいですね。","ちょっと…","どう いたしまして。","わかりません。"],jo:1,e:"ええ、いいですね = sí, ¡buena idea!"},
+{s:"¿Qué significa “ちょっと…” como respuesta a una invitación?",o:["Una forma suave de decir que no","¡Sí, vamos!","Un poquito más","No entiendo"],e:"Se deja la frase sin terminar para no decir “no” directo."},
+{s:"¿Cuál propone “juntémonos a las diez”?",o:["じゅうじに あいましょう。","じゅうじに あいません。","じゅうじに あいました。","じゅうじまで あいます。"],jo:1,e:"ましょう = hagámoslo."},
+{s:"Completa con el verbo que va: “Saco fotos”.",j:"しゃしんを ＿。",o:["とります","かきます","みます","かいます"],jo:1,e:"しゃしんを とります = sacar fotos."},
+{s:"Completa: “Juego tenis”.",j:"テニスを ＿。",o:["します","みます","よみます","ききます"],jo:1,e:"Deportes van con します."},
+{s:"¿Qué significa “ときどき”?",o:["a veces","siempre","después","juntos"],e:"ときどき = a veces."}
+]}
+);
+Object.assign(DLG,{
+4:{t:"¿A qué hora abre?",jt:"なんじからですか",sc:"Hana necesita ir al banco y le pregunta a Lucas en la calle.",
+ l:[["ハナ","すみません、いま なんじですか。","Disculpa, ¿qué hora es?"],["ルカス","くじはんです。","Son las nueve y media."],["ハナ","ぎんこうは なんじからですか。","¿A qué hora abre el banco?"],["ルカス","くじからです。","Desde las nueve."],["ハナ","なんじまでですか。","¿Hasta qué hora?"],["ルカス","さんじまでです。","Hasta las tres."],["ハナ","やすみは なんようびですか。","¿Qué días cierra?"],["ルカス","どようびと にちようびです。","Los sábados y domingos."],["ハナ","そうですか。どうも ありがとう ございます。","Ya veo. Muchas gracias."]],
+ q:[["¿Qué hora es?",["Las nueve y media","Las nueve","Las tres","Las cuatro y media"],"くじはんです."],["¿Hasta qué hora abre el banco?",["Hasta las tres","Hasta las nueve","Hasta las cinco","Todo el día"],"さんじまでです."],["¿Qué días cierra?",["Sábado y domingo","Solo domingo","Lunes","Viernes y sábado"],"どようびと にちようびです."]]},
+5:{t:"El viaje de Camila",jt:"きょうとへ いきます",sc:"Mateo y Camila conversan a la salida de clases.",
+ l:[["マテオ","カミラさん、あした どこへ いきますか。","Camila, ¿adónde vas mañana?"],["カミラ","きょうとへ いきます。","Voy a Kioto."],["マテオ","だれと いきますか。","¿Con quién vas?"],["カミラ","かぞくと いきます。","Voy con mi familia."],["マテオ","なんで いきますか。","¿En qué van?"],["カミラ","しんかんせんで いきます。","En tren bala."],["マテオ","いつ かえりますか。","¿Cuándo vuelves?"],["カミラ","どようびに かえります。","Vuelvo el sábado."],["マテオ","いいですね。","¡Qué bueno!"]],
+ q:[["¿Adónde va Camila?",["A Kioto","A Tokio","A Chile","A la estación"],"きょうとへ いきます."],["¿Con quién va?",["Con su familia","Sola","Con Mateo","Con una amiga"],"かぞくと いきます."],["¿En qué va?",["En tren bala","En avión","En bus","En auto"],"しんかんせんで いきます."]]},
+6:{t:"¿Jugamos tenis?",jt:"テニスを しませんか",sc:"Ken le pregunta a Sofía por sus planes del domingo.",
+ l:[["ケン","ソフィアさん、にちようび なにを しますか。","Sofía, ¿qué vas a hacer el domingo?"],["ソフィア","こうえんで テニスを します。","Voy a jugar tenis en el parque."],["ケン","いいですね。","¡Qué bueno!"],["ソフィア","ケンさんも いっしょに しませんか。","¿Por qué no juegas tú también con nosotros?"],["ケン","ええ、いいですね。なんじに あいますか。","Sí, ¡buena idea! ¿A qué hora nos juntamos?"],["ソフィア","じゅうじに えきで あいましょう。","Juntémonos a las diez en la estación."],["ケン","わかりました。じゃ、また にちようび。","Entendido. Entonces, nos vemos el domingo."]],
+ q:[["¿Qué va a hacer Sofía el domingo?",["Jugar tenis en el parque","Ver una película","Ir a Kioto","Estudiar en la biblioteca"],"こうえんで テニスを します."],["¿A qué hora se juntan?",["A las diez","A las dos","A las doce","A las nueve y media"],"じゅうじに あいましょう."],["¿Dónde se juntan?",["En la estación","En el parque","En la casa de Ken","En la biblioteca"],"えきで あいましょう."]]}
+});
+Object.assign(DRAW,{
+4:[
+ {s:[["clock",230,90,7,0],["e",90,118,64,"🥱"],["t",90,160,"あさ",14]],ans:["わたしは しちじに おきます。","しちじに おきます。","7じに おきます。"],es:"Me levanto a las siete.",h:"¿A qué hora te levantas?"},
+ {s:[["clock",230,90,10,0],["e",90,118,64,"😴"],["t",90,160,"ばん",14]],ans:["じゅうじに ねます。","わたしは じゅうじに ねます。","10じに ねます。"],es:"Me acuesto a las diez.",h:"¿A qué hora te acuestas?"},
+ {s:[["e",80,112,64,"🏦"],["t",80,160,"ぎんこう",14],["t",225,95,"9:00 〜 3:00",26]],ans:["ぎんこうは くじから さんじまでです。","くじから さんじまでです。"],es:"El banco abre de nueve a tres.",h:"¿De qué hora a qué hora abre el banco?"},
+ {s:[["e",100,112,64,"📚"],["t",225,85,"きのう",22],["e",225,130,40,"✅"]],ans:["きのう べんきょうしました。","わたしは きのう べんきょうしました。"],es:"Ayer estudié.",h:"¿Qué hiciste ayer?"},
+ {s:[["e",90,112,64,"🧑‍💼"],["x",90,90],["t",230,100,"どようび",22]],ans:["どようびは はたらきません。","どようびに はたらきません。","わたしは どようびは はたらきません。","どようびは やすみです。"],es:"Los sábados no trabajo.",h:"¿Trabajas los sábados?"},
+ {s:[["clock",160,90,4,30],["t",160,165,"いま",15]],ans:["いま よじはんです。","よじはんです。","いま よじ さんじゅっぷんです。","いま 4じはんです。"],es:"Son las cuatro y media.",h:"¿Qué hora es?"}],
+5:[
+ {s:[["e",80,112,60,"🚃"],["t",160,100,"→",34],["e",245,112,60,"🏫"],["t",245,160,"がっこう",14]],ans:["でんしゃで がっこうへ いきます。","わたしは でんしゃで がっこうへ いきます。","でんしゃで がっこうに いきます。"],es:"Voy al colegio en tren.",h:"¿Cómo vas al colegio?"},
+ {s:[["e",80,112,60,"🚌"],["t",160,100,"→",34],["e",245,112,60,"🏢"],["t",245,160,"かいしゃ",14]],ans:["バスで かいしゃへ いきます。","バスで かいしゃに いきます。"],es:"Voy a la empresa en bus.",h:"¿Cómo vas a la empresa?"},
+ {s:[["e",70,112,48,"🧑"],["e",115,112,48,"🧑"],["t",70,150,"ともだち",12],["t",160,100,"→",30],["e",245,112,60,"🏠"],["t",245,160,"うち",14]],ans:["ともだちと うちへ かえります。","ともだちと うちに かえります。"],es:"Vuelvo a casa con un amigo.",h:"¿Con quién vuelves a casa?"},
+ {s:[["e",80,112,60,"🚶"],["t",160,100,"→",34],["e",245,112,60,"🏪"],["t",245,160,"スーパー",14]],ans:["あるいて スーパーへ いきます。","あるいて スーパーに いきます。"],es:"Voy al supermercado a pie.",h:"¿Cómo vas al supermercado?"},
+ {s:[["e",80,112,60,"✈️"],["t",160,100,"→",34],["t",245,105,"にほん",24],["t",245,140,"らいねん",15]],ans:["らいねん にほんへ いきます。","らいねん にほんに いきます。","らいねん ひこうきで にほんへ いきます。"],es:"El próximo año voy a Japón.",h:"¿Adónde vas el próximo año?"},
+ {s:[["e",110,112,64,"🏠"],["t",230,90,"きのう",20],["t",230,125,"どこ？ ✗",20]],ans:["きのう どこも いきませんでした。","きのう どこへも いきませんでした。"],es:"Ayer no fui a ningún lado.",h:"¿Adónde fuiste ayer?"}],
+6:[
+ {s:[["e",100,118,64,"🧑"],["e",220,108,56,"🍞"]],ans:["パンを たべます。","わたしは パンを たべます。"],es:"Como pan.",h:"¿Qué comes?"},
+ {s:[["e",100,118,64,"🧑"],["e",220,108,56,"☕"]],ans:["コーヒーを のみます。","わたしは コーヒーを のみます。"],es:"Tomo café.",h:"¿Qué tomas?"},
+ {s:[["sign",90,30,"📚","としょかん"],["e",230,110,56,"📖"]],ans:["としょかんで ほんを よみます。"],es:"Leo libros en la biblioteca.",h:"¿Qué haces en la biblioteca?"},
+ {s:[["e",70,112,48,"🧑"],["e",115,112,48,"🧑"],["t",92,150,"ともだち",12],["e",235,105,58,"🎬"]],ans:["ともだちと えいがを みます。"],es:"Veo una película con un amigo.",h:"¿Qué haces con tu amigo?"},
+ {s:[["sign",90,30,"🏬","デパート"],["e",230,110,56,"👟"]],ans:["デパートで くつを かいます。"],es:"Compro zapatos en la tienda.",h:"¿Qué compras y dónde?"},
+ {s:[["e",70,118,52,"🙋"],["e",250,118,52,"🧑"],["e",160,90,46,"🎾"],["t",160,150,"いっしょに？",16]],ans:["いっしょに テニスを しませんか。","テニスを しませんか。"],es:"¿Jugamos tenis juntos?",h:"Invita a tu amigo a jugar tenis."}]
 });
 /* --- kana → rōmaji (Hepburn, con macrones) --- */
 const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
@@ -602,9 +766,9 @@ function rw(w){
   }
   return r.replace(/ou/g,"ō").replace(/oo/g,"ō").replace(/uu/g,"ū").replace(/aa/g,"ā");
 }
-const SUF=["ですが","ですか","でした","です","じゃ","では","から","は","も","を","の"],KEEP=new Set(["この","その","あの","どの","どうも","じゃ","では","から","は","も","を","の","に"]);
+const SUF=["ませんでしたか","ませんか","ましたか","ますか","ですが","ですか","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で"],KEEP=new Set(["この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
 const OVR={"おせわに":"osewa ni","ですか":"desu ka"};
-function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(x==="ですが"){out.unshift("です","が")}else if(x==="ですか"){out.unshift("です","か")}else if(x==="では"){out.unshift("de","wa")}else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
+function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(/^ま.*か$/.test(x)){out.unshift("か");t=t.slice(0,-1);changed=true;break}const SPL={"ですが":["です","が"],"ですか":["です","か"],"では":["de","wa"]};if(SPL[x])out.unshift(...SPL[x]);else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
 const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").replace(/・/g," ・ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const JP=(s,big)=>`<span class="jp${big?" big":""}" lang="ja">${esc(s)}</span><span class="ro">${esc(ro(s))}</span>`;
@@ -623,7 +787,7 @@ function renderTabs(){
   document.querySelectorAll("#ltabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.l==String(cur.l))));
   document.querySelectorAll("#vtabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===cur.v)));
   $("vtabs").hidden=cur.l==="r"||cur.l==="c"||cur.l==="x";
-  [1,2,3].forEach(n=>{const b=document.querySelector(`#ltabs [data-l="${n}"]`);if(b)b.classList.toggle("done",progN(n)===PARTS.length)});
+  L.forEach(({n})=>{const b=document.querySelector(`#ltabs [data-l="${n}"]`);if(b)b.classList.toggle("done",progN(n)===PARTS.length)});
 }
 function go(l,v){cur={l,v:l==="r"?"quiz":l==="c"?"cards":l==="x"?"exam":(v||"voc")};history.replaceState(null,"","#"+(l==="r"?"repaso":l==="c"?"tarjetas":l==="x"?"examen":"l"+l+"-"+cur.v));renderTabs();render();window.scrollTo({top:0})}
 
@@ -632,9 +796,9 @@ function render(){
   if(cur.l==="c"){cardsView();return}
   if(cur.l==="x"){examHome();return}
   if(cur.v==="voc"||cur.v==="gram")markProg(cur.l,cur.v,1);
-  if(cur.l==="r"){m.innerHTML=`<div class="hero"><h1>🎄 <span class="kj">ふくしゅう</span> · Repaso 1 a 3<small class="trom">fukushū</small></h1><p>Mezcla de preguntas de las tres lecciones: gramática y vocabulario. Cada vez salen otras.</p></div><div id="quiz"></div>`;startQuiz("r");return}
+  if(cur.l==="r"){m.innerHTML=`<div class="hero"><h1>🎄 <span class="kj">ふくしゅう</span> · Repaso de todas las lecciones<small class="trom">fukushū</small></h1><p>Mezcla de preguntas de todas las lecciones: gramática y vocabulario. Cada vez salen otras.</p></div><div id="quiz"></div>`;startQuiz("r");return}
   const Ls=L[cur.l-1];
-  let h=`<div class="hero"><p class="num">第${Ls.n}課 · だい${["","いっ","に","さん"][Ls.n]}か · ${["","dai ikka","dai ni ka","dai san ka"][Ls.n]} · Lección ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span><small class="trom">${esc(ro(Ls.jt))}</small></h1><p>${esc(Ls.intro)}</p>${progBar(Ls.n)}</div>`;
+  let h=`<div class="hero"><p class="num">第${Ls.n}課 · だい${["","いっ","に","さん","よん","ご","ろっ"][Ls.n]}か · ${["","dai ikka","dai ni ka","dai san ka","dai yon ka","dai go ka","dai rokka"][Ls.n]} · Lección ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span><small class="trom">${esc(ro(Ls.jt))}</small></h1><p>${esc(Ls.intro)}</p>${progBar(Ls.n)}</div>`;
   if(cur.v==="voc"){
     let n=0;Ls.voc.forEach(g=>n+=g[1].length);
     h+=warmup(Ls.n)+`<p class="cnt">${n} palabras. Toca una tarjeta para ver su significado y 🔊 para oírla.</p>${NOVOICE}<button class="kt" id="showAll" aria-pressed="false">Mostrar todos los significados</button>`;
@@ -677,7 +841,7 @@ function vocabQs(Ls,n){
 let Q=null;
 function startQuiz(l){
   let qs;
-  if(l==="r"){qs=[];L.forEach(Ls=>{qs.push(...shuf(Ls.quiz).slice(0,5),...vocabQs(Ls,2))});qs=shuf(qs)}
+  if(l==="r"){qs=[];L.forEach(Ls=>{qs.push(...shuf(Ls.quiz).slice(0,L.length>3?3:5),...vocabQs(Ls,L.length>3?1:2))});qs=shuf(qs)}
   else{const Ls=L[l-1];qs=[...shuf(Ls.quiz),...vocabQs(Ls,6)]}
   Q={l,qs:qs.map(q=>({...q,ord:shuf(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ok:0,miss:[]};
   drawQ();
@@ -740,7 +904,7 @@ document.addEventListener("click",e=>{
 });
 (function init(){
   setRo(store.get("ro",true));
-  let h=location.hash.slice(1);const m=h.match(/^l([123])-(voc|gram|dlg|dict|draw|quiz)$/);
+  let h=location.hash.slice(1);const m=h.match(/^l([1-9])-(voc|gram|dlg|dict|draw|quiz)$/);
   const mf=h.match(/^tarjetas-(.+)$/);if(mf){FC.f=decodeURIComponent(mf[1]);h="tarjetas"}
   if(h==="examen")cur={l:"x",v:"exam"};else if(h==="repaso")cur={l:"r",v:"quiz"};else if(h==="tarjetas")cur={l:"c",v:"cards"};else if(m)cur={l:+m[1],v:m[2]};
   renderTabs();render();
