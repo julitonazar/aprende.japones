@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minna no Nihongo · Lecciones 1 a 3</title>
+<meta name="claude:search" content="Lecciones 1, 2 y 3 de Minna no Nihongo para principiantes: vocabulario en tarjetas con kana, kanji, rōmaji y significado; gramática explicada en español con ejemplos propios; y quiz de alternativas por lección más un repaso mezclado, con corrección y explicación.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alentador, de cuaderno de estudio, con un guiño navideño
+   IDEA: el mismo cuaderno 答案用紙 de la sección kanji, ahora con lecciones del libro
+   PICTURE: tarjetas de vocabulario que se dan vuelta al tocarlas; el puntaje final como timbre hanko
+   COLOUR/TYPE: papel washi, tinta sumi, bermellón de timbre y un verde pino; Zen Kaku Gothic New
+   LAYOUT: barra con lecciones, sub-pestañas Vocabulario / Gramática / Quiz, una columna */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#16130f);--paper:light-dark(#fffdf8,#201c17);--ink:light-dark(#1d1b18,#efe9df);--mut:light-dark(#6d675e,#a79f93);--line:light-dark(#e3ddd0,#3a332b);--red:light-dark(#c8102e,#ff5a5f);--redbg:light-dark(#fdecee,#3a1a1d);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e9f6ef,#16301f);--pine:light-dark(#1f5f3f,#7fd1a3)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-block:10px;flex-wrap:wrap}
+.home{font-size:13px;font-weight:700;color:var(--mut);text-decoration:none;white-space:nowrap}.home:hover{color:var(--red)}
+.brand{font-weight:900;font-size:17px}.brand span{color:var(--red)}
+@media(max-width:700px){.brand{display:none}}
+.tabs{display:flex;gap:4px;background:var(--line);padding:4px;border-radius:12px}
+.tabs button{min-height:40px;padding:6px 12px;border:0;border-radius:9px;background:transparent;font-weight:700;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.15)}
+#vtabs{margin:14px 0 0}
+.kt{min-height:40px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);font-weight:800;font-size:14px}
+.kt[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.xmas{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#eef7f0,#16261c);border:1.5px dashed var(--pine);color:var(--pine);font-weight:700;font-size:15px}
+.hero{padding:22px 0 6px}
+.hero .num{margin:0;color:var(--red);font-weight:900;letter-spacing:.04em}
+.hero h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:2px 0 6px;font-weight:900;text-wrap:balance}
+.hero .kj{color:var(--red)}
+.hero p{margin:4px 0;color:var(--mut);max-width:62ch}
+.cnt{color:var(--mut);font-size:14px;margin:10px 0}
+.mh{font-size:18px;margin:26px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.jp{display:block;font-weight:700;font-size:18px;line-height:1.5}.jp.big{font-size:24px}
+.ro{display:block;color:var(--mut);font-size:14px;font-style:italic}
+.noro .ro{display:none!important}
+.es{display:block}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.vc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);min-height:100px}
+.vc:hover{border-color:var(--ink)}
+.vc .kjw{font-size:14px;color:var(--red);font-weight:700}
+.vc .es{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);width:100%;font-size:15px;visibility:hidden}
+.vc[aria-expanded=true]{border-color:var(--red)}.vc[aria-expanded=true] .es{visibility:visible}
+.gp{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.gh{display:flex;gap:12px;align-items:flex-start}
+.gn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
+.gp h2{margin:0;font-size:21px;line-height:1.3}.gt{margin:0;color:var(--mut);font-weight:700}
+.gp>p{margin:10px 0}
+.ex{list-style:none;margin:0;padding:0}.ex li{padding:10px 0 10px 12px;border-left:3px solid var(--red);margin:8px 0;background:light-dark(#fbf8f1,#1b1814);border-radius:0 8px 8px 0}
+.ex .es{font-size:15px}
+.next{margin:22px 0 40px;text-align:center}
+.cta{min-height:48px;padding:10px 20px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:900;font-size:16px}
+.prog{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-size:14px;color:var(--mut)}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.qc{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:16px}
+.qs{margin:0 0 8px;font-weight:700}
+.qj{margin:4px 0 12px;padding:10px 12px;background:light-dark(#fbf8f1,#1b1814);border-radius:10px}
+.ops{display:grid;gap:8px}
+.op{text-align:left;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:52px}
+.op:not(:disabled):hover{border-color:var(--ink)}
+.op.right{border-color:var(--ok);background:var(--okbg)}.op.wrong{border-color:var(--red);background:var(--redbg)}
+.op:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px;border-radius:10px}.fb.g{background:var(--okbg)}.fb.b{background:var(--redbg)}
+.fb .cta{margin-top:10px}
+.res{display:flex;gap:18px;align-items:center;margin:22px 0}
+.hanko{flex:none;width:120px;height:120px;border:5px solid var(--red);border-radius:50%;color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);font-weight:900}
+.hanko b{font-size:44px;line-height:1}.hanko small{font-size:16px}
+.res h2{margin:0;font-size:24px}.res p{margin:4px 0;color:var(--mut)}
+.miss{list-style:none;padding:0}.miss li{border-top:1px solid var(--line);padding:12px 0}.miss .ans{color:var(--ok);font-weight:700;margin:6px 0 0}.miss .es{color:var(--mut);font-size:15px}
+.foot{color:var(--mut);font-size:13px;margin:30px 0 40px;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body>
+<header class="top"><div class="wrap">
+  <a class="home" href="../">‹ Menú</a>
+  <div class="brand">みんなの日本語 <span>·</span> Lecciones</div>
+  <nav class="tabs" id="ltabs" aria-label="Lección"><button data-l="1">第1課</button><button data-l="2">第2課</button><button data-l="3">第3課</button><button data-l="r">🎄 Repaso</button></nav>
+  <button class="kt" id="roBtn" aria-pressed="false">Ocultar rōmaji</button>
+</div></header>
+<div class="wrap">
+  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las tres primeras lecciones del libro, con quizzes.</p>
+  <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="quiz">✅ Quiz</button></nav>
+  <main id="main"></main>
+  <p class="foot">El vocabulario sigue el orden de las lecciones 1 a 3 de Minna no Nihongo I (みんなの日本語 初級I). Las explicaciones, los ejemplos y las preguntas son nuestros: para los diálogos y ejercicios, usa tu libro.</p>
+</div>
+<script>
+/* Datos de las lecciones. Vocabulario según la lista de Minna no Nihongo I; explicaciones, ejemplos y preguntas escritos por Julito para el grupo. */
+const L=[
+{n:1,t:"Presentarse",jt:"じこしょうかい",
+intro:"Cómo decir quién eres, de dónde vienes y a qué te dedicas, y cómo preguntárselo a otra persona.",
+voc:[
+["Personas",[
+["わたし","私","yo"],["わたしたち","私たち","nosotros"],["あなた","","tú, usted (se usa poco: mejor decir el nombre)"],
+["あのひと","あの人","esa persona, él, ella"],["あのかた","あの方","esa persona (más cortés)"],["みなさん","皆さん","todos ustedes"],
+["～さん","","Sr., Sra. (tras el nombre de otra persona)"],["～ちゃん","","(tras el nombre de un niño o niña)"],["～くん","～君","(tras el nombre de un chico)"],
+["～じん","～人","de nacionalidad ~ (チリじん = chileno)"]]],
+["Profesiones y lugares",[
+["せんせい","先生","profesor (para otra persona)"],["きょうし","教師","profesor (para decir tu propio trabajo)"],["がくせい","学生","estudiante"],
+["かいしゃいん","会社員","empleado de empresa"],["しゃいん","社員","empleado de (tal empresa)"],["ぎんこういん","銀行員","empleado de banco"],
+["いしゃ","医者","médico"],["けんきゅうしゃ","研究者","investigador"],["エンジニア","","ingeniero"],
+["だいがく","大学","universidad"],["びょういん","病院","hospital"],["でんき","電気","electricidad, luz"]]],
+["Preguntas y respuestas",[
+["だれ","誰","quién"],["どなた","","quién (más cortés)"],["～さい","～歳","~ años (edad)"],["なんさい","何歳","¿cuántos años?"],
+["おいくつ","","¿cuántos años? (más cortés)"],["はい","","sí"],["いいえ","","no"]]],
+["Países",[
+["アメリカ","","Estados Unidos"],["イギリス","","Reino Unido"],["インド","","India"],["インドネシア","","Indonesia"],["かんこく","韓国","Corea del Sur"],
+["タイ","","Tailandia"],["ちゅうごく","中国","China"],["ドイツ","","Alemania"],["にほん","日本","Japón"],["ブラジル","","Brasil"],["チリ","","Chile (extra nuestro)"]]],
+["Expresiones",[
+["しつれいですが","失礼ですが","disculpe, pero... (antes de preguntar algo personal)"],["おなまえは？","お名前は？","¿su nombre?"],
+["はじめまして","初めまして","mucho gusto (la primera vez que conoces a alguien)"],["～から きました","～から来ました","vengo de ~"],
+["どうぞ よろしく おねがいします","","encantado, cuento con usted"],["こちらは ～さんです","","le presento a ~"]]]
+],
+gram:[
+{p:"N1 は N2 です",t:"N1 es N2",d:"La frase más básica del japonés. は marca de qué estamos hablando (el tema) y です cierra la frase con cortesía. Ojo: cuando は es partícula se lee <b>wa</b>, no ha.",
+ex:[["わたしは フリオです。","Yo soy Julio."],["ケンさんは がくせいです。","Ken es estudiante."]]},
+{p:"N1 は N2 じゃ ありません",t:"N1 no es N2",d:"Es la forma negativa de です. じゃ ありません se usa al hablar; では ありません es la versión más formal, para escribir.",
+ex:[["わたしは いしゃじゃ ありません。","Yo no soy médico."],["ソフィアさんは せんせいでは ありません。","Sofía no es profesora."]]},
+{p:"～ か",t:"Pregunta",d:"Pones か al final y la frase se vuelve pregunta, sin cambiar el orden de las palabras. Se responde con はい (sí) o いいえ (no). Si la pregunta tiene una palabra como だれ o なんさい, se responde con el dato, sin はい ni いいえ.",
+ex:[["マテオさんは エンジニアですか。","¿Mateo es ingeniero?"],["はい、エンジニアです。","Sí, es ingeniero."],["いいえ、エンジニアじゃ ありません。","No, no es ingeniero."],["あの ひとは だれですか。","¿Quién es esa persona?"]]},
+{p:"N も",t:"También",d:"も reemplaza a は cuando lo que dices vale también para otra persona o cosa.",
+ex:[["カミラさんは がくせいです。","Camila es estudiante."],["わたしも がくせいです。","Yo también soy estudiante."]]},
+{p:"N1 の N2",t:"N2 de N1 (pertenencia)",d:"の une dos sustantivos: el primero dice a qué grupo, lugar o empresa pertenece el segundo. El orden es al revés que en español: primero el grupo, después la persona o cosa.",
+ex:[["わたしは チリだいがくの がくせいです。","Soy estudiante de la Universidad de Chile."],["トマスさんは びょういんの いしゃです。","Tomás es médico del hospital."]]},
+{p:"～さん",t:"Trato de cortesía",d:"Se pone después del nombre o apellido de otra persona. Nunca con tu propio nombre. A los niños se les dice ～ちゃん y a los chicos, ～くん. Con profesores se usa せんせい en vez de さん.",
+ex:[["わたしは フリオです。","Yo soy Julio. (sin さん)"],["こちらは ハナさんです。","Le presento a Hana."]]},
+{p:"なんさい ですか",t:"¿Cuántos años tiene?",d:"なんさい pregunta la edad. おいくつ es más cortés, para gente mayor o que no conoces bien. Se responde con el número y さい.",
+ex:[["ルカスくんは なんさいですか。","¿Cuántos años tiene Lucas?"],["きゅうさいです。","Tiene nueve años."],["しつれいですが、おいくつですか。","Disculpe, ¿cuántos años tiene?"]]},
+{p:"～から きました",t:"Vengo de ~",d:"Por ahora apréndelo como frase hecha para decir de qué país o ciudad vienes. Las piezas (から y el verbo) se ven en lecciones más adelante.",
+ex:[["チリから きました。","Vengo de Chile."],["サンティアゴから きました。","Vengo de Santiago."]]}
+],
+quiz:[
+{s:"Completa con la partícula que va.",j:"わたし ＿ ユリアです。",o:["は","か","も","の"],e:"は marca el tema: 'Yo soy Yulia'."},
+{s:"Pedro es estudiante. ¿Cómo dices que Carla TAMBIÉN es estudiante?",j:"カルラさん ＿ がくせいです。",o:["も","は","の","か"],e:"も = también. Reemplaza a は."},
+{s:"¿Qué palabra va en el espacio?",j:"あの ひとは ＿ ですか。……ケンさんです。",o:["だれ","なんさい","おいくつ","どこ"],e:"Te contestan con un nombre, así que preguntaron quién: だれ."},
+{s:"¿Cuál es la forma negativa de 'いしゃです'?",o:["いしゃじゃ ありません","いしゃですか","いしゃも です","いしゃの です"],jo:1,e:"じゃ ありません niega a です."},
+{s:"Completa: 'Soy estudiante de la Universidad de Chile'.",j:"わたしは チリだいがく ＿ がくせいです。",o:["の","は","も","か"],e:"の une la universidad con 'estudiante': estudiante de la U."},
+{s:"Te presentas tú. ¿Qué va después de tu nombre?",j:"はじめまして。フリオ＿です。",o:["nada","さん","ちゃん","くん"],e:"Nunca se usa さん con el propio nombre."},
+{s:"Te preguntan 'ミラーさんは かいしゃいんですか。' y sí lo es. ¿Qué respondes?",o:["はい、かいしゃいんです。","いいえ、かいしゃいんです。","はい、かいしゃいんじゃ ありません。","かいしゃいんも ですか。"],jo:1,e:"はい + la misma frase en afirmativo."},
+{s:"Te preguntan 'リンさんは せんせいですか。' y no, es estudiante. ¿Qué respondes?",o:["いいえ、せんせいじゃ ありません。がくせいです。","はい、せんせいじゃ ありません。","いいえ、がくせいじゃ ありません。","はい、がくせいです。"],jo:1,e:"いいえ + negativo, y después el dato correcto."},
+{s:"En 'わたしは がくせいです', ¿cómo se lee は?",o:["wa","ha","ba","e"],e:"Cuando は es partícula de tema se pronuncia wa."},
+{s:"¿Cuándo se dice はじめまして?",o:["Al conocer a alguien por primera vez","Al despedirse","Al dar las gracias","Al pedir perdón"],e:"Es el 'mucho gusto' del primer encuentro."},
+{s:"Quieres preguntarle la edad a una señora mayor con cortesía. ¿Qué dices?",o:["しつれいですが、おいくつですか。","なんさいですか。","だれですか。","おなまえは？"],jo:1,e:"しつれいですが suaviza la pregunta y おいくつ es la forma cortés."},
+{s:"Para decir tu propio trabajo de profesor, ¿qué palabra usas?",o:["きょうし","せんせい","がくせい","けんきゅうしゃ"],jo:1,e:"せんせい es para otras personas; para ti mismo, きょうし."}
+]},
+{n:2,t:"Esto, eso, aquello",jt:"これ・それ・あれ",
+intro:"Cómo señalar cosas que están cerca de ti, cerca de la otra persona o lejos de los dos, y cómo decir de quién son.",
+voc:[
+["Señalar",[
+["これ","","esto (cerca de mí)"],["それ","","eso (cerca de ti)"],["あれ","","aquello (lejos de los dos)"],
+["この ～","","este ~"],["その ～","","ese ~"],["あの ～","","aquel ~"],["なん","何","qué"],["そう","","así"]]],
+["Cosas",[
+["ほん","本","libro"],["じしょ","辞書","diccionario"],["ざっし","雑誌","revista"],["しんぶん","新聞","diario"],["ノート","","cuaderno"],
+["てちょう","手帳","agenda"],["めいし","名刺","tarjeta de presentación"],["カード","","tarjeta"],["えんぴつ","鉛筆","lápiz grafito"],
+["ボールペン","","lápiz pasta"],["シャープペンシル","","portaminas"],["かぎ","鍵","llave"],["とけい","時計","reloj"],["かさ","傘","paraguas"],
+["かばん","","bolso, mochila"],["シーディー","CD","CD"],["テレビ","","televisor"],["ラジオ","","radio"],["カメラ","","cámara"],
+["コンピューター","","computador"],["くるま","車","auto"],["つくえ","机","escritorio"],["いす","","silla"],
+["チョコレート","","chocolate"],["コーヒー","","café"],["おみやげ","お土産","recuerdo o regalo de viaje"]]],
+["Idiomas",[
+["えいご","英語","inglés"],["にほんご","日本語","japonés"],["～ご","～語","idioma ~ (スペインご = español)"]]],
+["Expresiones",[
+["あのう","","eh... (para empezar a hablar con cortesía)"],["えっ","","¿eh? (sorpresa)"],["どうぞ","","aquí tiene, adelante"],
+["どうも ありがとう ございます","","muchas gracias"],["そうですか","","ah, ya veo"],["ちがいます","違います","no, está mal, no es así"],["あ","","¡ah!"],
+["これから おせわに なります","これからお世話になります","desde ahora cuento con su ayuda"],["こちらこそ よろしく","","el gusto es mío"]]]
+],
+gram:[
+{p:"これ・それ・あれ は N です",t:"Esto / eso / aquello es N",d:"Funcionan solos, como sustantivos. これ: algo cerca de quien habla. それ: cerca de quien escucha. あれ: lejos de los dos.",
+ex:[["これは とけいです。","Esto es un reloj."],["それは なんですか。","¿Qué es eso?"],["あれは くるまです。","Aquello es un auto."]]},
+{p:"この・その・あの N",t:"Este / ese / aquel N",d:"Estas formas NO van solas: siempre llevan un sustantivo pegado después. これ = esto; この かさ = este paraguas.",
+ex:[["この かさは わたしのです。","Este paraguas es mío."],["あの ひとは だれですか。","¿Quién es aquella persona?"]]},
+{p:"そうです・そうじゃ ありません",t:"Así es / no es así",d:"Para responder una pregunta con です sin repetir todo. En vez de そうじゃ ありません también se dice ちがいます.",
+ex:[["それは じしょですか。","¿Eso es un diccionario?"],["はい、そうです。","Sí, así es."],["いいえ、ちがいます。","No, no es."]]},
+{p:"～か、～か",t:"¿Esto o lo otro?",d:"Dos preguntas seguidas con か ofrecen elegir. Se responde con la opción, sin はい ni いいえ.",
+ex:[["これは ボールペンですか、シャープペンシルですか。","¿Esto es un lápiz pasta o un portaminas?"],["シャープペンシルです。","Es un portaminas."]]},
+{p:"N1 の N2",t:"Libro DE japonés, libro DE Julio",d:"El の de la lección 1 sirve también para decir de qué tema es algo (にほんごの ほん) y de quién es (わたしの ほん).",
+ex:[["これは コンピューターの ざっしです。","Esta es una revista de computación."],["それは マリアさんの かばんです。","Eso es la mochila de María."]]},
+{p:"N の (sin repetir)",t:"Es mío, es de Julio",d:"Si ya se sabe de qué cosa hablamos, se puede borrar el segundo sustantivo y dejar solo の. Ojo: con personas no se hace. 'Mi profesor' es わたしの せんせい, nunca わたしの.",
+ex:[["この かぎは だれのですか。","¿De quién es esta llave?"],["わたしのです。","Es mía."]]},
+{p:"なんの N ですか",t:"¿N de qué?",d:"なん + の pregunta el tema de algo. Distinto de だれの (¿de quién?).",
+ex:[["これは なんの ほんですか。","¿De qué es este libro?"],["カメラの ほんです。","Es un libro de cámaras."]]},
+{p:"そうですか",t:"Ah, ya veo",d:"Con la entonación que baja, muestra que recibiste una información nueva. No es pregunta.",
+ex:[["これは チリの コーヒーです。","Este es café de Chile."],["そうですか。","Ah, ya veo."]]}
+],
+quiz:[
+{s:"El libro está en la mano de tu amigo. Le preguntas:",j:"＿ は なんですか。",o:["それ","これ","あれ","その"],e:"Cerca de quien escucha: それ."},
+{s:"¿Qué va en el espacio?",j:"＿ かさは だれのですか。",o:["この","これ","ここ","こちら"],e:"Después viene un sustantivo (かさ), así que va この, no これ."},
+{s:"¿Qué significa 'にほんごの ほん'?",o:["un libro de japonés","un libro japonés de Japón","japonés del libro","el libro de un japonés"],e:"El primer sustantivo dice el tema del segundo."},
+{s:"Completa la respuesta.",j:"これは だれの かばんですか。……わたし＿です。",o:["の","は","も","か"],e:"わたしの = mío; se borra かばん porque ya se sabe."},
+{s:"'これは ペンですか、えんぴつですか。' Es un lápiz. ¿Qué respondes?",o:["えんぴつです。","はい、えんぴつです。","いいえ、ペンです。","はい、そうです。"],jo:1,e:"En una pregunta de elección no va はい ni いいえ."},
+{s:"'それは じしょですか。' No es un diccionario. ¿Qué respondes?",o:["いいえ、ちがいます。","はい、ちがいます。","いいえ、そうです。","はい、じしょじゃ ありません。"],jo:1,e:"いいえ + ちがいます (o そうじゃ ありません)."},
+{s:"¿Cómo dices 'mi profesor'?",o:["わたしの せんせい","わたしの","せんせいの わたし","わたしは せんせい"],jo:1,e:"Con personas no se borra el sustantivo: わたしの せんせい."},
+{s:"El reloj está lejos de ti y de tu amigo. ¿Qué dices?",o:["あれは とけいです。","それは とけいです。","これは とけいです。","あの とけいです。"],jo:1,e:"Lejos de los dos: あれ."},
+{s:"¿Qué significa 'なんの ざっしですか'?",o:["¿De qué tema es la revista?","¿De quién es la revista?","¿Cuánto cuesta la revista?","¿Dónde está la revista?"],e:"なんの pregunta el tema."},
+{s:"Te dan un dato nuevo y contestas 'そうですか' con la voz que baja. ¿Qué estás diciendo?",o:["Ah, ya veo","¿En serio? No te creo","No, está mal","Muchas gracias"],e:"Recibiste la información."},
+{s:"Le entregas a alguien una おみやげ. ¿Qué le dices?",o:["どうぞ。","ちがいます。","そうですか。","あのう。"],jo:1,e:"どうぞ = aquí tiene."}
+]},
+{n:3,t:"¿Dónde está?",jt:"ここ・そこ・あそこ",
+intro:"Cómo preguntar dónde están las cosas y los lugares, de dónde viene algo, y cuánto cuesta en una tienda.",
+voc:[
+["Lugares (こ・そ・あ・ど)",[
+["ここ","","aquí"],["そこ","","ahí (cerca de ti)"],["あそこ","","allá"],["どこ","","dónde"],
+["こちら","","aquí, por acá (cortés)"],["そちら","","ahí, por ahí (cortés)"],["あちら","","allá, por allá (cortés)"],["どちら","","dónde, cuál (cortés)"]]],
+["En un edificio",[
+["きょうしつ","教室","sala de clases"],["しょくどう","食堂","comedor, casino"],["じむしょ","事務所","oficina"],["かいぎしつ","会議室","sala de reuniones"],
+["うけつけ","受付","recepción"],["ロビー","","lobby, hall"],["へや","部屋","pieza, habitación"],["トイレ","","baño"],["おてあらい","お手洗い","baño (cortés)"],
+["かいだん","階段","escalera"],["エレベーター","","ascensor"],["エスカレーター","","escalera mecánica"],["じどうはんばいき","自動販売機","máquina expendedora"],
+["でんわ","電話","teléfono"],["ちか","地下","subterráneo, subsuelo"],["～かい","～階","piso ~"],["なんがい","何階","¿qué piso?"]]],
+["Otros",[
+["おくに","お国","su país"],["かいしゃ","会社","empresa"],["うち","","casa"],["くつ","靴","zapatos"],["ネクタイ","","corbata"],["ワイン","","vino"],["うりば","売り場","sección (de una tienda)"]]],
+["Plata",[
+["～えん","～円","~ yenes"],["いくら","","¿cuánto (cuesta)?"],["ひゃく","百","cien"],["せん","千","mil"],["まん","万","diez mil"]]],
+["Expresiones",[
+["すみません","","disculpe"],["どうも","","gracias"],["いらっしゃいませ","","bienvenido (en una tienda)"],["じゃ","","entonces"],
+["～を みせて ください","～を見せてください","muéstreme ~, por favor"],["～を ください","","deme ~, quiero ~"]]]
+],
+gram:[
+{p:"ここ・そこ・あそこ は N です",t:"Aquí / ahí / allá es N",d:"Igual que これ・それ・あれ, pero para lugares. ここ: donde está quien habla. そこ: donde está quien escucha. あそこ: lejos de los dos.",
+ex:[["ここは きょうしつです。","Aquí es la sala de clases."],["あそこは しょくどうです。","Allá es el casino."]]},
+{p:"N は どこ ですか",t:"¿Dónde está N?",d:"Para preguntar dónde está algo o alguien, se pone el lugar después de は. Se responde con ここ・そこ・あそこ o con el nombre del lugar.",
+ex:[["トイレは どこですか。","¿Dónde está el baño?"],["あそこです。","Está allá."],["ハナさんは じむしょです。","Hana está en la oficina."]]},
+{p:"こちら・そちら・あちら・どちら",t:"La versión cortés",d:"Significan lo mismo que ここ・そこ・あそこ・どこ, pero suenan más amables. Se usan mucho en tiendas y con desconocidos. También sirven para hablar de direcciones (por acá, por allá).",
+ex:[["エレベーターは どちらですか。","¿Por dónde queda el ascensor?"],["あちらです。","Por allá."],["おくには どちらですか。","¿De qué país es usted?"]]},
+{p:"N1 の N2 (origen)",t:"Vino DE Chile, auto DE Japón",d:"El の también dice de qué país o de qué empresa es un producto. Para preguntarlo se usa どこの.",
+ex:[["これは どこの ワインですか。","¿De dónde es este vino?"],["チリの ワインです。","Es vino chileno."],["それは にほんの くるまです。","Eso es un auto japonés."]]},
+{p:"お～",t:"El prefijo de cortesía",d:"お delante de algunas palabras las hace más amables. Se usa sobre todo con cosas de la otra persona: おくに (su país), おなまえ (su nombre).",
+ex:[["おくには どちらですか。","¿De qué país es usted?"],["わたしの くには チリです。","Mi país es Chile. (sin お, porque es el tuyo)"]]},
+{p:"いくら ですか",t:"¿Cuánto cuesta?",d:"Se pone el producto con は y después いくらですか. Los precios se dicen con el número y えん (yenes). Ojo con los cambios de sonido: さんびゃく (300), ろっぴゃく (600), はっぴゃく (800), さんぜん (3.000), はっせん (8.000). 10.000 es いちまん.",
+ex:[["この ネクタイは いくらですか。","¿Cuánto cuesta esta corbata?"],["さんぜん はっぴゃく えんです。","Cuesta 3.800 yenes."]]},
+{p:"～かい・なんがい",t:"Los pisos",d:"El número + かい dice el piso. Algunos cambian de sonido: いっかい (1°), さんがい (3°), ろっかい (6°), はっかい (8°), じゅっかい (10°). Para preguntar: なんがい.",
+ex:[["くつ うりばは なんがいですか。","¿En qué piso está la sección de zapatos?"],["さんがいです。","En el tercer piso."]]},
+{p:"～を ください",t:"Deme ~ (en la tienda)",d:"Frase hecha para pedir algo al comprar. ～を みせて ください sirve para pedir que te muestren algo antes de decidir.",
+ex:[["すみません、その とけいを みせて ください。","Disculpe, muéstreme ese reloj, por favor."],["じゃ、これを ください。","Entonces, deme este."]]}
+],
+quiz:[
+{s:"¿Qué palabra va en el espacio?",j:"トイレは ＿ ですか。",o:["どこ","だれ","なん","いくら"],e:"Preguntas por un lugar: どこ."},
+{s:"¿Cuál es la versión cortés de どこ?",o:["どちら","どなた","どの","どれ"],jo:1,e:"どこ → どちら, igual que ここ → こちら."},
+{s:"Completa: te contestan 'Es un auto alemán'.",j:"これは ＿ の くるまですか。……ドイツの くるまです。",o:["どこ","だれ","なん","いくら"],e:"どこの pregunta el país o la empresa."},
+{s:"¿Cómo se dice 300?",o:["さんびゃく","さんひゃく","さんぴゃく","みっひゃく"],jo:1,e:"Con 3 cambia a びゃく."},
+{s:"¿Cómo se dice 600?",o:["ろっぴゃく","ろくひゃく","ろくびゃく","むっひゃく"],jo:1,e:"Con 6 cambia a っぴゃく."},
+{s:"¿Cómo se dice 8.000?",o:["はっせん","はちせん","はちぜん","はっぜん"],jo:1,e:"Con 8 cambia a っせん."},
+{s:"¿Cómo se dice 10.000?",o:["いちまん","まん","じゅうせん","せんまん"],jo:1,e:"En japonés se cuenta en grupos de 10.000: いちまん."},
+{s:"¿Cómo se dice 'tercer piso'?",o:["さんがい","さんかい","みかい","さんばん"],jo:1,e:"3 + かい suena さんがい."},
+{s:"¿Qué significa 'おくには どちらですか'?",o:["¿De qué país es usted?","¿Dónde está su casa?","¿Cuál es su nombre?","¿Cuánto cuesta?"],e:"おくに = su país, dicho con cortesía."},
+{s:"Tu amigo está junto a la escalera. Le dices que la escalera está ahí, donde está él:",o:["そこです。","ここです。","あそこです。","どこです。"],jo:1,e:"Donde está quien escucha: そこ."},
+{s:"En una tienda quieres que te muestren ese reloj. ¿Qué dices?",o:["その とけいを みせて ください。","その とけいは どこですか。","これは とけいですか。","とけいを いらっしゃいませ。"],jo:1,e:"～を みせて ください = muéstreme ~."},
+{s:"Entras a una tienda y te dicen 'いらっしゃいませ'. ¿Qué te dijeron?",o:["Bienvenido","Disculpe","Muchas gracias","Hasta luego"],e:"Es el saludo de bienvenida de las tiendas."}
+]}
+];
+/* --- kana → rōmaji (Hepburn, con macrones) --- */
+const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const YO={きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo",てぃ:"ti",でぃ:"di",ふぁ:"fa",ふぃ:"fi",ふぇ:"fe",ふぉ:"fo",うぃ:"wi",うぇ:"we",しぇ:"she",じぇ:"je",ちぇ:"che"};
+const KA={あ:"a",い:"i",う:"u",え:"e",お:"o",か:"ka",き:"ki",く:"ku",け:"ke",こ:"ko",さ:"sa",し:"shi",す:"su",せ:"se",そ:"so",た:"ta",ち:"chi",つ:"tsu",て:"te",と:"to",な:"na",に:"ni",ぬ:"nu",ね:"ne",の:"no",は:"ha",ひ:"hi",ふ:"fu",へ:"he",ほ:"ho",ま:"ma",み:"mi",む:"mu",め:"me",も:"mo",や:"ya",ゆ:"yu",よ:"yo",ら:"ra",り:"ri",る:"ru",れ:"re",ろ:"ro",わ:"wa",を:"o",ん:"n",が:"ga",ぎ:"gi",ぐ:"gu",げ:"ge",ご:"go",ざ:"za",じ:"ji",ず:"zu",ぜ:"ze",ぞ:"zo",だ:"da",ぢ:"ji",づ:"zu",で:"de",ど:"do",ば:"ba",び:"bi",ぶ:"bu",べ:"be",ぼ:"bo",ぱ:"pa",ぴ:"pi",ぷ:"pu",ぺ:"pe",ぽ:"po",ぁ:"a",ぃ:"i",ぅ:"u",ぇ:"e",ぉ:"o"};
+const MAC={a:"ā",i:"ī",u:"ū",e:"ē",o:"ō"};
+function rw(w){
+  const PART={"は":"wa","へ":"e","を":"o"}; if(PART[w])return PART[w];
+  w=K2H(w);let r="",dbl=false;
+  for(let i=0;i<w.length;i++){
+    const c=w[i],two=w.slice(i,i+2);let s;
+    if(c==="っ"){dbl=true;continue}
+    if(c==="ー"){const v=r.slice(-1);if(MAC[v])r=r.slice(0,-1)+MAC[v];continue}
+    if(YO[two]){s=YO[two];i++}else if(KA[c]!==undefined)s=KA[c];
+    else{r+= {"。":".","、":",","？":"?","！":"!","～":"~","・":"·","…":"…","＿":"___"}[c]??c;continue}
+    if(dbl){r+=s.startsWith("ch")?"t":s[0];dbl=false}
+    if(r.endsWith("n")&&w[i-1]==="ん"&&/^[aeiouy]/.test(s))r+="'";
+    r+=s;
+  }
+  return r.replace(/ou/g,"ō").replace(/oo/g,"ō").replace(/uu/g,"ū").replace(/aa/g,"ā");
+}
+const SUF=["ですが","ですか","でした","です","じゃ","では","から","は","も","を","の"],KEEP=new Set(["この","その","あの","どの","どうも","じゃ","では","から","は","も","を","の","に"]);
+const OVR={"おせわに":"osewa ni","ですか":"desu ka"};
+function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(x==="ですが"){out.unshift("です","が")}else if(x==="ですか"){out.unshift("です","か")}else if(x==="では"){out.unshift("de","wa")}else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
+const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const JP=(s,big)=>`<span class="jp${big?" big":""}" lang="ja">${esc(s)}</span><span class="ro">${esc(ro(s))}</span>`;
+const $=id=>document.getElementById(id);
+
+/* --- estado --- */
+let cur={l:1,v:"voc"};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("mnn:"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("mnn:"+k,JSON.stringify(v))}catch(e){}}};
+
+function setRo(on){document.body.classList.toggle("noro",!on);$("roBtn").setAttribute("aria-pressed",on?"false":"true");store.set("ro",on)}
+
+function renderTabs(){
+  document.querySelectorAll("#ltabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.l==String(cur.l))));
+  document.querySelectorAll("#vtabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===cur.v)));
+  $("vtabs").hidden=cur.l==="r";
+}
+function go(l,v){cur={l,v:l==="r"?"quiz":(v||"voc")};history.replaceState(null,"","#"+(l==="r"?"repaso":"l"+l+"-"+cur.v));renderTabs();render();window.scrollTo({top:0})}
+
+function render(){
+  const m=$("main");
+  if(cur.l==="r"){m.innerHTML=`<div class="hero"><h1>🎄 <span class="kj">ふくしゅう</span> · Repaso 1 a 3</h1><p>Mezcla de preguntas de las tres lecciones: gramática y vocabulario. Cada vez salen otras.</p></div><div id="quiz"></div>`;startQuiz("r");return}
+  const Ls=L[cur.l-1];
+  let h=`<div class="hero"><p class="num">だい${["","いち","に","さん"][Ls.n]}か · Lección ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span></h1><p>${esc(Ls.intro)}</p></div>`;
+  if(cur.v==="voc"){
+    let n=0;Ls.voc.forEach(g=>n+=g[1].length);
+    h+=`<p class="cnt">${n} palabras. Toca una tarjeta para ver su significado.</p><button class="kt" id="showAll" aria-pressed="false">Mostrar todos los significados</button>`;
+    Ls.voc.forEach(([g,ws])=>{h+=`<h2 class="mh">${esc(g)}</h2><div class="vg">`+ws.map(([k,kj,es])=>`<button class="vc" aria-expanded="false"><span class="jp big" lang="ja">${esc(k)}</span>${kj?`<span class="kjw" lang="ja">${esc(kj)}</span>`:""}<span class="ro">${esc(ro(k))}</span><span class="es">${esc(es)}</span></button>`).join("")+`</div>`});
+    h+=`<div class="next"><button class="cta" data-go="gram">Ahora la gramática ›</button></div>`;
+  }else if(cur.v==="gram"){
+    Ls.gram.forEach((g,i)=>{h+=`<section class="gp"><div class="gh"><span class="gn">${i+1}</span><div><h2 lang="ja">${esc(g.p)}</h2><p class="gt">${esc(g.t)}</p></div></div><p>${g.d}</p><ul class="ex">`+g.ex.map(([j,e])=>`<li>${JP(j)}<span class="es">${esc(e)}</span></li>`).join("")+`</ul></section>`});
+    h+=`<div class="next"><button class="cta" data-go="quiz">Al quiz ›</button></div>`;
+  }else{h+=`<div id="quiz"></div>`}
+  m.innerHTML=h;
+  if(cur.v==="quiz")startQuiz(cur.l);
+}
+
+/* --- quiz --- */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function vocabQs(Ls,n){
+  const all=[];Ls.voc.forEach(([g,ws])=>{if(g!=="Expresiones")ws.forEach(w=>all.push([...w,g]))});
+  return shuf(all).slice(0,n).map((w,i)=>{
+    const pool=shuf(all.filter(x=>x[0]!==w[0]&&x[2]!==w[2]));
+    const same=pool.filter(x=>x[3]===w[3]),other=pool.filter(x=>x[3]!==w[3]);
+    const d=[...same,...other].slice(0,3);
+    if(i%2===0)return{s:"¿Qué significa esta palabra?",j:w[0],o:[w[2],...d.map(x=>x[2])],e:`${w[0]}${w[1]?" ("+w[1]+")":""} = ${w[2]}.`,vk:1};
+    return{s:`¿Cómo se dice “${w[2]}”?`,o:[w[0],...d.map(x=>x[0])],jo:1,e:`${w[2]} = ${w[0]}${w[1]?" ("+w[1]+")":""}.`,vk:1};
+  });
+}
+let Q=null;
+function startQuiz(l){
+  let qs;
+  if(l==="r"){qs=[];L.forEach(Ls=>{qs.push(...shuf(Ls.quiz).slice(0,5),...vocabQs(Ls,2))});qs=shuf(qs)}
+  else{const Ls=L[l-1];qs=[...shuf(Ls.quiz),...vocabQs(Ls,6)]}
+  Q={l,qs:qs.map(q=>({...q,ord:shuf(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ok:0,miss:[]};
+  drawQ();
+}
+function opt(t,jo){return jo?JP(t):`<span>${esc(t)}</span>`}
+function drawQ(){
+  const z=$("quiz"),q=Q.qs[Q.i],N=Q.qs.length,best=store.get("best"+Q.l,null);
+  z.innerHTML=`<div class="prog"><span>${Q.i+1} / ${N}</span><span class="bar"><i style="width:${Q.i/N*100}%"></i></span><span>✔ ${Q.ok}</span></div>
+  <div class="qc"><p class="qs">${esc(q.s)}</p>${q.j?`<div class="qj">${JP(q.j,true)}</div>`:""}
+  <div class="ops">${q.ord.map((o,k)=>`<button class="op" data-k="${k}">${opt(o.t,q.jo)}</button>`).join("")}</div>
+  <div id="fb" class="fb" hidden></div></div>${best!=null&&Q.i===0?`<p class="cnt">Tu mejor puntaje aquí: ${best}%</p>`:""}`;
+  z.querySelectorAll(".op").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+}
+function answer(k){
+  const q=Q.qs[Q.i],z=$("quiz"),good=q.ord[k].ok;
+  z.querySelectorAll(".op").forEach((b,i)=>{b.disabled=true;if(q.ord[i].ok)b.classList.add("right");else if(i===k)b.classList.add("wrong")});
+  if(good)Q.ok++;else Q.miss.push(q);
+  const fb=$("fb");fb.hidden=false;fb.className="fb "+(good?"g":"b");
+  fb.innerHTML=`<b>${good?"せいかい！ ¡Correcto!":"ざんねん… No era esa."}</b> ${esc(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Siguiente ›":"Ver mi puntaje ›"}</button></div>`;
+  $("nx").onclick=()=>{Q.i++;Q.i<Q.qs.length?drawQ():done()};$("nx").focus();
+}
+function done(){
+  const N=Q.qs.length,p=Math.round(Q.ok/N*100),best=store.get("best"+Q.l,0);
+  if(p>best)store.set("best"+Q.l,p);
+  const msg=p===100?"かんぺき！ Perfecto.":p>=80?"すごい！ Muy bien.":p>=50?"いいね！ Vas bien.":"がんばって！ Una vuelta más.";
+  $("quiz").innerHTML=`<div class="res"><div class="hanko"><b>${Q.ok}</b><small>/ ${N}</small></div><div><h2>${msg}</h2><p>${p}% correcto${p>best&&best>0?" · ¡nuevo récord!":""}</p></div></div>
+  ${Q.miss.length?`<h2 class="mh">Para repasar</h2><ul class="miss">`+Q.miss.map(q=>`<li><p class="qs">${esc(q.s)}</p>${q.j?JP(q.j):""}<p class="ans">Respuesta: ${q.jo?JP(q.o[0]):esc(q.o[0])}</p><p class="es">${esc(q.e)}</p></li>`).join("")+`</ul>`:""}
+  <div class="next"><button class="cta" id="again">Otra vez (con otras preguntas) ↻</button></div>`;
+  $("again").onclick=()=>{startQuiz(Q.l);window.scrollTo({top:0})};
+}
+
+/* --- eventos --- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.l)go(t.dataset.l==="r"?"r":+t.dataset.l,cur.l==="r"?"voc":cur.v);
+  else if(t.dataset.v)go(cur.l,t.dataset.v);
+  else if(t.dataset.go)go(cur.l,t.dataset.go);
+  else if(t.classList.contains("vc")){t.setAttribute("aria-expanded",String(t.getAttribute("aria-expanded")!=="true"))}
+  else if(t.id==="showAll"){const on=t.getAttribute("aria-pressed")!=="true";t.setAttribute("aria-pressed",String(on));t.textContent=on?"Ocultar los significados":"Mostrar todos los significados";document.querySelectorAll(".vc").forEach(c=>c.setAttribute("aria-expanded",String(on)))}
+  else if(t.id==="roBtn")setRo(document.body.classList.contains("noro"));
+});
+(function init(){
+  setRo(store.get("ro",true));
+  const h=location.hash.slice(1),m=h.match(/^l([123])-(voc|gram|quiz)$/);
+  if(h==="repaso")cur={l:"r",v:"quiz"};else if(m)cur={l:+m[1],v:m[2]};
+  renderTabs();render();
+})();
+</script></body></html>
