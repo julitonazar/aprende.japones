@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vocabulario y gramática N2 · lecciones 75 a 86</title>
-<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N2 lecciones 75 a 86: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
+<title>Vocabulario y gramática N2 · lecciones 75 a 90</title>
+<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N2 lecciones 75 a 90: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: alentador, de cuaderno de estudio, con un guiño navideño
@@ -129,7 +129,7 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
   <button class="kt" id="roBtn" aria-pressed="false">Ocultar rōmaji</button>
 </div></header>
 <div class="wrap">
-  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 75 a 86 del nivel N2, con quizzes.</p>
+  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 75 a 90 del nivel N2, con quizzes.</p>
   <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="dlg">💬 Diálogo</button><button data-v="dict">🎧 Dictado</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
   <main id="main"></main>
 </div>
@@ -346,7 +346,7 @@ function examQs(v){
 const SECN={moji:["文字・語彙","もじ・ごい · moji goi","Vocabulario y escritura"],bunpo:["文法・読解","ぶんぽう・どっかい · bunpō dokkai","Gramática y lectura"],chokai:["聴解","ちょうかい · chōkai","Comprensión auditiva"]};
 function examHome(){
   const res=store.get(LV==="N5"?"exam":"exam"+LV,{});
-  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 75 a 86 y kanji de las semanas ${KWS}. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
+  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 75 a 90 y kanji de las semanas ${KWS}. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
   <div class="secs">${Object.values(SECN).map(([j,r,e])=>`<div><b lang="ja">${j}</b><small>${r}</small><span>${e}</span></div>`).join("")}</div>
   <h2 class="mh">Elige una versión</h2><div class="vers">${Array.from({length:10},(_,i)=>i+1).map(v=>`<button class="vbtn" data-exam="${v}"><b>Versión ${v}</b><span>${res[v]!=null?`Tu mejor puntaje: ${res[v]}%`:"Sin hacer todavía"}</span></button>`).join("")}</div>
   <p class="cnt">Para esta práctica cuenta como aprobado sacar 60% o más en total y al menos 40% en cada parte. El JLPT real tiene sus propios puntajes mínimos.</p>${NOVOICE}`;
@@ -907,6 +907,165 @@ Object.assign(DRAW,{
  {s:[["e",100,112,60,"⛈️"],["t",220,108,"⚽ ✗？",22]],ans:["てんき しだいでは、しあいが ちゅうしに なる かもしれない。"],es:"Según el clima, el partido podría suspenderse.",h:"Según cómo esté el clima (次第では)."},
  {s:[["e",100,112,60,"🤔"],["t",220,108,"しっぱい → 👍",16]],ans:["かんがえかた しだいでは、しっぱいも いい けいけんだ。"],es:"Según cómo lo veas, un fracaso es buena experiencia.",h:"Según la forma de pensar (次第では)."}]
 });
+/* Lecciones N2 87 a 90: vocabulario, explicaciones, ejemplos y preguntas propios. */
+L.push(
+{n:87,t:"Empezando por, en torno a",jt:"すしを はじめ",
+intro:"Partículas compuestas con を: をはじめ (empezando por), を中心に (centrado en), をめぐって (en torno a una discusión) y をもとに (basado en).",
+voc:[
+["Verbos",[["ぎろんします","議論します","debatir"],["たいりつします","対立します","enfrentarse"],["さくせいします","作成します","elaborar"],["もとづきます","基づきます","basarse"],["あつまります","集まります","reunirse"],["まわります","回ります","girar"]]],
+["Cosas",[["ちゅうしん","中心","centro"],["けいかく","計画","plan"],["いさん","遺産","herencia"],["きょうだい","兄弟","hermanos"],["しゅと","首都","capital"],["わしょく","和食","comida japonesa"],["じじつ","事実","hecho real"],["しょうせつ","小説","novela"],["えいが","映画","película"],["けいけん","経験","experiencia"],["アンケート","","encuesta"],["けっか","結果","resultado"]]]
+],
+gram:[
+{p:"N を はじめ(として)",t:"Empezando por..., entre otros",d:"Da el ejemplo principal de un grupo.",
+ex:[["すしを はじめ、てんぷらや ラーメンも せかいで にんきが ある。","Empezando por el sushi, el tempura y el ramen también son populares en el mundo."],["しゃちょうを はじめ、しゃいん ぜんいんが さんかした。","Participaron todos los empleados, empezando por el presidente."]]},
+{p:"N を 中心に",t:"Centrado en..., con... como centro",d:"Algo es el centro de una actividad o lugar.",
+ex:[["サンティアゴを ちゅうしんに、おおきな じしんが あった。","Hubo un gran terremoto con Santiago como centro."],["この クラスは かいわを ちゅうしんに べんきょうします。","En esta clase estudiamos centrados en la conversación."]]},
+{p:"N を めぐって",t:"En torno a..., sobre (una disputa)",d:"El tema de un debate, conflicto u opinión dividida.",
+ex:[["いさんを めぐって、きょうだいが あらそって いる。","Los hermanos pelean por la herencia."],["あたらしい けいかくを めぐって、ぎろんが つづいた。","El debate en torno al nuevo plan continuó."]]},
+{p:"N を もとに(して)",t:"Basado en...",d:"Algo sirve como material o fuente para crear otra cosa.",
+ex:[["この えいがは じじつを もとに つくられた。","Esta película se hizo basada en hechos reales."],["アンケートの けっかを もとに、けいかくを さくせいした。","Elaboramos el plan basados en los resultados de la encuesta."]]}
+],
+quiz:[
+{s:"¿Cómo dices “empezando por el sushi, el tempura también es popular”?",o:["すしを はじめ、てんぷらも にんきが ある。","すしに はじめ、てんぷらも にんきが ある。","すしを はじまり、てんぷらも にんきが ある。","すしが はじめ、てんぷらも にんきが ある。"],jo:1,e:"N を はじめ."},
+{s:"¿Cuál indica el centro de una actividad?",o:["を 中心に","を めぐって","を もとに","を はじめ"],e:"を中心に."},
+{s:"¿Cuál se usa para el tema de una disputa?",o:["を めぐって","を もとに","を 中心に","に したがって"],e:"をめぐって."},
+{s:"Completa: “una película basada en hechos reales”.",j:"じじつを ＿ つくられた えいが",o:["もとに","めぐって","はじめ","ちゅうしんに"],e:"を もとに."},
+{s:"¿Qué significa “いさんを めぐって、あらそって いる”?",o:["pelean por la herencia","heredaron juntos","no hay herencia","donaron la herencia"],e:"をめぐって = en torno a."},
+{s:"¿Qué significa “かいわを ちゅうしんに”?",o:["centrado en la conversación","sin conversación","después de conversar","solo escritura"],e:"中心に."},
+{s:"¿Qué significa “いさん”?",o:["herencia","deuda","casa","sueldo"],e:"いさん = herencia."},
+{s:"¿Qué significa “さくせいします”?",o:["elaborar","borrar","firmar","enviar"],e:"作成."},
+{s:"¿Qué significa “しゅと”?",o:["capital","provincia","frontera","costa"],e:"しゅと = capital."},
+{s:"¿Qué significa “じじつ”?",o:["hecho real","rumor","ficción","opinión"],e:"じじつ = hecho."}
+]},
+{n:88,t:"Siguiendo, a través de",jt:"マニュアルに そって",
+intro:"Más compuestas: に沿って (siguiendo), に基づいて (basado en una regla), を通じて y を通して (a través de, durante todo).",
+voc:[
+["Verbos",[["すすめます","進めます","avanzar (un trabajo)"],["しょぶんします","処分します","sancionar, desechar"],["しりあいます","知り合います","conocerse"],["こうりゅうします","交流します","intercambiar"],["さんぽします","散歩します","pasear"],["ならびます","並びます","alinearse"]]],
+["Cosas",[["マニュアル","","manual"],["きそく","規則","regla"],["ほうりつ","法律","ley"],["データ","","datos"],["かわ","川","río"],["さくら","桜","cerezo"],["いちねんじゅう","一年中","todo el año"],["インターネット","","internet"],["ボランティア","","voluntariado"],["つうやく","通訳","intérprete"],["きぼう","希望","deseo, petición"],["けいけん","経験","experiencia"]]]
+],
+gram:[
+{p:"N に 沿って",t:"A lo largo de..., siguiendo",d:"Seguir algo físico (un río, una calle) o una indicación (un plan, un manual).",
+ex:[["かわに そって、さくらが ならんで いる。","A lo largo del río hay una hilera de cerezos."],["マニュアルに そって、さぎょうを すすめて ください。","Avancen con el trabajo siguiendo el manual."]]},
+{p:"N に 基づいて",t:"Basado en...",d:"Una regla, ley o dato es la base de una decisión.",
+ex:[["きそくに もとづいて、しょぶんが きまった。","Se decidió la sanción basándose en el reglamento."],["データに もとづいて、けいかくを たてた。","Hicimos el plan basados en los datos."]]},
+{p:"N を 通じて",t:"A través de..., durante todo",d:"Un medio o una persona por la que pasa algo. También: “todo el período”.",
+ex:[["インターネットを つうじて、せかいの ひとと しりあえる。","A través de internet puedes conocer gente de todo el mundo."],["この ちいきは いちねんを つうじて あたたかい。","Esta zona es cálida durante todo el año."]]},
+{p:"N を 通して",t:"Por medio de...",d:"Parecido a を通じて, más con medios que uno usa a propósito.",
+ex:[["ボランティアを とおして、いろいろな けいけんを した。","Por medio del voluntariado, tuve muchas experiencias."],["つうやくを とおして、はなしを した。","Hablamos por medio de un intérprete."]]}
+],
+quiz:[
+{s:"¿Cómo dices “a lo largo del río hay cerezos”?",o:["かわに そって、さくらが ならんで いる。","かわを そって、さくらが ならんで いる。","かわに よって、さくらが ならんで いる。","かわを とおして、さくらが ならんで いる。"],jo:1,e:"N に 沿って."},
+{s:"¿Cuál se usa con reglas o leyes como base?",o:["に 基づいて","に 沿って","を 通して","を めぐって"],e:"に基づいて."},
+{s:"¿Qué significa “いちねんを つうじて あたたかい”?",o:["es cálido todo el año","es cálido un mes","fue cálido un año","nunca es cálido"],e:"を通じて = durante todo."},
+{s:"Completa: “Hablamos por medio de un intérprete”.",j:"つうやくを ＿、はなしを した。",o:["とおして","そって","もとづいて","めぐって"],e:"を 通して."},
+{s:"¿Qué significa “マニュアルに そって”?",o:["siguiendo el manual","sin el manual","escribiendo el manual","contra el manual"],e:"沿って = siguiendo."},
+{s:"¿Qué significa “インターネットを つうじて”?",o:["a través de internet","sin internet","contra internet","sobre internet"],e:"を通じて = medio."},
+{s:"¿Qué significa “しょぶん”?",o:["sanción, desecho","premio","permiso","pago"],e:"処分."},
+{s:"¿Qué significa “ほうりつ”?",o:["ley","costumbre","contrato","recibo"],e:"ほうりつ = ley."},
+{s:"¿Qué significa “つうやく”?",o:["intérprete","traductor de libros","guía turístico","profesor"],e:"つうやく = interpretación oral."},
+{s:"¿Qué significa “こうりゅうします”?",o:["intercambiar","competir","separarse","pelear"],e:"交流."}
+]},
+{n:89,t:"Para ser, aun así",jt:"こどもに しては",
+intro:"Comparar con lo esperado: わりに (para lo que es), にしては (para ser), にしても (aun así) y にしろ・にせよ (sea como sea).",
+voc:[
+["Verbos",[["そだちます","育ちます","criarse"],["れんらくします","連絡します","avisar"],["まちがえます","間違えます","equivocarse"],["せつやくします","節約します","ahorrar"],["さんせいします","賛成します","estar a favor"],["はんたいします","反対します","estar en contra"]]],
+["Cosas",[["わり","割","proporción"],["ねだん","値段","precio"],["しつ","質","calidad"],["しょしんしゃ","初心者","principiante"],["がいこくじん","外国人","extranjero"],["しょうがくせい","小学生","alumno de básica"],["しんちょう","身長","estatura"],["ちこく","遅刻","atraso"],["りゆう","理由","razón"],["けっか","結果","resultado"],["いずれ","","de todas formas"],["それにしても","","aun así, de todos modos"]]]
+],
+gram:[
+{p:"(forma simple) / N の わりに",t:"Para lo que es..., en relación a",d:"El resultado es distinto de lo que se esperaba por algo.",
+ex:[["この みせは ねだんの わりに、しつが いい。","Este local tiene buena calidad para su precio."],["かれは よく たべる わりに、やせて いる。","Para lo mucho que come, es delgado."]]},
+{p:"(forma simple) / N に しては",t:"Para ser...",d:"Algo no calza con lo esperado de una persona o cosa concreta.",
+ex:[["しょうがくせいに しては、しんちょうが たかい。","Para ser alumno de básica, es alto."],["がいこくじんに しては、にほんごが じょうずですね。","Para ser extranjero, habla muy bien japonés."]]},
+{p:"(forma simple) に しても",t:"Aun así..., aunque sea",d:"Acepta algo, pero agrega una opinión o reproche.",
+ex:[["いそがしい に しても、れんらくぐらい して ほしい。","Aunque estés ocupado, al menos podrías avisar."],["しょしんしゃ に しても、この まちがいは おおすぎる。","Aunque sea principiante, son demasiados errores."]]},
+{p:"～に しろ / ～に せよ",t:"Sea... o sea...",d:"Cualquiera de las opciones lleva al mismo resultado. Formal.",
+ex:[["さんせいに しろ、はんたいに しろ、りゆうを いって ください。","Sea a favor o en contra, diga sus razones."],["いずれに せよ、あした けっかが わかります。","De todas formas, mañana se sabrá el resultado."]]}
+],
+quiz:[
+{s:"¿Cómo dices “buena calidad para su precio”?",o:["ねだんの わりに、しつが いい。","ねだんに わりに、しつが いい。","ねだんの にしては、しつが いい。","ねだんで わりに、しつが いい。"],jo:1,e:"N の わりに."},
+{s:"¿Cómo dices “para ser extranjero, habla bien”?",o:["がいこくじんに しては、じょうずですね。","がいこくじんの しては、じょうずですね。","がいこくじんに しても、じょうずですね。","がいこくじんで わりに、じょうずですね。"],jo:1,e:"N に しては."},
+{s:"¿Qué expresa “いそがしい に しても、れんらく して ほしい”?",o:["aceptar algo y reprochar","una causa","una condición","un deseo cumplido"],e:"にしても = aun así."},
+{s:"Completa: “Sea a favor o en contra...”.",j:"さんせいに ＿、はんたいに ＿",o:["しろ","しては","しても","わりに"],e:"にしろ ～ にしろ."},
+{s:"¿Qué significa “いずれに せよ”?",o:["de todas formas","nunca","por eso","a veces"],e:"いずれにせよ."},
+{s:"¿Cuál es la diferencia entre わりに y にしては?",o:["にしては va con una persona o cosa concreta","son opuestos","わりに es pasado","にしては es una orden"],e:"Matiz de uso."},
+{s:"¿Qué significa “しんちょう”?",o:["estatura","peso","edad","talla de ropa"],e:"しんちょう = altura."},
+{s:"¿Qué significa “しょしんしゃ”?",o:["principiante","experto","profesor","juez"],e:"しょしんしゃ."},
+{s:"¿Qué significa “せつやくします”?",o:["ahorrar","gastar","prestar","cobrar"],e:"節約."},
+{s:"¿Qué significa “しつ”?",o:["calidad","cantidad","precio","tamaño"],e:"しつ = calidad."}
+]},
+{n:90,t:"Podría pasar algo malo",jt:"じこに なりかねない",
+intro:"Riesgos y dificultad: かねない (podría pasar algo malo), かねる (no puedo, cortés), おそれがある (hay riesgo de) y がたい (difícil de).",
+voc:[
+["Verbos",[["ひきおこします","引き起こします","provocar"],["おうじます","応じます","responder, atender"],["しんじます","信じます","creer"],["ゆるします","許します","perdonar"],["わすれます","忘れます","olvidar"],["ひろがります","広がります","extenderse"]]],
+["Cosas",[["じこ","事故","accidente"],["かじ","火事","incendio"],["つなみ","津波","tsunami"],["ごかい","誤解","malentendido"],["いんしゅうんてん","飲酒運転","manejar borracho"],["へんぴん","返品","devolución"],["しつもん","質問","pregunta"],["たいふう","台風","tifón"],["おもいで","思い出","recuerdo"],["こうどう","行動","acción, conducta"],["きけん","危険","peligro"],["ちゅうい","注意","cuidado"]]]
+],
+gram:[
+{p:"V (ます) かねない",t:"Podría (pasar algo malo)",d:"Hay riesgo de un resultado negativo.",
+ex:[["いんしゅうんてんは、おおきな じこを ひきおこしかねない。","Manejar borracho podría provocar un accidente grave."],["そんな いいかたを したら、ごかいされかねないよ。","Si lo dices así, podrían malinterpretarte."]]},
+{p:"V (ます) かねる",t:"No puedo (cortés)",d:"Rechazo cortés, típico en tiendas y empresas.",
+ex:[["もうしわけ ございませんが、へんぴんには おうじかねます。","Lo sentimos, pero no podemos aceptar devoluciones."],["その しつもんには、おこたえしかねます。","No puedo responder esa pregunta."]]},
+{p:"V (diccionario) / N の おそれが ある",t:"Hay riesgo de...",d:"Formal, en noticias y avisos de peligro.",
+ex:[["たいふうの ため、つなみの おそれが あります。","Por el tifón, hay riesgo de tsunami."],["この くすりは ねむく なる おそれが あります。","Este remedio puede producir sueño."]]},
+{p:"V (ます) がたい",t:"Difícil de... (emocionalmente)",d:"Algo cuesta aceptarlo o hacerlo por razones emocionales, no físicas.",
+ex:[["かれが うそを ついたなんて、しんじがたい。","Me cuesta creer que él haya mentido."],["ここは わすれがたい おもいでの ばしょだ。","Este es un lugar de recuerdos inolvidables."]]}
+],
+quiz:[
+{s:"¿Cómo dices “podría provocar un accidente”?",o:["じこを ひきおこしかねない。","じこを ひきおこすかねない。","じこを ひきおこしかねる。","じこを ひきおこしがたい。"],jo:1,e:"ます-raíz + かねない."},
+{s:"¿Qué expresa “おうじかねます” en una tienda?",o:["no podemos (cortés)","podemos","ya lo hicimos","pregunte otra vez"],e:"かねる = rechazo cortés."},
+{s:"¿Cuál aparece en avisos de peligro?",o:["おそれが ある","かねる","がたい","っこない"],e:"おそれがある."},
+{s:"Completa: “hay riesgo de tsunami”.",j:"つなみ＿ おそれが あります。",o:["の","が","に","を"],e:"N の おそれ."},
+{s:"¿Qué significa “しんじがたい”?",o:["cuesta creerlo","es fácil de creer","no quiero creer","lo creo"],e:"がたい = difícil (emocional)."},
+{s:"¿Qué significa “わすれがたい おもいで”?",o:["recuerdo inolvidable","recuerdo olvidado","recuerdo triste","recuerdo falso"],e:"忘れがたい."},
+{s:"¿Cuál es la diferencia entre かねない y かねる?",o:["かねない = podría pasar algo malo; かねる = no puedo","son iguales","かねる es pasado","かねない es positivo"],e:"Ojo, son casi opuestos."},
+{s:"¿Qué significa “ごかい”?",o:["malentendido","acuerdo","pelea","disculpa"],e:"誤解."},
+{s:"¿Qué significa “へんぴん”?",o:["devolución de producto","compra","descuento","envío"],e:"返品."},
+{s:"¿Qué significa “かじ”?",o:["incendio","terremoto","inundación","tormenta"],e:"かじ = incendio."}
+]}
+);
+Object.assign(DLG,{
+87:{t:"La comida japonesa",jt:"わしょく",sc:"Ken le cuenta a Benja sobre una feria.",
+ l:[["ケン","こんどの まつりでは、すしを はじめ、いろいろな わしょくが たべられますよ。","En la próxima fiesta se puede comer mucha comida japonesa, empezando por el sushi."],["ベンハ","いいね！どこで あるの？","¡Bacán! ¿Dónde es?"],["ケン","プロビデンシアを ちゅうしんに、いくつかの こうえんで あります。","En varios parques, con Providencia como centro."],["ベンハ","そういえば、あの みせの ラーメン、ネットで ひょうばんを めぐって ぎろんに なってたよね。","Por cierto, en internet hubo un debate en torno a la reputación del ramen de ese local."],["ケン","ええ。でも じっさいに たべた ひとの いけんを もとに きめた ほうが いいですよ。","Sí. Pero es mejor decidir basándose en la opinión de quienes lo comieron de verdad."],["ベンハ","じゃあ、いっしょに たべに いこう！","¡Entonces vamos a comer juntos!"]],
+ q:[["¿Qué comida se puede comer en la fiesta?",["Mucha comida japonesa","Solo empanadas","Comida italiana","Solo postres"],"すしを はじめ、わしょく."],["¿Dónde es la fiesta?",["En parques, con Providencia como centro","En la universidad","En la playa","En un hotel"],"プロビデンシアを ちゅうしんに."],["¿En qué recomienda basarse Ken?",["En la opinión de quienes comieron","En el precio","En internet","En la decoración"],"いけんを もとに."]]},
+88:{t:"El voluntariado",jt:"ボランティア",sc:"Javiera le cuenta a Hana su experiencia.",
+ l:[["ハナ","なつやすみは なにを したんですか。","¿Qué hiciste en las vacaciones de verano?"],["ハビエラ","かわに そって ゴミを ひろう ボランティアを しました。","Hice voluntariado recogiendo basura a lo largo del río."],["ハナ","すてきですね。","Qué lindo."],["ハビエラ","インターネットを つうじて しりました。いろいろな くにの ひとが いて、つうやくを とおして はなしました。","Lo supe por internet. Había gente de varios países y hablamos por medio de intérpretes."],["ハナ","いい けいけんに なりましたね。","Fue una buena experiencia."],["ハビエラ","ええ。きそくに もとづいて、ゴミを ぶんべつするのが たいへんでしたけど。","Sí. Aunque separar la basura según el reglamento fue difícil."]],
+ q:[["¿Qué voluntariado hizo Javiera?",["Recoger basura a lo largo del río","Enseñar inglés","Cuidar animales","Construir casas"],"かわに そって ゴミを ひろう."],["¿Cómo supo del voluntariado?",["Por internet","Por la radio","Por un amigo","En la universidad"],"インターネットを つうじて."],["¿Qué fue difícil?",["Separar la basura según el reglamento","Levantarse temprano","El calor","Hablar en inglés"],"きそくに もとづいて ぶんべつ."]]},
+89:{t:"Para ser principiante",jt:"しょしんしゃに しては",sc:"Cata juega fútbol por primera vez con Diego.",
+ l:[["ディエゴ","カタ、はじめてに しては、すごく うまいね。","Cata, para ser la primera vez, juegas súper bien."],["カタ","ありがとう。でも、はしった わりに、ゴールは できなかった。","Gracias. Pero para lo mucho que corrí, no hice ningún gol."],["ディエゴ","しょしんしゃ だから、しかたないよ。","Eres principiante, es normal."],["カタ","それに しても、つかれた！","¡Aun así, estoy agotada!"],["ディエゴ","つづけるに しろ、やめるに しろ、また いっしょに あそぼう。","Sigas o lo dejes, juguemos juntos otra vez."],["カタ","うん、ぜったい つづける！","¡Sí, voy a seguir sí o sí!"]],
+ q:[["¿Qué opina Diego de Cata?",["Que juega muy bien para ser la primera vez","Que juega mal","Que es experta","Que debería dejarlo"],"はじめてに しては、うまい."],["¿Qué lamenta Cata?",["No hizo goles","Se lesionó","Perdió","Llegó tarde"],"ゴールは できなかった."],["¿Qué decide Cata?",["Seguir jugando","Dejarlo","Cambiar de deporte","Ser árbitro"],"ぜったい つづける."]]},
+90:{t:"Cuidado con el tifón",jt:"たいふう",sc:"Paula y Matías ven las noticias en Japón.",
+ l:[["パウラ","ニュースで、つなみの おそれが あるって いってる。","En las noticias dicen que hay riesgo de tsunami."],["マティアス","こわいね。うみの ちかくに いくのは やめよう。","Qué miedo. Mejor no vayamos cerca del mar."],["パウラ","うん。むりに でかけたら、じこに なりかねないよね。","Sí. Si salimos a la fuerza, podría pasar un accidente."],["マティアス","ホテルに キャンセルを たのんだら、「とうじつの キャンセルには おうじかねます」だって。","Le pedí al hotel cancelar y me dijeron “no podemos aceptar cancelaciones el mismo día”."],["パウラ","しんじがたいね。","Cuesta creerlo."],["マティアス","まあ、あんぜんが いちばん だよ。","Bueno, lo primero es la seguridad."]],
+ q:[["¿Qué dicen las noticias?",["Que hay riesgo de tsunami","Que hace calor","Que hay un terremoto","Que el aeropuerto cerró"],"つなみの おそれが ある."],["¿Por qué no salen?",["Podría pasar un accidente","No tienen plata","Están cansados","Llueve poco"],"じこに なりかねない."],["¿Qué dijo el hotel?",["Que no acepta cancelaciones el mismo día","Que está lleno","Que cerró","Que les regala una noche"],"おうじかねます."]]}
+});
+Object.assign(DRAW,{
+87:[
+ {s:[["e",100,112,60,"🍣"],["t",220,108,"🍤 🍜",22]],ans:["すしを はじめ、てんぷらや ラーメンも せかいで にんきが ある。"],es:"Empezando por el sushi, el tempura y el ramen también son populares.",h:"Empezando por el sushi (をはじめ)."},
+ {s:[["e",100,112,60,"👔"],["t",220,108,"👥👥",22]],ans:["しゃちょうを はじめ、しゃいん ぜんいんが さんかした。"],es:"Participaron todos, empezando por el presidente.",h:"Empezando por el presidente."},
+ {s:[["e",100,112,60,"🌋"],["t",220,108,"サンティアゴ",16]],ans:["サンティアゴを ちゅうしんに、おおきな じしんが あった。"],es:"Hubo un gran terremoto con Santiago como centro.",h:"Con Santiago como centro (を中心に)."},
+ {s:[["e",100,112,60,"🗣️"],["t",220,108,"かいわ",18]],ans:["この クラスは かいわを ちゅうしんに べんきょうします。"],es:"En esta clase estudiamos centrados en la conversación.",h:"Centrado en la conversación."},
+ {s:[["e",100,112,60,"💰"],["t",220,108,"👨⚔️👨",22]],ans:["いさんを めぐって、きょうだいが あらそって いる。"],es:"Los hermanos pelean por la herencia.",h:"Una disputa (をめぐって)."},
+ {s:[["e",100,112,60,"🎬"],["t",220,108,"じじつ",18]],ans:["この えいがは じじつを もとに つくられた。"],es:"Esta película se hizo basada en hechos reales.",h:"Basado en hechos (をもとに)."}],
+88:[
+ {s:[["e",100,112,60,"🏞️"],["t",220,108,"🌸🌸🌸",22]],ans:["かわに そって、さくらが ならんで いる。"],es:"A lo largo del río hay cerezos.",h:"A lo largo del río (に沿って)."},
+ {s:[["e",100,112,60,"📘"],["t",220,108,"さぎょう",18]],ans:["マニュアルに そって、さぎょうを すすめて ください。"],es:"Avancen siguiendo el manual.",h:"Siguiendo el manual (に沿って)."},
+ {s:[["e",100,112,60,"📊"],["t",220,108,"けいかく",18]],ans:["データに もとづいて、けいかくを たてた。"],es:"Hicimos el plan basados en los datos.",h:"Basado en datos (に基づいて)."},
+ {s:[["e",100,112,60,"🌐"],["t",220,108,"👋🌍",22]],ans:["インターネットを つうじて、せかいの ひとと しりあえる。"],es:"Por internet puedes conocer gente del mundo.",h:"A través de internet (を通じて)."},
+ {s:[["e",100,112,60,"☀️"],["t",220,108,"１ねん",18]],ans:["この ちいきは いちねんを つうじて あたたかい。"],es:"Esta zona es cálida todo el año.",h:"Durante todo el año (を通じて)."},
+ {s:[["e",100,112,60,"🧑‍💼"],["t",220,108,"🗣️↔🗣️",22]],ans:["つうやくを とおして、はなしを した。"],es:"Hablamos por medio de un intérprete.",h:"Por medio de un intérprete (を通して)."}],
+89:[
+ {s:[["e",100,112,60,"🏷️"],["t",220,108,"✨ しつ",18]],ans:["この みせは ねだんの わりに、しつが いい。"],es:"Buena calidad para su precio.",h:"Para su precio (わりに)."},
+ {s:[["e",100,112,60,"🍔🍔"],["t",220,108,"🧍",30]],ans:["かれは よく たべる わりに、やせて いる。"],es:"Para lo mucho que come, es delgado.",h:"Come mucho, pero... (わりに)"},
+ {s:[["e",100,112,60,"🎒"],["t",220,108,"📏 180",18]],ans:["しょうがくせいに しては、しんちょうが たかい。"],es:"Para ser alumno de básica, es alto.",h:"Para ser niño (にしては)."},
+ {s:[["e",100,112,60,"🌎"],["t",220,108,"🗾 じょうず",16]],ans:["がいこくじんに しては、にほんごが じょうずですね。"],es:"Para ser extranjero, habla bien japonés.",h:"Para ser extranjero (にしては)."},
+ {s:[["e",100,112,60,"📵"],["t",220,108,"いそがしい",18]],ans:["いそがしい に しても、れんらくぐらい して ほしい。"],es:"Aunque estés ocupado, al menos podrías avisar.",h:"Aun así, avisa (にしても)."},
+ {s:[["e",80,112,50,"👍"],["t",150,108,"/",26],["e",230,112,50,"👎"]],ans:["さんせいに しろ、はんたいに しろ、りゆうを いって ください。"],es:"Sea a favor o en contra, diga sus razones.",h:"Sea cual sea (にしろ)."}],
+90:[
+ {s:[["e",100,112,60,"🍺"],["t",220,108,"🚗💥",22]],ans:["いんしゅうんてんは、おおきな じこを ひきおこしかねない。"],es:"Manejar borracho podría provocar un accidente.",h:"Riesgo de algo malo (かねない)."},
+ {s:[["e",100,112,60,"💬"],["t",220,108,"ごかい",18]],ans:["そんな いいかたを したら、ごかいされかねないよ。"],es:"Si lo dices así, podrían malinterpretarte.",h:"Podrían malinterpretarte (かねない)."},
+ {s:[["e",100,112,60,"🏪"],["t",220,108,"へんぴん ✗",16]],ans:["もうしわけ ございませんが、へんぴんには おうじかねます。"],es:"Lo sentimos, no podemos aceptar devoluciones.",h:"Rechazo cortés (かねる)."},
+ {s:[["e",100,112,60,"🌊"],["t",220,108,"⚠️",30]],ans:["たいふうの ため、つなみの おそれが あります。"],es:"Por el tifón, hay riesgo de tsunami.",h:"Aviso de peligro (おそれがある)."},
+ {s:[["e",100,112,60,"💊"],["t",220,108,"😴",30]],ans:["この くすりは ねむく なる おそれが あります。"],es:"Este remedio puede dar sueño.",h:"Efecto posible (おそれがある)."},
+ {s:[["e",100,112,60,"😮"],["t",220,108,"うそ？",20]],ans:["かれが うそを ついたなんて、しんじがたい。"],es:"Me cuesta creer que él haya mentido.",h:"Cuesta creerlo (がたい)."}]
+});
 /* --- kana → rōmaji (Hepburn, con macrones) --- */
 const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const YO={きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo",てぃ:"ti",でぃ:"di",ふぁ:"fa",ふぃ:"fi",ふぇ:"fe",ふぉ:"fo",うぃ:"wi",うぇ:"we",しぇ:"she",じぇ:"je",ちぇ:"che"};
@@ -927,8 +1086,8 @@ function rw(w){
   }
   return r.replace(/ou/g,"ō").replace(/oo/g,"ō").replace(/uu/g,"ū").replace(/aa/g,"ā");
 }
-const SUF=["ませんでしたか","のみならず","だけでなく","だけじゃなく","いね","いよ","だね","だよ","からでないと","からでなければ","ばかりでなく","ばかりか","ばかり","さえ","こそ","なんか","なんて","かどうか","ので","ように","なら","ほど","しか","ますね","ますよ","かも","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でしょう","だった","けど","だ","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["こども","わかもの","わすれもの","かいもの","たべもの","のみもの","ずっと","おとしより","ふるさと","そと","ひとこと","あまいもの","ばかり","さえ","こそ","なんか","なんて","どこ","そこ","あそこ","ここ","せいと","あと","いもうと","おとうと","どうか","あとで","さようなら","なになら","よう","ように","ほど","もと","おと","たしか","むかしか","のんだ","よんだ","あそんだ","しんだ","やすんだ","すんだ","えらんだ","からだ","まだ","ただ","あいだ","やまだ","くだ","いただ","ほんだ","しまだ","はなだ","くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
-const OVR={"いくか":"iku ka","せいこうするか":"seikōsuru ka","ならんで":"narande","とともに":"to tomo ni","ともに":"tomo ni","もとより":"motoyori","のみならず":"nominarazu","ごちゅういください":"gochūi kudasai","でなく":"de naku","じゃなく":"ja naku","ついでに":"tsuide ni","だけでなく":"dake de naku","だけじゃなく":"dake ja naku","もので":"mono de","ずっと":"zutto","せいか":"sei ka","とはいえ":"to wa ie","つくね":"tsuku ne","げんきで":"genki de","わけではない":"wake de wa nai","わけではないけど":"wake de wa nai kedo","わけがない":"wake ga nai","わけにはいかない":"wake ni wa ikanai","べきではない":"beki de wa nai","はずがない":"hazu ga nai","ことはない":"koto wa nai","ことはないよ":"koto wa nai yo","まるで":"marude","すしや":"sushi ya","ように":"yō ni","からでないと":"kara denai to","からでなければ":"kara denakereba","ばかりでなく":"bakari denaku","おせわに":"osewa ni","ほんや":"hon ya","パンや":"pan ya","CDなどが":"CD nado ga","ですか":"desu ka"};
+const SUF=["ませんでしたか","のみならず","だけでなく","だけじゃなく","いね","いよ","だね","だよ","からでないと","からでなければ","ばかりでなく","ばかりか","ばかり","さえ","こそ","なんか","なんて","かどうか","ので","ように","なら","ほど","しか","ますね","ますよ","かも","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でしょう","だった","けど","だ","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["こども","おもいで","わかもの","わすれもの","かいもの","たべもの","のみもの","ずっと","おとしより","ふるさと","そと","ひとこと","あまいもの","ばかり","さえ","こそ","なんか","なんて","どこ","そこ","あそこ","ここ","せいと","あと","いもうと","おとうと","どうか","あとで","さようなら","なになら","よう","ように","ほど","もと","おと","たしか","むかしか","のんだ","よんだ","あそんだ","しんだ","やすんだ","すんだ","えらんだ","からだ","まだ","ただ","あいだ","やまだ","くだ","いただ","ほんだ","しまだ","はなだ","くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
+const OVR={"てんぷらや":"tenpura ya","いんしゅうんてん":"inshu unten","おもいで":"omoide","いくか":"iku ka","せいこうするか":"seikōsuru ka","ならんで":"narande","とともに":"to tomo ni","ともに":"tomo ni","もとより":"motoyori","のみならず":"nominarazu","ごちゅういください":"gochūi kudasai","でなく":"de naku","じゃなく":"ja naku","ついでに":"tsuide ni","だけでなく":"dake de naku","だけじゃなく":"dake ja naku","もので":"mono de","ずっと":"zutto","せいか":"sei ka","とはいえ":"to wa ie","つくね":"tsuku ne","げんきで":"genki de","わけではない":"wake de wa nai","わけではないけど":"wake de wa nai kedo","わけがない":"wake ga nai","わけにはいかない":"wake ni wa ikanai","べきではない":"beki de wa nai","はずがない":"hazu ga nai","ことはない":"koto wa nai","ことはないよ":"koto wa nai yo","まるで":"marude","すしや":"sushi ya","ように":"yō ni","からでないと":"kara denai to","からでなければ":"kara denakereba","ばかりでなく":"bakari denaku","おせわに":"osewa ni","ほんや":"hon ya","パンや":"pan ya","CDなどが":"CD nado ga","ですか":"desu ka"};
 function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(/^ま.*[かねよ]$/.test(x)||/^[いだ][ねよ]$/.test(x)){out.unshift(x.slice(-1));t=t.slice(0,-1);changed=true;break}const SPL={"だけでなく":["だけ","でなく"],"だけじゃなく":["だけ","じゃなく"],"からでないと":["から","でないと"],"からでなければ":["から","でなければ"],"ばかりでなく":["ばかり","でなく"],"ばかりか":["ばかり","か"],"かどうか":["か","どうか"],"ように":["よう","に"],"かも":["か","も"],"ですが":["です","が"],"ですか":["です","か"],"ですよ":["です","よ"],"ですね":["です","ね"],"では":["de","wa"]};if(SPL[x])out.unshift(...SPL[x]);else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
 const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").replace(/・/g," ・ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！…]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
