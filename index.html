@@ -147,7 +147,25 @@ details.nivel .song{margin-bottom:10px}
 </a>
 
 </div></details>
-<div class="nivel soonlv"><div class="sumx"><b>N2</b><span>el nivel avanzado · próximamente</span></div></div>
+<details class="nivel" data-k="N2"><summary><b>N2</b><span>el nivel avanzado</span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<a class="song" href="n2/">
+ <span class="ico">進</span>
+ <span><h2>Vocabulario y gramática N2<span class="new">✨ nuevo</span></h2><p>N2 · lecciones 75 a 78 · se van sumando · con audio, dibujos para describir y un quiz por lección</p><p id="avance2" class="av"></p></span>
+ <span class="go">›</span>
+</a>
+<p class="sub" style="margin:4px 0 0">Kanji N2: próximamente.</p>
+<a class="song" href="n2/#tarjetas">
+ <span class="ico">🃏</span>
+ <span><h2>Tarjetas de repaso N2</h2><p>ふくしゅうカード · se arman con lo que fallas en dictados y quizzes</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n2/#examen">
+ <span class="ico">📝</span>
+ <span><h2>Examen tipo JLPT N2</h2><p>もぎしけん · mogi shiken · 10 versiones · crece con cada lección nueva</p></span>
+ <span class="go">›</span>
+</a>
+</div></details>
 <div class="nivel soonlv"><div class="sumx"><b>N1</b><span>el nivel más alto · próximamente</span></div></div>
 </div></details>
 
@@ -192,4 +210,5 @@ if(s)document.getElementById("avance").innerHTML="Tu avance: "+t.map((x,i)=>x?"L
 try{const K="menu:open",st=JSON.parse(localStorage.getItem(K)||"{}");document.querySelectorAll("details[data-k]").forEach(d=>{if(st[d.dataset.k])d.open=true;d.addEventListener("toggle",()=>{st[d.dataset.k]=d.open;localStorage.setItem(K,JSON.stringify(st))})});
 if(location.hash){const d=document.querySelector('details[data-k="'+decodeURIComponent(location.hash.slice(1))+'"]');if(d){d.open=true;let p=d.parentElement.closest("details");if(p)p.open=true;}}}catch(e){}
 try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const t3=Array.from({length:24},(_,i)=>c(i+51)),s3=t3.reduce((a,b)=>a+b,0);if(s3)document.getElementById("avance3").innerHTML="Tu avance: "+t3.map((x,i)=>x?"L"+(i+51)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s3/144*100)+'%"></i></span>';}catch(e){}
+try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const t2=Array.from({length:25},(_,i)=>c(i+75)),s2=t2.reduce((a,b)=>a+b,0);if(s2)document.getElementById("avance2").innerHTML="Tu avance: "+t2.map((x,i)=>x?"L"+(i+75)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s2/150*100)+'%"></i></span>';}catch(e){}
 </script></body></html>
