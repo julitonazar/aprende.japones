@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vocabulario y gramática N3 · lecciones 51 a 54</title>
-<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N3 lecciones 51 a 54: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
+<title>Vocabulario y gramática N3 · lecciones 51 a 58</title>
+<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N3 lecciones 51 a 58: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: alentador, de cuaderno de estudio, con un guiño navideño
@@ -129,7 +129,7 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
   <button class="kt" id="roBtn" aria-pressed="false">Ocultar rōmaji</button>
 </div></header>
 <div class="wrap">
-  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 51 a 54 del nivel N3, con quizzes.</p>
+  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 51 a 58 del nivel N3, con quizzes.</p>
   <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="dlg">💬 Diálogo</button><button data-v="dict">🎧 Dictado</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
   <main id="main"></main>
 </div>
@@ -346,7 +346,7 @@ function examQs(v){
 const SECN={moji:["文字・語彙","もじ・ごい · moji goi","Vocabulario y escritura"],bunpo:["文法・読解","ぶんぽう・どっかい · bunpō dokkai","Gramática y lectura"],chokai:["聴解","ちょうかい · chōkai","Comprensión auditiva"]};
 function examHome(){
   const res=store.get(LV==="N5"?"exam":"exam"+LV,{});
-  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 51 a 54 y kanji de las semanas ${KWS}. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
+  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 51 a 58 y kanji de las semanas ${KWS}. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
   <div class="secs">${Object.values(SECN).map(([j,r,e])=>`<div><b lang="ja">${j}</b><small>${r}</small><span>${e}</span></div>`).join("")}</div>
   <h2 class="mh">Elige una versión</h2><div class="vers">${Array.from({length:10},(_,i)=>i+1).map(v=>`<button class="vbtn" data-exam="${v}"><b>Versión ${v}</b><span>${res[v]!=null?`Tu mejor puntaje: ${res[v]}%`:"Sin hacer todavía"}</span></button>`).join("")}</div>
   <p class="cnt">Para esta práctica cuenta como aprobado sacar 60% o más en total y al menos 40% en cada parte. El JLPT real tiene sus propios puntajes mínimos.</p>${NOVOICE}`;
@@ -589,6 +589,165 @@ Object.assign(DRAW,{
  {s:[["e",100,112,60,"🙇"],["t",220,108,"まだ まだ",18]],ans:["わたしなんか、まだ まだです。"],es:"Alguien como yo todavía tiene mucho que aprender.",h:"Responde con modestia (なんか)."},
  {s:[["e",100,112,60,"📝"],["t",220,108,"😱",30]],ans:["しゅくだいを わすれるなんて、しんじられない。"],es:"¡No puedo creer que hayas olvidado la tarea!",h:"Muestra sorpresa (なんて)."}]
 });
+/* Lecciones N3 55 a 58: vocabulario, explicaciones, ejemplos y preguntas propios. */
+L.push(
+{n:55,t:"Parece que...",jt:"あめが ふる らしい",
+intro:"Tres formas de decir que algo parece: らしい (por lo que se dice), みたい (por lo que veo, informal) y っぽい (tiene aire de).",
+voc:[
+["Verbos",[["うわさします","噂します","rumorear"],["にあいます","似合います","quedar bien"],["にて います","似ています","parecerse"],["あきます","飽きます","aburrirse de algo"],["おこります","怒ります","enojarse"]]],
+["Cosas",[["うわさ","噂","rumor"],["しゃちょう","社長","presidente de empresa"],["てんこう","転校","cambio de colegio"],["おとなっぽい","大人っぽい","con aire de adulto"],["こどもっぽい","子どもっぽい","infantil"],["わすれっぽい","忘れっぽい","olvidadizo"],["おこりっぽい","怒りっぽい","enojón"],["しろっぽい","白っぽい","blanquecino"],["ゆめ","夢","sueño"],["ほんもの","本物","auténtico"],["にんぎょう","人形","muñeca"],["はる","春","primavera"]]]
+],
+gram:[
+{p:"(forma simple) らしい",t:"Parece que (por lo que oí)",d:"Información que viene de otros o de señales indirectas. Con sustantivos y adjetivos な se saca だ.",
+ex:[["あしたは あめが ふる らしいよ。","Parece que mañana llueve."],["となりの せきの ひとは てんこうする らしい。","Parece que el compañero de al lado se cambia de colegio."]]},
+{p:"N らしい",t:"Típico de..., propio de...",d:"Tiene las características esperables de algo.",
+ex:[["きょうは はるらしい いい てんきですね。","Hoy hace un buen día, muy de primavera."],["そんな こと いうなんて、きみらしくないね。","Decir eso no es propio de ti."]]},
+{p:"(forma simple) みたい",t:"Parece (informal)",d:"Igual que ようだ pero más coloquial. Con sustantivos y adjetivos な se saca だ. También sirve para comparar: N みたいな.",
+ex:[["かぜを ひいた みたい。","Parece que me resfrié."],["ゆめ みたいな はなしだね。","Es una historia como de sueño."]]},
+{p:"N / raíz っぽい",t:"Tiene aire de..., tiende a...",d:"Algo se parece a otra cosa, o alguien tiende a hacer algo. Es informal.",
+ex:[["あの こは まだ 12さいなのに、おとなっぽい。","Esa niña tiene recién 12 años, pero se ve adulta."],["さいきん わすれっぽく なりました。","Últimamente ando olvidadizo."]]}
+],
+quiz:[
+{s:"¿Cómo dices “parece que mañana llueve” (por lo que oíste)?",o:["あしたは あめが ふる らしい。","あしたは あめが ふり らしい。","あしたは あめらしく ふる。","あしたは あめが ふるっぽい です。"],jo:1,e:"Forma simple + らしい."},
+{s:"¿Qué significa “はるらしい てんき”?",o:["un clima muy de primavera","dicen que es primavera","primavera falsa","clima de otoño"],e:"N らしい = típico de."},
+{s:"¿Qué significa “きみらしくない”?",o:["no es propio de ti","no te pareces a nadie","no te gusta","no eres tú"],e:"No tiene tus características."},
+{s:"¿Cómo dices “parece que me resfrié” (informal)?",o:["かぜを ひいた みたい。","かぜを ひいた らしいな。","かぜを ひくっぽい。","かぜみたいに ひいた。"],jo:1,e:"Forma simple + みたい."},
+{s:"Completa: “una historia como de sueño”.",j:"ゆめ みたい＿ はなし",o:["な","の","に","で"],e:"Delante de sustantivo: みたいな."},
+{s:"¿Qué significa “おとなっぽい”?",o:["con aire de adulto","adulto de verdad","que odia a los adultos","infantil"],e:"っぽい = tiene aire de."},
+{s:"¿Qué significa “わすれっぽい”?",o:["olvidadizo","que nunca olvida","olvidado","que perdona"],e:"Raíz + っぽい = tiende a."},
+{s:"¿Cuál es más informal?",o:["みたい","ようだ","らしいです","そうです"],e:"みたい es coloquial."},
+{s:"¿Qué significa “うわさ”?",o:["rumor","noticia oficial","mentira","secreto"],e:"うわさ = rumor."},
+{s:"¿Qué significa “にあって いる”?",o:["le queda bien","se parece","se junta","está de acuerdo"],e:"にあう = quedar bien."}
+]},
+{n:56,t:"Hacer como que...",jt:"しらない ふりを する",
+intro:"Cómo decir que algo se ve de cierta forma, que alguien finge, y cómo comparar con ような y みたいに.",
+voc:[
+["Verbos",[["ふりを します","","fingir"],["だまします","騙します","engañar"],["かくします","隠します","esconder"],["きづきます","気付きます","darse cuenta"],["まねします","真似します","imitar"],["ねむります","眠ります","dormir"]]],
+["Cosas",[["しんけん(な)","真剣","serio"],["へいき(な)","平気","tranquilo, sin problema"],["るす","留守","ausencia"],["けしき","景色","paisaje"],["え","絵","pintura"],["ほんとう","本当","verdad"],["うそ","嘘","mentira"],["ひみつ","秘密","secreto"],["わらいごえ","笑い声","risa"],["こおり","氷","hielo"],["まるで","","como si, igual que"],["いかにも","","realmente parece"]]]
+],
+gram:[
+{p:"～ように みえる / そうに みえる",t:"Se ve...",d:"Para cómo se ve algo desde afuera.",
+ex:[["かれは へいきな ように みえるけど、ほんとうは しんぱいして いる。","Él se ve tranquilo, pero en verdad está preocupado."],["あの ふたりは とても しあわせそうに みえる。","Esos dos se ven muy felices."]]},
+{p:"V (forma simple) / N の ふりを する",t:"Fingir, hacer como que...",d:"Actuar como si algo fuera verdad sin que lo sea.",
+ex:[["でんわに でたく なくて、るすの ふりを した。","No quería contestar el teléfono, así que fingí no estar."],["かれは しって いるのに、しらない ふりを して いる。","Él lo sabe, pero hace como que no sabe."],["ねて いる ふりを しないで、おきなさい。","No finjas que duermes, ¡levántate!"]]},
+{p:"まるで ～ような / ～みたいに",t:"Como si...",d:"まるで refuerza una comparación con algo que no es real.",
+ex:[["まるで え みたいな けしきですね。","¡Es un paisaje como de pintura!"],["かれは まるで なにも なかった ように わらって いる。","Él se ríe como si no hubiera pasado nada."]]},
+{p:"N の ように / ような",t:"Como..., igual que...",d:"Para dar un ejemplo o comparar, en estilo más formal que みたい.",
+ex:[["こおりの ように つめたい てですね。","Tienes las manos frías como hielo."],["すしや てんぷらの ような にほんりょうりが すきです。","Me gusta la comida japonesa como el sushi y el tempura."]]}
+],
+quiz:[
+{s:"¿Cómo dices “se ve tranquilo”?",o:["へいきな ように みえる","へいき ように みえる","へいきの ように みえる","へいきだ ように みえる"],jo:1,e:"な-adj + な ように."},
+{s:"¿Cómo dices “fingí no estar”?",o:["るすの ふりを した。","るすな ふりを した。","るすに ふりを した。","るす ふりを して いた。"],jo:1,e:"N + の ふりを する."},
+{s:"¿Cómo dices “hace como que no sabe”?",o:["しらない ふりを して いる。","しらないの ふりを して いる。","しらなかった ふりで いる。","しらない ように ふりを する。"],jo:1,e:"Verbo simple + ふりを する."},
+{s:"¿Qué palabra refuerza “como si”?",o:["まるで","たぶん","やっと","ぜひ"],e:"まるで ～ような."},
+{s:"Completa: “frías como hielo”.",j:"こおり＿ ように つめたい",o:["の","な","が","で"],e:"N + の ように."},
+{s:"¿Qué significa “すしの ような にほんりょうり”?",o:["comida japonesa como el sushi","comida que parece sushi pero no es","comida sin sushi","sushi japonés"],e:"ような para dar un ejemplo."},
+{s:"¿Qué significa “だまします”?",o:["engañar","esconder","imitar","fingir"],e:"だます = engañar."},
+{s:"¿Qué significa “きづきます”?",o:["darse cuenta","olvidar","esconder","dormir"],e:"きづく = notar."},
+{s:"¿Qué significa “ひみつ”?",o:["secreto","mentira","verdad","rumor"],e:"ひみつ = secreto."},
+{s:"¿Qué significa “しんけん(な)”?",o:["serio","alegre","flojo","tranquilo"],e:"しんけん = en serio."}
+]},
+{n:57,t:"Con razón",jt:"どうりで… わけだ",
+intro:"Los usos de わけ: con razón (わけだ), no es que (わけではない) y es imposible que (わけがない).",
+voc:[
+["Verbos",[["りゅうがくします","留学します","estudiar afuera"],["かよいます","通います","ir regularmente"],["きらいます","嫌います","detestar"],["なっとくします","納得します","convencerse, quedar conforme"],["ひっこします","引っ越します","mudarse"]]],
+["Cosas",[["どうりで","","con razón"],["なるほど","","ya veo"],["けっして","決して","nunca jamás (con negativo)"],["かならずしも","必ずしも","no necesariamente"],["ぜんぶ","全部","todo"],["みんな","","todos"],["としうえ","年上","mayor (en edad)"],["どうきゅうせい","同級生","compañero de curso"],["ざんぎょう","残業","horas extra"],["おかね","お金","dinero"],["しゅっしん","出身","origen"],["ペラペラ","","con fluidez"]]]
+],
+gram:[
+{p:"～わけだ",t:"Con razón, o sea que...",d:"Para una conclusión lógica, muchas veces después de enterarte de la causa. Suele ir con どうりで o なるほど.",
+ex:[["かれは ５ねん にほんに すんで いたんだ。どうりで にほんごが ペラペラな わけだ。","Vivió 5 años en Japón. Con razón habla japonés con fluidez."],["まいにち ざんぎょうして いるなら、つかれる わけだ。","Si haces horas extra todos los días, es lógico que estés cansado."]]},
+{p:"～わけではない",t:"No es que...",d:"Niega solo una parte, para suavizar o aclarar.",
+ex:[["にくが きらいな わけではないけど、あまり たべません。","No es que no me guste la carne, pero no como mucha."],["にほんじんが みんな すしが すきな わけではない。","No es que a todos los japoneses les guste el sushi."]]},
+{p:"～わけがない",t:"Es imposible que...",d:"Negación fuerte basada en tu lógica.",
+ex:[["こんな むずかしい しけんに、いっしゅうかんで ごうかくできる わけがない。","Es imposible aprobar un examen tan difícil en una semana."],["かれが うそを つく わけがない。","Es imposible que él mienta."]]},
+{p:"～わけにはいかない",t:"No puedo (por obligación)",d:"Algo que no se puede hacer por razones morales o sociales.",
+ex:[["やくそくしたので、いかない わけにはいかない。","Lo prometí, así que no puedo no ir."],["だいじな しごとが あるので、やすむ わけにはいかない。","Tengo un trabajo importante, así que no puedo faltar."]]}
+],
+quiz:[
+{s:"¿Qué expresa “どうりで ペラペラな わけだ”?",o:["Con razón habla con fluidez.","Es imposible que hable.","No es que hable.","No puede hablar."],e:"わけだ = conclusión lógica."},
+{s:"¿Cómo dices “no es que no me guste la carne”?",o:["にくが きらいな わけではない。","にくが きらいな わけがない。","にくが きらいな わけだ。","にくが きらいな わけにはいかない。"],jo:1,e:"わけではない = no es que."},
+{s:"¿Cómo dices “es imposible que él mienta”?",o:["かれが うそを つく わけがない。","かれが うそを つく わけではない。","かれが うそを つく わけだ。","かれが うそを ついた わけです。"],jo:1,e:"わけがない = imposible."},
+{s:"¿Cómo dices “no puedo faltar (por obligación)”?",o:["やすむ わけにはいかない。","やすむ わけがない。","やすむ わけではない。","やすまない わけだ。"],jo:1,e:"わけにはいかない."},
+{s:"“いかない わけにはいかない” significa:",o:["tengo que ir sí o sí","no voy a ir","es imposible ir","no es que vaya"],e:"Doble negación = obligación."},
+{s:"¿Qué palabra suele ir con わけだ?",o:["どうりで","けっして","たぶん","ぜひ"],e:"どうりで = con razón."},
+{s:"Completa: “No es que a todos...”.",j:"みんな すしが すきな わけでは＿。",o:["ない","ある","だ","いかない"],e:"わけではない."},
+{s:"¿Qué significa “かならずしも ～ない”?",o:["no necesariamente","nunca","siempre","casi"],e:"かならずしも + negativo."},
+{s:"¿Qué significa “なっとくしました”?",o:["quedé conforme","me enojé","me equivoqué","me rendí"],e:"なっとく = convencimiento."},
+{s:"¿Qué significa “としうえ”?",o:["mayor en edad","menor en edad","de la misma edad","del año pasado"],e:"としうえ = mayor."}
+]},
+{n:58,t:"Debería",jt:"いく べきだ",
+intro:"Cómo hablar de lo que se debería hacer (べきだ), de lo que se esperaba que pasara y no (はずだった) y de lo que no tiene sentido hacer (ことはない).",
+voc:[
+["Verbos",[["まもります","守ります","respetar, cumplir"],["すてます","捨てます","botar"],["ゆずります","譲ります","ceder (el asiento)"],["はんせいします","反省します","reflexionar sobre un error"],["ちゅうもんします","注文します","pedir (en un local)"]]],
+["Cosas",[["ルール","","regla"],["マナー","","modales"],["せき","席","asiento"],["おとしより","お年寄り","persona mayor"],["にんしんちゅう","妊娠中","embarazada"],["じかんどおり","時間通り","a la hora"],["わかもの","若者","jóvenes"],["しゃかいじん","社会人","persona que ya trabaja"],["ひとりぐらし","一人暮らし","vivir solo"],["けいたい","携帯","celular"],["わざわざ","","molestarse en (hacer algo)"],["なにも","何も","nada (con negativo)"]]]
+],
+gram:[
+{p:"V (diccionario) べきだ / べきではない",t:"Deberías...",d:"Opinión fuerte sobre lo correcto. する → するべき o すべき.",
+ex:[["おとしよりには せきを ゆずる べきだ。","Hay que cederle el asiento a las personas mayores."],["でんしゃの なかで おおきな こえで はなす べきではない。","No se debería hablar fuerte en el tren."]]},
+{p:"～はずだった",t:"Se suponía que...",d:"Algo que se esperaba, pero no pasó.",
+ex:[["ひこうきは ３じに つく はずだったのに、まだ つかない。","Se suponía que el avión llegaba a las 3, pero todavía no llega."],["きょうは やすみの はずだったが、しごとが はいった。","Hoy se suponía que era libre, pero me salió trabajo."]]},
+{p:"～はずがない",t:"No puede ser que...",d:"Parecido a わけがない: algo es imposible por lo que sabes.",
+ex:[["あんなに れんしゅうしたんだから、まける はずがない。","Con lo mucho que practicamos, no podemos perder."]]},
+{p:"V (diccionario) ことはない",t:"No hace falta...",d:"Para tranquilizar a alguien: no es necesario hacer algo.",
+ex:[["かんたんな しけんだから、しんぱいする ことはないよ。","Es un examen fácil, no hace falta preocuparse."],["わざわざ くる ことはないよ。メールで いいから。","No hace falta que vengas; basta con un mail."]]}
+],
+quiz:[
+{s:"¿Cómo dices “hay que ceder el asiento”?",o:["せきを ゆずる べきだ。","せきを ゆずった べきだ。","せきを ゆずって べきだ。","せきを ゆずるの べきだ。"],jo:1,e:"Diccionario + べきだ."},
+{s:"¿Cuál es correcta con する?",o:["すべきだ","しべきだ","さべきだ","するのべきだ"],jo:1,e:"する → するべき / すべき."},
+{s:"¿Qué significa “つく はずだったのに、まだ つかない”?",o:["Se suponía que llegaba, pero todavía no.","Seguro llega pronto.","Ya llegó antes.","No sé si llega."],e:"はずだった = se esperaba, pero no."},
+{s:"¿Cómo dices “no podemos perder (con tanto entrenamiento)”?",o:["まける はずがない。","まける はずだった。","まける べきだ。","まける ことはない。"],jo:1,e:"はずがない = no puede ser."},
+{s:"¿Cómo tranquilizas: “no hace falta preocuparse”?",o:["しんぱいする ことはない。","しんぱいする べきではない。","しんぱいする はずだ。","しんぱいする わけだ。"],jo:1,e:"ことはない = no es necesario."},
+{s:"¿Qué expresa “わざわざ くる ことはない”?",o:["No hace falta que vengas.","Debes venir.","Seguro vienes.","No puedes venir."],e:"Tranquiliza al otro."},
+{s:"Completa: “No se debería hablar fuerte”.",j:"おおきな こえで はなす べき＿。",o:["ではない","がない","ことはない","はずだ"],e:"べきではない."},
+{s:"¿Qué significa “まもります”?",o:["respetar, cumplir","romper","olvidar","cambiar"],e:"ルールを まもる."},
+{s:"¿Qué significa “ゆずります”?",o:["ceder","quitar","vender","prestar"],e:"せきを ゆずる = ceder el asiento."},
+{s:"¿Qué significa “ひとりぐらし”?",o:["vivir solo","viajar solo","comer solo","estudiar solo"],e:"ひとりぐらし = vivir solo."}
+]}
+);
+Object.assign(DLG,{
+55:{t:"El rumor",jt:"うわさ",sc:"Fran y Benja comentan un rumor de la oficina.",
+ l:[["フラン","きいた？しゃちょうが やめる らしいよ。","¿Supiste? Parece que el presidente se va."],["ベンハ","ほんとう？だれが いって いたの？","¿En serio? ¿Quién lo dijo?"],["フラン","うわさだけど、さいきん げんきが ない みたいだし。","Es un rumor, pero últimamente se le ve sin ánimo."],["ベンハ","たしかに。でも しゃちょうらしくないね。","Es cierto. Pero no es propio de él."],["フラン","わたし、わすれっぽいから、だれから きいたか おぼえて いないんだ。","Como soy olvidadiza, no me acuerdo de quién lo escuché."],["ベンハ","じゃ、まだ だれにも いわない ほうが いいね。","Entonces mejor no se lo digas a nadie todavía."]],
+ q:[["¿Qué rumor escuchó Fran?",["Que el presidente se va","Que habrá bonos","Que cierran la empresa","Que viene un nuevo jefe"],"しゃちょうが やめる らしい."],["¿Cómo se ve el presidente últimamente?",["Sin ánimo","Muy feliz","Enojado","Ocupado"],"げんきが ない みたい."],["¿Por qué Fran no recuerda quién se lo dijo?",["Es olvidadiza","No quiere decir","Lo leyó","Se lo inventó"],"わすれっぽいから."]]},
+56:{t:"Haciéndose el dormido",jt:"ねた ふり",sc:"Paula habla con Diego en el tren.",
+ l:[["パウラ","あの ひと、おとしよりが まえに たって いるのに、ねて いる ふりを して いる。","Esa persona finge dormir aunque tiene una persona mayor parada al frente."],["ディエゴ","ほんとうだ。まるで なにも みえない みたいだね。","Es verdad. Es como si no viera nada."],["パウラ","わたしが ゆずろうかな。","¿Le cedo yo el asiento?"],["ディエゴ","うん。ぼくも たとう。","Sí. Yo también me paro."],["パウラ","あ、あの ひと、きづいた ように みえる。","Ah, parece que esa persona se dio cuenta."],["ディエゴ","はずかしそうに たちあがったね。","Se paró con cara de vergüenza."]],
+ q:[["¿Qué hace la persona?",["Finge dormir","Lee un libro","Habla por teléfono","Come"],"ねて いる ふりを して いる."],["¿Quién está parado al frente?",["Una persona mayor","Un niño","Un policía","Diego"],"おとしよりが まえに たって いる."],["¿Qué pasa al final?",["La persona se para avergonzada","Nadie se mueve","Diego se duerme","Paula se baja"],"はずかしそうに たちあがった."]]},
+57:{t:"Con razón",jt:"どうりで",sc:"Javiera conversa con Ken sobre un compañero.",
+ l:[["ハビエラ","マティアスさん、にほんごが すごく じょうずですね。","Matías habla muy bien japonés."],["ケン","かれは こうこうの とき、にほんに りゅうがくして いたんですよ。","Es que en la media estuvo de intercambio en Japón."],["ハビエラ","なるほど。どうりで はつおんが いい わけですね。","Ya veo. Con razón tiene buena pronunciación."],["ケン","でも、かんじが ぜんぶ よめる わけではないそうです。","Pero dice que no es que pueda leer todos los kanji."],["ハビエラ","ぜんぶ よめる ひとなんて、いる わけが ないですよ。","Es imposible que haya alguien que los pueda leer todos."],["ケン","そうですね。","Es verdad."]],
+ q:[["¿Por qué Matías habla bien japonés?",["Estuvo de intercambio en Japón","Su mamá es japonesa","Estudia todos los días","Ve animé"],"にほんに りゅうがくして いた."],["¿Qué concluye Javiera?",["Con razón tiene buena pronunciación","Que miente","Que no habla bien","Que debería estudiar más"],"どうりで はつおんが いい わけ."],["¿Qué pasa con los kanji?",["No es que pueda leerlos todos","Los lee todos","No sabe ninguno","Le gustan mucho"],"ぜんぶ よめる わけではない."]]},
+58:{t:"El vuelo atrasado",jt:"おくれた ひこうき",sc:"Cata espera a su hermano en el aeropuerto con Hana.",
+ l:[["カタ","あにの ひこうきは ３じに つく はずだったのに、まだ つかない。","Se suponía que el avión de mi hermano llegaba a las 3, pero todavía no llega."],["ハナ","てんきが わるいから、おくれて いるのかも しれませんね。","Como el clima está malo, quizás viene atrasado."],["カタ","しんぱいだなあ。","Qué preocupación."],["ハナ","だいじょうぶ。しんぱいする ことは ないですよ。","Tranquila. No hace falta preocuparse."],["カタ","そうですね。こういう ときは、おちついて まつ べきですね。","Tiene razón. En estos casos, hay que esperar con calma."],["ハナ","あ、つきましたよ！","¡Ah, llegó!"]],
+ q:[["¿A qué hora debía llegar el avión?",["A las 3","A las 5","A mediodía","No dice"],"３じに つく はずだった."],["¿Por qué viene atrasado, según Hana?",["Por el mal clima","Por un paro","Por un error","Por mantención"],"てんきが わるいから."],["¿Qué dice Cata que hay que hacer?",["Esperar con calma","Llamar a la aerolínea","Irse a la casa","Comprar otro pasaje"],"おちついて まつ べき."]]}
+});
+Object.assign(DRAW,{
+55:[
+ {s:[["e",100,112,60,"🌧️"],["t",220,108,"きいた",18]],ans:["あしたは あめが ふる らしいよ。","あしたは あめが ふる らしい。"],es:"Parece que mañana llueve.",h:"Cuenta lo que oíste del clima (らしい)."},
+ {s:[["e",100,112,60,"🌸"],["t",220,108,"いい てんき",16]],ans:["きょうは はるらしい いい てんきですね。"],es:"Hoy hace un buen día, muy de primavera.",h:"Un día típico de primavera (N らしい)."},
+ {s:[["e",100,112,60,"🤧"],["t",220,108,"みたい",18]],ans:["かぜを ひいた みたい。"],es:"Parece que me resfrié.",h:"Dilo en forma informal (みたい)."},
+ {s:[["e",100,112,60,"✨"],["t",220,108,"ゆめ",18]],ans:["ゆめ みたいな はなしだね。"],es:"Es una historia como de sueño.",h:"Una historia como de sueño (みたいな)."},
+ {s:[["e",100,112,60,"👧"],["t",220,108,"１２さい 👠",18]],ans:["あの こは まだ 12さいなのに、おとなっぽい。","あの こは おとなっぽい。"],es:"Esa niña tiene 12 años, pero se ve adulta.",h:"Se ve adulta (っぽい)."},
+ {s:[["e",100,112,60,"🤔"],["t",220,108,"さいきん",18]],ans:["さいきん わすれっぽく なりました。"],es:"Últimamente ando olvidadizo.",h:"Últimamente olvidas todo (っぽい)."}],
+56:[
+ {s:[["e",100,112,60,"😐"],["t",220,108,"でも しんぱい",16]],ans:["かれは へいきな ように みえるけど、ほんとうは しんぱいして いる。"],es:"Se ve tranquilo, pero en verdad está preocupado.",h:"Se ve tranquilo, pero... (ように みえる)"},
+ {s:[["e",100,112,60,"📞"],["t",220,108,"るす",18]],ans:["るすの ふりを した。","でんわに でたく なくて、るすの ふりを した。"],es:"Fingí no estar.",h:"Fingiste no estar en casa (ふり)."},
+ {s:[["e",100,112,60,"🤐"],["t",220,108,"しって いる",16]],ans:["かれは しって いるのに、しらない ふりを して いる。"],es:"Él lo sabe, pero hace como que no sabe.",h:"Hace como que no sabe."},
+ {s:[["e",100,112,60,"🏞️"],["t",220,108,"🖼️",30]],ans:["まるで え みたいな けしきですね。"],es:"¡Es un paisaje como de pintura!",h:"Compara el paisaje con una pintura (まるで)."},
+ {s:[["e",100,112,60,"🧊"],["t",220,108,"て",20]],ans:["こおりの ように つめたい てですね。"],es:"Tienes las manos frías como hielo.",h:"Frías como hielo (の ように)."},
+ {s:[["e",100,112,60,"🍣"],["t",220,108,"🍤",30]],ans:["すしや てんぷらの ような にほんりょうりが すきです。"],es:"Me gusta la comida japonesa como el sushi y el tempura.",h:"Da ejemplos de comida japonesa (ような)."}],
+57:[
+ {s:[["e",100,112,60,"🗾"],["t",220,108,"５ねん",18]],ans:["どうりで にほんごが ペラペラな わけだ。"],es:"Con razón habla japonés con fluidez.",h:"Vivió 5 años en Japón: con razón... (わけだ)"},
+ {s:[["e",100,112,60,"😪"],["t",220,108,"まいにち ざんぎょう",14]],ans:["まいにち ざんぎょうして いるなら、つかれる わけだ。"],es:"Si haces horas extra todos los días, es lógico que estés cansado.",h:"Es lógico que esté cansado (わけだ)."},
+ {s:[["e",100,112,60,"🥩"],["t",220,108,"きらい？",18]],ans:["にくが きらいな わけではないけど、あまり たべません。"],es:"No es que no me guste la carne, pero no como mucha.",h:"No es que... (わけではない)"},
+ {s:[["e",100,112,60,"📝"],["t",220,108,"１しゅうかん",16]],ans:["いっしゅうかんで ごうかくできる わけがない。","こんな むずかしい しけんに、いっしゅうかんで ごうかくできる わけがない。"],es:"Es imposible aprobar en una semana.",h:"Es imposible (わけがない)."},
+ {s:[["e",100,112,60,"🤝"],["t",220,108,"やくそく",18]],ans:["やくそくしたので、いかない わけにはいかない。"],es:"Lo prometí, así que no puedo no ir.",h:"Tienes que ir porque lo prometiste."},
+ {s:[["e",100,112,60,"💼"],["t",220,108,"だいじ",18]],ans:["だいじな しごとが あるので、やすむ わけにはいかない。"],es:"Tengo un trabajo importante, así que no puedo faltar.",h:"No puedes faltar (わけにはいかない)."}],
+58:[
+ {s:[["e",100,112,60,"💺"],["t",220,108,"おとしより",16]],ans:["おとしよりには せきを ゆずる べきだ。"],es:"Hay que cederle el asiento a las personas mayores.",h:"Lo que se debe hacer (べきだ)."},
+ {s:[["e",100,112,60,"🚃"],["t",220,108,"📢 ✗",26]],ans:["でんしゃの なかで おおきな こえで はなす べきではない。"],es:"No se debería hablar fuerte en el tren.",h:"Lo que no se debe hacer en el tren."},
+ {s:[["e",100,112,60,"✈️"],["t",220,108,"３じ？",18]],ans:["ひこうきは ３じに つく はずだったのに、まだ つかない。"],es:"Se suponía que el avión llegaba a las 3, pero todavía no llega.",h:"Se suponía que llegaba... (はずだった)"},
+ {s:[["e",100,112,60,"🏆"],["t",220,108,"れんしゅう",18]],ans:["あんなに れんしゅうしたんだから、まける はずがない。"],es:"Con lo mucho que practicamos, no podemos perder.",h:"No puede ser que pierdan (はずがない)."},
+ {s:[["e",100,112,60,"😟"],["t",220,108,"かんたん",18]],ans:["かんたんな しけんだから、しんぱいする ことはないよ。"],es:"Es un examen fácil, no hace falta preocuparse.",h:"Tranquiliza a un amigo (ことはない)."},
+ {s:[["e",100,112,60,"✉️"],["t",220,108,"メールで",18]],ans:["わざわざ くる ことはないよ。"],es:"No hace falta que vengas.",h:"No es necesario que venga (ことはない)."}]
+});
 /* --- kana → rōmaji (Hepburn, con macrones) --- */
 const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const YO={きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo",てぃ:"ti",でぃ:"di",ふぁ:"fa",ふぃ:"fi",ふぇ:"fe",ふぉ:"fo",うぃ:"wi",うぇ:"we",しぇ:"she",じぇ:"je",ちぇ:"che"};
@@ -609,9 +768,9 @@ function rw(w){
   }
   return r.replace(/ou/g,"ō").replace(/oo/g,"ō").replace(/uu/g,"ū").replace(/aa/g,"ā");
 }
-const SUF=["ませんでしたか","からでないと","からでなければ","ばかりでなく","ばかりか","ばかり","さえ","こそ","なんか","なんて","かどうか","ので","ように","なら","ほど","しか","ますね","ますよ","かも","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でしょう","だった","けど","だ","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["こども","ふるさと","そと","ひとこと","あまいもの","ばかり","さえ","こそ","なんか","なんて","どこ","そこ","あそこ","ここ","せいと","あと","いもうと","おとうと","どうか","あとで","さようなら","なになら","よう","ように","ほど","もと","おと","たしか","むかしか","のんだ","よんだ","あそんだ","しんだ","やすんだ","すんだ","えらんだ","からだ","まだ","ただ","あいだ","やまだ","くだ","いただ","ほんだ","しまだ","はなだ","くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
-const OVR={"からでないと":"kara denai to","からでなければ":"kara denakereba","ばかりでなく":"bakari denaku","おせわに":"osewa ni","ほんや":"hon ya","パンや":"pan ya","CDなどが":"CD nado ga","ですか":"desu ka"};
-function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(/^ま.*[かねよ]$/.test(x)){out.unshift(x.slice(-1));t=t.slice(0,-1);changed=true;break}const SPL={"からでないと":["から","でないと"],"からでなければ":["から","でなければ"],"ばかりでなく":["ばかり","でなく"],"ばかりか":["ばかり","か"],"かどうか":["か","どうか"],"ように":["よう","に"],"かも":["か","も"],"ですが":["です","が"],"ですか":["です","か"],"ですよ":["です","よ"],"ですね":["です","ね"],"では":["de","wa"]};if(SPL[x])out.unshift(...SPL[x]);else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
+const SUF=["ませんでしたか","いね","いよ","だね","だよ","からでないと","からでなければ","ばかりでなく","ばかりか","ばかり","さえ","こそ","なんか","なんて","かどうか","ので","ように","なら","ほど","しか","ますね","ますよ","かも","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でしょう","だった","けど","だ","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["こども","おとしより","ふるさと","そと","ひとこと","あまいもの","ばかり","さえ","こそ","なんか","なんて","どこ","そこ","あそこ","ここ","せいと","あと","いもうと","おとうと","どうか","あとで","さようなら","なになら","よう","ように","ほど","もと","おと","たしか","むかしか","のんだ","よんだ","あそんだ","しんだ","やすんだ","すんだ","えらんだ","からだ","まだ","ただ","あいだ","やまだ","くだ","いただ","ほんだ","しまだ","はなだ","くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
+const OVR={"わけではない":"wake de wa nai","わけではないけど":"wake de wa nai kedo","わけがない":"wake ga nai","わけにはいかない":"wake ni wa ikanai","べきではない":"beki de wa nai","はずがない":"hazu ga nai","ことはない":"koto wa nai","ことはないよ":"koto wa nai yo","まるで":"marude","すしや":"sushi ya","ように":"yō ni","からでないと":"kara denai to","からでなければ":"kara denakereba","ばかりでなく":"bakari denaku","おせわに":"osewa ni","ほんや":"hon ya","パンや":"pan ya","CDなどが":"CD nado ga","ですか":"desu ka"};
+function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(/^ま.*[かねよ]$/.test(x)||/^[いだ][ねよ]$/.test(x)){out.unshift(x.slice(-1));t=t.slice(0,-1);changed=true;break}const SPL={"からでないと":["から","でないと"],"からでなければ":["から","でなければ"],"ばかりでなく":["ばかり","でなく"],"ばかりか":["ばかり","か"],"かどうか":["か","どうか"],"ように":["よう","に"],"かも":["か","も"],"ですが":["です","が"],"ですか":["です","か"],"ですよ":["です","よ"],"ですね":["です","ね"],"では":["de","wa"]};if(SPL[x])out.unshift(...SPL[x]);else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
 const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").replace(/・/g," ・ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！…]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const JP=(s,big)=>`<span class="jp${big?" big":""}" lang="ja">${esc(s)}</span><span class="ro">${esc(ro(s))}</span>`;
