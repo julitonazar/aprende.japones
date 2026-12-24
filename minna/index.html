@@ -389,20 +389,25 @@ function dictOk(ans,inp){
   const a=clean(ans),x=clean(inp);if(!x)return false;
   const ka=[toH(a),longV(toH(a)),toH(a).replace(/ー/g,"")];
   const xk=toH(x);if(ka.includes(xk)||ka.includes(longV(xk)))return true;
-  const r=clean(ro(ans));const rs=[r,deMac(r),r.replace(/[āīūēō]/g,m=>({ā:"a",ī:"i",ū:"u",ē:"e",ō:"o"}[m])),deMac(r).replace(/ou/g,"oo")];
-  return rs.includes(x)||rs.includes(x.replace(/oo/g,"ou"));
+  const nm=r=>{r=clean(deMac(r));return[r,r.replace(/ou/g,"oo"),r.replace(/([aeiu])\1/g,"$1").replace(/ou/g,"o")]};
+  const rs=[...nm(ro(ans)),...nm(rw(toH(a)))];
+  const xs=/[\u3040-\u30ff]/.test(x)?[rw(xk)]:[x];
+  return xs.some(y=>nm(y).some(z=>rs.includes(z)));
 }
 function dictItems(Ls){
   const ws=[];Ls.voc.forEach(([g,list])=>{list.forEach(w=>{if(!/[～（(]/.test(w[0])&&w[0].length>=2)ws.push({j:w[0],kj:w[1],es:w[2],ex:g==="Expresiones"})})});
-  const words=shuf(ws.filter(w=>!w.ex&&!/ /.test(w.j))).slice(0,7),phr=shuf(ws.filter(w=>w.ex)).slice(0,3);
-  return [...words,...phr];
+  const sent=[];Ls.gram.forEach(g=>g.ex.forEach(([j,e])=>{const c=j.replace(/[、。？！\s]/g,"");if(c.length<=14&&!/[一-龯]/.test(j))sent.push({j,es:e,s:1})}));
+  ws.filter(w=>w.ex&&w.j.length<=12).forEach(w=>sent.push(w));
+  const nS=Math.min(3+Ls.n,sent.length,9);
+  const words=shuf(ws.filter(w=>!w.ex&&!/ /.test(w.j))).slice(0,10-nS),phr=shuf(sent).slice(0,nS);
+  return shuf([...words,...phr]);
 }
 let DQ=null;
 function startDict(){const Ls=L[cur.l-1];DQ={items:dictItems(Ls),i:0,ok:0,miss:[],tries:0};drawDict()}
 function drawDict(){
   const z=$("dict"),it=DQ.items[DQ.i],N=DQ.items.length;
   z.innerHTML=`<div class="prog"><span>${DQ.i+1} / ${N}</span><span class="bar"><i style="width:${DQ.i/N*100}%"></i></span><span>✔ ${DQ.ok}</span></div>
-  <div class="qc"><p class="qs">Escucha y escribe lo que oyes en hiragana o katakana (o en rōmaji si no tienes teclado japonés).</p>
+  <div class="qc"><p class="qs">Escucha y escribe lo que oyes${it.s||it.ex?" (es una frase)":" (es una palabra)"}. Vale en hiragana, katakana o rōmaji.</p>
   <div class="spk"><button class="cta" id="dPlay">🔊 Escuchar</button><button class="kt" id="dSlow">🐢 Más lento</button></div>
   <form id="dForm" autocomplete="off"><input id="dIn" lang="ja" placeholder="かなで かいて ください" aria-label="Lo que escuchaste" autocapitalize="off" spellcheck="false"><button class="cta" id="dChk">Revisar</button></form>
   <p class="hint">Pista: ${esc(it.es)}</p><div id="dFb" class="fb" hidden></div></div>${NOVOICE}`;
@@ -570,7 +575,7 @@ function render(){
     D.q.map((q,i)=>{const ord=shuf(q[1].map((t,k)=>({t,ok:k===0})));return `<div class="qc dq" data-a="${ord.findIndex(o=>o.ok)}"><p class="qs">${i+1}. ${esc(q[0])}</p><div class="ops">${ord.map((o,k)=>`<button class="op dop" data-k="${k}">${esc(o.t)}</button>`).join("")}</div><div class="fb" hidden data-e="${esc(q[2])}"></div></div>`}).join("")+
     `</section><div class="next"><button class="cta" data-go="dict">Al dictado ›</button></div>`;
   }else if(cur.v==="dict"){
-    h+=`<h2 class="mh">🎧 Dictado · <span lang="ja">ディクテーション</span><small class="trom">dikutēshon</small></h2><p class="cnt">10 palabras y frases de la lección, con la voz japonesa de tu celular. Tienes dos intentos por cada una.</p><div id="dict"></div><div class="next"><button class="cta" data-go="quiz">Al quiz ›</button></div>`;
+    h+=`<h2 class="mh">🎧 Dictado · <span lang="ja">ディクテーション</span><small class="trom">dikutēshon</small></h2><p class="cnt">10 dictados por lección, entre palabras y frases (más frases en cada lección nueva). Puedes escribir en hiragana, katakana o rōmaji, y tienes dos intentos por cada una.</p><div id="dict"></div><div class="next"><button class="cta" data-go="quiz">Al quiz ›</button></div>`;
   }else{h+=`<div id="quiz"></div>`}
   m.innerHTML=h;
   if(cur.v==="quiz")startQuiz(cur.l);
