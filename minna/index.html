@@ -336,12 +336,28 @@ const DECK={k:"jcards",
     else{x.f=this.txt(c.f);x.b=this.txt(c.b);x.say=c.say||x.say}
     if(!good){x.miss++;x.box=0;x.due=now}
     this.save(d)}};
+/* --- voz japonesa: pensado para iPhone (Safari) y Android (Chrome) --- */
+const JV={v:null,list:[],
+  best(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices();if(vs.length)this.list=vs;const ja=this.list.filter(v=>/^ja/i.test(v.lang)||/japan|日本/i.test(v.name)),sc=v=>(/natural|neural|online|premium|enhanced|mejorad|siri|google/i.test(v.name)?10:0)+(/nanami|keita|kyoko|otoya|o-ren|hattori/i.test(v.name)?3:0);this.v=ja.sort((a,b)=>sc(b)-sc(a))[0]||null;return this.v},
+  toast(m){let t=document.getElementById("jvToast");if(!t){t=document.createElement("div");t.id="jvToast";t.setAttribute("role","status");t.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:99;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:12px;background:#1d1b18;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.3)";document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(this._tt);this._tt=setTimeout(()=>t.hidden=true,7000)},
+  help:"No se escuchó nada. Revisa: 1) que el celular no esté en silencio y tenga volumen; 2) que abras la página en Safari o Chrome, no dentro de WhatsApp o Instagram; 3) que tengas una voz japonesa instalada (en iPhone: Ajustes › Accesibilidad › Contenido leído › Voces › Japonés).",
+  say(texts,rate,onfail){
+    if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance){this.toast("Este navegador no puede leer en voz alta. Abre la página en Safari o Chrome.");onfail&&onfail("sin soporte");return}
+    const s=speechSynthesis;texts=[].concat(texts).map(x=>String(x).replace(/[＿～]/g,"").trim()).filter(Boolean);if(!texts.length)return;
+    try{if(s.speaking||s.pending)s.cancel();s.resume()}catch(e){}
+    const v=this.best();let started=false;this._q=[];
+    texts.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(v)u.voice=v;u.rate=rate||.9;u.volume=1;u.pitch=1;
+      u.onstart=()=>{started=true};u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled"){this.toast("No sonó ("+e.error+"). "+this.help);onfail&&onfail(e.error)}};
+      this._q.push(u);s.speak(u)});
+    clearTimeout(this._ck);this._ck=setTimeout(()=>{if(!started&&!s.speaking){this.toast(this.help);onfail&&onfail("no empezó")}},2500);
+  }};
+if("speechSynthesis" in window){JV.best();try{speechSynthesis.addEventListener("voiceschanged",()=>JV.best())}catch(e){speechSynthesis.onvoiceschanged=()=>JV.best()}}
 /* --- voz japonesa del navegador (sin archivos) --- */
-const TTS={ok:"speechSynthesis" in window,v:null,
-  pick(){if(!this.ok)return;const vs=speechSynthesis.getVoices();const ja=vs.filter(v=>/^ja/i.test(v.lang)),sc=v=>(/natural|neural|online|premium|enhanced|mejorad|siri|google/i.test(v.name)?10:0)+(/nanami|keita|kyoko|otoya|o-ren|hattori/i.test(v.name)?3:0)+(v.localService?0:1);this.v=ja.sort((a,b)=>sc(b)-sc(a))[0]||null;document.querySelectorAll(".novoice").forEach(n=>n.hidden=!!this.v||!vs.length&&!this.tried);},
-  say(t,slow){if(!this.ok){alert("Este navegador no puede leer en voz alta.");return}this.tried=true;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[＿～]/g,""));u.lang="ja-JP";if(this.v)u.voice=this.v;u.rate=slow?.6:.9;speechSynthesis.speak(u);setTimeout(()=>this.pick(),400)},
-  seq(ts){if(!this.ok)return;speechSynthesis.cancel();ts.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(this.v)u.voice=this.v;u.rate=.9;speechSynthesis.speak(u)})}};
-if(TTS.ok){TTS.pick();speechSynthesis.addEventListener?.("voiceschanged",()=>TTS.pick())}
+const TTS={ok:"speechSynthesis" in window,
+  pick(){JV.best();document.querySelectorAll(".novoice").forEach(n=>n.hidden=!this.ok||!!JV.v||!JV.list.length)},
+  say(t,slow){JV.say(t,slow?.6:.9)},
+  seq(ts){JV.say(ts,.9)}};
+if(TTS.ok){try{speechSynthesis.addEventListener("voiceschanged",()=>TTS.pick())}catch(e){}}
 const NOVOICE=`<p class="cnt">🔊 Usa la voz japonesa más natural que tenga tu equipo. Si suena muy robótica: en iPhone, Ajustes › Accesibilidad › Contenido leído › Voces › Japonés, y descarga Kyoko u Otoya (mejorada o premium); en Android, Ajustes › Texto a voz › Google, y descarga japonés; en Edge, las voces “Online (Natural)” suenan muy bien.</p><p class="novoice" hidden>🔇 Este equipo no tiene voz japonesa instalada, así que puede sonar raro o no sonar. En el celular: Ajustes › Accesibilidad › Contenido leído (iPhone) o Ajustes › Texto a voz (Android), y agrega japonés.</p>`;
 
 /* --- dictado --- */
