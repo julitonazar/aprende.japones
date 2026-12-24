@@ -418,8 +418,10 @@ $('sRo').addEventListener('click',()=>setMode('r'));$('sKa').addEventListener('c
 document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;const can=!$('can').hidden,p=can?$('cPrev'):$('qPrev'),n=can?$('cNext'):$('qNext');
  if(e.key==='ArrowLeft'&&!p.disabled)p.click();else if(e.key==='ArrowRight'&&!n.disabled)n.click()});
 resetQuiz();show(location.hash==='#quiz'?'quiz':'can');
-if(HASHD){unpackLines(location.hash.slice(3)).then(o=>{Object.assign(LINES,o);
-  try{const mine=JSON.parse(localStorage.getItem(LK)||'{}');if(!Object.keys(mine).length&&Object.keys(o).length){localStorage.setItem(LK,JSON.stringify(o));bbNote('✅ Guardé las '+Object.keys(o).length+' líneas en este equipo. Desde ahora también aparecen al abrir la canción desde el menú.')}}catch(e){}
+if(HASHD){unpackLines(location.hash.slice(3)).then(o=>{const n=Object.keys(o).length;if(n)Object.assign(LINES,o);
+  try{const prev=localStorage.getItem(LK)||'{}',mine=JSON.parse(prev),now=JSON.stringify(o);
+   if(n&&prev!==now){if(Object.keys(mine).length)localStorage.setItem(LK+'-antes',prev);localStorage.setItem(LK,now);
+    bbNote(Object.keys(mine).length?'✅ Actualicé las líneas de este equipo con las '+n+' del enlace. Desde ahora aparecen así también al abrir la canción desde el menú.':'✅ Guardé las '+n+' líneas en este equipo. Desde ahora también aparecen al abrir la canción desde el menú.')}}catch(e){}
   drawCan()}).catch(()=>{})}
 else if(!Object.keys(LINES).length)bbNote('Las líneas de la canción no vienen dentro de la página: se guardan en cada celular o computador. Para verlas aquí, abre una vez el enlace con las líneas que se compartió en el grupo (desde este mismo navegador) y quedarán guardadas. También puedes cargarlas con “📂 Cargar líneas de un archivo”.')
 function bbNote(t){let n=document.getElementById('bbNote');if(!n){n=document.createElement('p');n.id='bbNote';n.setAttribute('role','status');n.style.cssText='margin:0 0 14px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:15px';const top=document.querySelector('header.top');top.parentNode.insertBefore(n,top.nextSibling)}n.textContent=t}
