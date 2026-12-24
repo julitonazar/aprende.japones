@@ -107,6 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bub,.ex li{display:flex;gap:8px;align-items:flex-start}.bt{flex:1}
 .jp,.kjw,.ro{overflow-wrap:anywhere}
 .miss li{display:flow-root}
+.dl li.playing .bub{border-color:var(--red);box-shadow:0 0 0 3px var(--redbg)}.dl li.playing .who{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.dl li.playing .who::before{content:"🗣️ ";}
 .foot{color:var(--mut);font-size:13px;margin:30px 0 40px;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
 <header class="top"><div class="wrap">
@@ -354,6 +355,22 @@ const JV={v:null,list:[],
     clearTimeout(this._ck);this._ck=setTimeout(()=>{if(!started&&!s.speaking){this.toast(this.help);onfail&&onfail("no empezó")}},2500);
   }};
 if("speechSynthesis" in window){JV.best();try{speechSynthesis.addEventListener("voiceschanged",()=>JV.best())}catch(e){speechSynthesis.onvoiceschanged=()=>JV.best()}}
+/* diálogo: una línea a la vez, con pausa, y otra voz o tono para cada personaje */
+JV.jaList=function(){this.best();const sc=v=>(/natural|neural|online|premium|enhanced|mejorad|siri|google/i.test(v.name)?10:0)+(/nanami|keita|kyoko|otoya|o-ren|hattori/i.test(v.name)?3:0);return this.list.filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a))};
+JV.dialog=function(lines,onLine,onDone){
+  if(!("speechSynthesis" in window)){this.toast("Este navegador no puede leer en voz alta. Abre la página en Safari o Chrome.");return}
+  const s=speechSynthesis;try{if(s.speaking||s.pending)s.cancel();s.resume()}catch(e){}
+  const vs=this.jaList(),who=[...new Set(lines.map(l=>l[0]))],run=this._run=Symbol();let i=0,started=false;
+  const style=w=>{const k=who.indexOf(w);if(vs.length>=2)return{voice:vs[k%vs.length],pitch:1,rate:.9};return{voice:vs[0]||null,pitch:[1,1.4,.8][k%3],rate:[.9,.85,.95][k%3]}};
+  const next=()=>{if(this._run!==run)return;if(i>=lines.length){onLine(-1);onDone&&onDone();return}
+    const [w,t]=lines[i],st=style(w),u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(st.voice)u.voice=st.voice;u.pitch=st.pitch;u.rate=st.rate;u.volume=1;
+    let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(g);i++;setTimeout(next,1300)};
+    u.onstart=()=>{started=true};u.onend=fin;u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")fin()};
+    const g=setTimeout(fin,Math.max(3000,t.length*330));onLine(i);this._q=[u];s.speak(u)};
+  next();
+  setTimeout(()=>{if(this._run===run&&!started&&!s.speaking)this.toast(this.help)},2500);
+};
+JV.stop=function(){this._run=null;try{speechSynthesis.cancel()}catch(e){}};
 /* --- voz japonesa del navegador (sin archivos) --- */
 const TTS={ok:"speechSynthesis" in window,
   pick(){JV.best();document.querySelectorAll(".novoice").forEach(n=>n.hidden=!this.ok||!!JV.v||!JV.list.length)},
@@ -618,7 +635,9 @@ document.addEventListener("click",e=>{
   if(t.dataset.say!==undefined){TTS.say(t.dataset.say);return}
   if(t.dataset.slow!==undefined){TTS.say(t.dataset.slow,true);return}
   if(t.dataset.exam){startExam(+t.dataset.exam);return}
-  if(t.id==="playAll"){TTS.seq(DLG[cur.l].l.map(x=>x[1]));return}
+  if(t.id==="playAll"){if(t.dataset.on==="1"){JV.stop();t.dataset.on="";t.textContent="🔊 Escuchar todo";document.querySelectorAll(".dl li").forEach(x=>x.classList.remove("playing"));return}
+    t.dataset.on="1";t.textContent="⏹ Detener";const lis=document.querySelectorAll(".dl li");
+    JV.dialog(DLG[cur.l].l,i=>{lis.forEach((x,k)=>x.classList.toggle("playing",k===i));if(i>=0)lis[i].scrollIntoView?.({block:"nearest",behavior:"smooth"})},()=>{t.dataset.on="";t.textContent="🔊 Escuchar todo"});return}
   if(t.dataset.mis){FC={f:t.dataset.mis,lim:0,n:0,back:null};go("c");return}
   if(t.dataset.warm){FC={f:"",lim:3,n:0,back:+t.dataset.warm};go("c");return}
   if(t.id==="fcAll"){FC={f:"",lim:0,n:0,back:null};cardsView();return}
