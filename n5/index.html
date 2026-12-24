@@ -1534,7 +1534,7 @@ function render(){
     Ls.voc.forEach(([g,ws])=>{h+=`<h2 class="mh">${esc(g)}</h2><div class="vg">`+ws.map(([k,kj,es])=>`<button class="vc" aria-expanded="false"><span class="vh"><span class="jp big" lang="ja">${esc(k)}</span><span class="sayi" data-say="${esc(k.replace(/～/g,""))}" role="button" aria-label="Escuchar">🔊</span></span>${kj?`<span class="kjw" lang="ja">${esc(kj)}</span>`:""}<span class="ro">${esc(ro(k))}</span><span class="es">${RI(es)}</span></button>`).join("")+`</div>`});
     h+=`<div class="next"><button class="cta" data-go="gram">Ahora la gramática ›</button></div>`;
   }else if(cur.v==="gram"){
-    Ls.gram.forEach((g,i)=>{h+=`<section class="gp"><div class="gh"><span class="gn">${i+1}</span><div><h2 lang="ja">${esc(g.p)}</h2><p class="trom">${esc(ro(g.p))}</p><p class="gt">${esc(g.t)}</p></div></div><p>${RIH(g.d)}</p><ul class="ex">`+g.ex.map(([j,e])=>`<li><div class="bt">${JP(j)}<span class="es">${esc(e)}</span></div><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button></li>`).join("")+`</ul></section>`});
+    Ls.gram.forEach((g,i)=>{h+=`<section class="gp"><div class="gh"><span class="gn">${i+1}</span><div><h2 lang="ja">${esc(g.p)}</h2>${/[\u3040-\u30ff]/.test(g.p)?`<p class="trom">${esc(ro(g.p))}</p>`:""}<p class="gt">${esc(g.t)}</p></div></div><p>${RIH(g.d)}</p><ul class="ex">`+g.ex.map(([j,e])=>`<li><div class="bt">${JP(j)}<span class="es">${esc(e)}</span></div><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button></li>`).join("")+`</ul></section>`});
     h+=`<div class="next"><button class="cta" data-go="dlg">Al diálogo ›</button></div>`;
   }else if(cur.v==="dlg"){
     const D=DLG[Ls.n];
