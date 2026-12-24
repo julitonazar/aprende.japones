@@ -40,7 +40,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mh{font-size:18px;margin:26px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
 .jp{display:block;font-weight:700;font-size:18px;line-height:1.5}.jp.big{font-size:24px}
 .ro{display:block;color:var(--mut);font-size:14px;font-style:italic}
-.noro .ro{display:none!important}
+.noro .ro,.noro .ri{display:none!important}
+.ri{color:var(--mut);font-style:italic;font-weight:400}
 .es{display:block}
 .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .vc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);min-height:100px}
@@ -179,7 +180,7 @@ quiz:[
 {s:"Te presentas tú. ¿Qué va después de tu nombre?",j:"はじめまして。フリオ＿です。",o:["nada","さん","ちゃん","くん"],e:"Nunca se usa さん con el propio nombre."},
 {s:"Te preguntan 'ミラーさんは かいしゃいんですか。' y sí lo es. ¿Qué respondes?",o:["はい、かいしゃいんです。","いいえ、かいしゃいんです。","はい、かいしゃいんじゃ ありません。","かいしゃいんも ですか。"],jo:1,e:"はい + la misma frase en afirmativo."},
 {s:"Te preguntan 'リンさんは せんせいですか。' y no, es estudiante. ¿Qué respondes?",o:["いいえ、せんせいじゃ ありません。がくせいです。","はい、せんせいじゃ ありません。","いいえ、がくせいじゃ ありません。","はい、がくせいです。"],jo:1,e:"いいえ + negativo, y después el dato correcto."},
-{s:"En 'わたしは がくせいです', ¿cómo se lee は?",o:["wa","ha","ba","e"],e:"Cuando は es partícula de tema se pronuncia wa."},
+{nr:1,s:"En 'わたしは がくせいです', ¿cómo se lee は?",o:["wa","ha","ba","e"],e:"Cuando は es partícula de tema se pronuncia wa."},
 {s:"¿Cuándo se dice はじめまして?",o:["Al conocer a alguien por primera vez","Al despedirse","Al dar las gracias","Al pedir perdón"],e:"Es el 'mucho gusto' del primer encuentro."},
 {s:"Quieres preguntarle la edad a una señora mayor con cortesía. ¿Qué dices?",o:["しつれいですが、おいくつですか。","なんさいですか。","だれですか。","おなまえは？"],jo:1,e:"しつれいですが suaviza la pregunta y おいくつ es la forma cortés."},
 {s:"Para decir tu propio trabajo de profesor, ¿qué palabra usas?",o:["きょうし","せんせい","がくせい","けんきゅうしゃ"],jo:1,e:"せんせい es para otras personas; para ti mismo, きょうし."}
@@ -448,11 +449,11 @@ function cardsView(){
   if(!ids.length){z.innerHTML=h+`<div class="qc"><p class="qs">Todavía no hay tarjetas.</p><p>Haz un <button class="kt" data-l="1" data-v2="dict">🎧 dictado</button> o un quiz, y lo que falles aparecerá aquí.</p></div>`;return}
   h+=`<div class="stats"><span><b>${due.length}</b> para hoy</span><span><b>${ids.length}</b> en el mazo</span><span><b>${ids.filter(i=>d[i].box>=3).length}</b> ya dominadas</span></div>`;
   if(due.length){const c=d[due[0]];
-    h+=`<div class="qc fc"><p class="src">${esc(c.src)}${c.miss?` · fallada ${c.miss} ${c.miss===1?"vez":"veces"}`:""}</p><p class="qs">${esc(c.f)}</p>${c.say?`<button class="cta" data-say="${esc(c.say)}">🔊 Escuchar</button>`:""}
-    <div id="fcBack" hidden><div class="fb g">${esc(c.b)}</div><p class="cnt">¿Te la sabías?</p><div class="spk"><button class="cta no" data-fc="0" data-id="${esc(due[0])}">✗ No me la sabía</button><button class="cta" data-fc="1" data-id="${esc(due[0])}">✓ Me la sabía</button></div></div>
+    h+=`<div class="qc fc"><p class="src">${esc(c.src)}${c.miss?` · fallada ${c.miss} ${c.miss===1?"vez":"veces"}`:""}</p><p class="qs">${RI(c.f)}</p>${c.say?`<button class="cta" data-say="${esc(c.say)}">🔊 Escuchar</button>`:""}
+    <div id="fcBack" hidden><div class="fb g">${RI(c.b)}</div><p class="cnt">¿Te la sabías?</p><div class="spk"><button class="cta no" data-fc="0" data-id="${esc(due[0])}">✗ No me la sabía</button><button class="cta" data-fc="1" data-id="${esc(due[0])}">✓ Me la sabía</button></div></div>
     <div class="next" id="fcShowW"><button class="cta" id="fcShow">Ver la respuesta</button></div></div>`;
   }else{const nx=Math.min(...ids.map(i=>d[i].due));h+=`<div class="qc"><p class="qs">🎉 ¡Listo por hoy!</p><p>La próxima tarjeta vuelve ${new Date(nx).toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})}.</p></div>`}
-  if(top.length)h+=`<h2 class="mh">Las que más fallas</h2><ul class="miss">`+top.map(i=>`<li>${d[i].say?`<button class="kt" data-say="${esc(d[i].say)}">🔊</button>`:""}<p class="qs">${esc(d[i].f)}</p><p class="ans">${esc(d[i].b)}</p><p class="es">${esc(d[i].src)} · fallada ${d[i].miss} ${d[i].miss===1?"vez":"veces"}</p></li>`).join("")+`</ul>`;
+  if(top.length)h+=`<h2 class="mh">Las que más fallas</h2><ul class="miss">`+top.map(i=>`<li>${d[i].say?`<button class="kt" data-say="${esc(d[i].say)}">🔊</button>`:""}<p class="qs">${RI(d[i].f)}</p><p class="ans">${RI(d[i].b)}</p><p class="es">${esc(d[i].src)} · fallada ${d[i].miss} ${d[i].miss===1?"vez":"veces"}</p></li>`).join("")+`</ul>`;
   h+=`<div class="next"><button class="kt" id="fcReset">Borrar todas las tarjetas</button></div>`;
   z.innerHTML=h;
 }
@@ -508,7 +509,7 @@ function examDone(){
   const res=store.get("exam",{});if(res[Q.v]==null||p>res[Q.v]){res[Q.v]=p;store.set("exam",res)}
   $("quiz").innerHTML=`<div class="res"><div class="hanko"><b>${p}%</b><small>${Q.ok}/${N}</small></div><div><h2>${pass?"ごうかく！ Aprobado":"もう すこし！ Te falta poco"}</h2><p>Versión ${Q.v}</p></div></div>
   <div class="secs">${Object.entries(S).map(([k,x])=>`<div><b lang="ja">${SECN[k][0]}</b><small>${SECN[k][2]}</small><span class="bar"><i style="width:${x.ok/x.n*100}%"></i></span><span>${x.ok} / ${x.n}</span></div>`).join("")}</div>
-  ${Q.miss.length?`<h2 class="mh">Para repasar</h2><ul class="miss">`+Q.miss.map(q=>`<li><p class="qs">${esc(q.s)}</p>${q.j?JP(q.j):""}${q.say?`<button class="kt" data-say="${esc(q.say)}">🔊</button> `+JP(q.say):""}<p class="ans">Respuesta: ${q.jo?JP(q.o[0]):esc(q.o[0])}</p><p class="es">${esc(q.e)}</p></li>`).join("")+`</ul>`:""}
+  ${Q.miss.length?`<h2 class="mh">Para repasar</h2><ul class="miss">`+Q.miss.map(q=>`<li><p class="qs">${RI(q.s)}</p>${q.j?JP(q.j):""}${q.say?`<button class="kt" data-say="${esc(q.say)}">🔊</button> `+JP(q.say):""}<p class="ans">Respuesta: ${q.jo?JP(q.o[0]):esc(q.o[0])}</p><p class="es">${RI(q.e)}</p></li>`).join("")+`</ul>`:""}
   <div class="next spk" style="justify-content:center">${Q.miss.length?`<button class="cta no" data-mis="Examen N5 versión ${Q.v}">🃏 Repasar mis errores</button>`:""}<button class="cta" data-l="x">Elegir otra versión</button></div>`;
 }
 /* --- Describe el dibujo: escenas propias en SVG; cada uno escribe la frase --- */
@@ -560,19 +561,19 @@ function drawView(n){
   const D=DRAW[n],ex=D[0];
   let h=`<h2 class="mh">🖼️ Describe el dibujo · <span lang="ja">えを みて かきましょう</span><small class="trom">e o mite kakimashō</small></h2>
   <p class="cnt">Mira cada dibujo y escribe la frase en japonés, en hiragana, katakana o rōmaji. Usa lo que vimos en esta lección. Primero va un ejemplo resuelto.</p>
-  <div class="qc dr ex"><p class="src">Ejemplo</p>${drawSVG(ex.s)}<p class="hint">${esc(ex.h)}</p><div class="fb g"><div class="bh">${JP(ex.ans[0])}<button class="say" data-say="${esc(ex.ans[0])}" aria-label="Escuchar">🔊</button></div><span class="es">${esc(ex.es)}</span></div></div>`;
-  D.slice(1).forEach((it,i)=>{h+=`<div class="qc dr" data-i="${i+1}"><p class="src">Dibujo ${i+1}</p>${drawSVG(it.s)}<p class="hint">${esc(it.h)}</p>
+  <div class="qc dr ex"><p class="src">Ejemplo</p>${drawSVG(ex.s)}<p class="hint">${RI(ex.h)}</p><div class="fb g"><div class="bh">${JP(ex.ans[0])}<button class="say" data-say="${esc(ex.ans[0])}" aria-label="Escuchar">🔊</button></div><span class="es">${esc(ex.es)}</span></div></div>`;
+  D.slice(1).forEach((it,i)=>{h+=`<div class="qc dr" data-i="${i+1}"><p class="src">Dibujo ${i+1}</p>${drawSVG(it.s)}<p class="hint">${RI(it.h)}</p>
     <form class="drf" autocomplete="off"><input lang="ja" placeholder="Escribe la frase…" aria-label="Tu frase para el dibujo ${i+1}" autocapitalize="off" spellcheck="false"><button class="cta">Revisar</button></form><div class="fb" hidden></div></div>`});
   return h+`<div class="next"><button class="cta" data-go="quiz">Al quiz ›</button></div>`;
 }
 document.addEventListener("submit",e=>{const f=e.target.closest(".drf");if(!f)return;e.preventDefault();
   const box=f.closest(".dr"),it=DRAW[cur.l][+box.dataset.i],inp=f.querySelector("input"),v=inp.value;if(!v.trim())return;
   const good=drawOk(it,v),fb=box.querySelector(".fb"),tries=(+box.dataset.t||0)+1;box.dataset.t=tries;fb.hidden=false;fb.className="fb "+(good?"g":"b");
-  const model=`<div class="bh">${JP(it.ans[0])}<button class="say" data-say="${esc(it.ans[0])}" aria-label="Escuchar">🔊</button></div><span class="es">${esc(it.es)}</span>${it.ans.length>1?`<span class="es">También vale: ${it.ans.slice(1).map(esc).join(" · ")}</span>`:""}`;
+  const model=`<div class="bh">${JP(it.ans[0])}<button class="say" data-say="${esc(it.ans[0])}" aria-label="Escuchar">🔊</button></div><span class="es">${esc(it.es)}</span>${it.ans.length>1?`<span class="es">También vale: ${it.ans.slice(1).map(RI).join(" · ")}</span>`:""}`;
   if(good||tries>=2){inp.disabled=true;f.querySelector("button").disabled=true;fb.innerHTML=`<b>${good?"せいかい！ ¡Correcto!":"ざんねん… Una forma de decirlo:"}</b>`+model;
     DECK.add("w:"+cur.l+":"+box.dataset.i,{f:"🖼️ Describe: "+it.h+" ("+it.es+")",b:it.ans[0]+" · "+ro(it.ans[0]),say:it.ans[0],src:"Dibujos lección "+cur.l},good&&tries===1);
     if(document.querySelectorAll(".dr[data-i] input:disabled").length===DRAW[cur.l].length-1)markProg(cur.l,"draw",1);}
-  else fb.innerHTML=`<b>Casi.</b> Revisa las partículas (は, の, も) y que termine en です, y prueba otra vez.`;
+  else fb.innerHTML=`<b>Casi.</b> `+RI("Revisa las partículas (は, の, も) y que termine en です, y prueba otra vez.");
 });
 /* --- kana → rōmaji (Hepburn, con macrones) --- */
 const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
@@ -601,6 +602,9 @@ const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").repl
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const JP=(s,big)=>`<span class="jp${big?" big":""}" lang="ja">${esc(s)}</span><span class="ro">${esc(ro(s))}</span>`;
 const $=id=>document.getElementById(id);
+/* rōmaji debajo/al lado del kana que va dentro de un texto en español */
+const RIH=h=>String(h).replace(/[\u3040-\u30ff][\u3040-\u30ffー～・ 　、。]*[\u3040-\u30ffー。]|[\u3040-\u30ff]/g,m=>`${m}<span class="ri"> (${esc(ro(m.trim()))})</span>`);
+const RI=t=>RIH(esc(t));
 
 /* --- estado --- */
 let cur={l:1,v:"voc"};
@@ -627,10 +631,10 @@ function render(){
   if(cur.v==="voc"){
     let n=0;Ls.voc.forEach(g=>n+=g[1].length);
     h+=warmup(Ls.n)+`<p class="cnt">${n} palabras. Toca una tarjeta para ver su significado y 🔊 para oírla.</p>${NOVOICE}<button class="kt" id="showAll" aria-pressed="false">Mostrar todos los significados</button>`;
-    Ls.voc.forEach(([g,ws])=>{h+=`<h2 class="mh">${esc(g)}</h2><div class="vg">`+ws.map(([k,kj,es])=>`<button class="vc" aria-expanded="false"><span class="vh"><span class="jp big" lang="ja">${esc(k)}</span><span class="sayi" data-say="${esc(k.replace(/～/g,""))}" role="button" aria-label="Escuchar">🔊</span></span>${kj?`<span class="kjw" lang="ja">${esc(kj)}</span>`:""}<span class="ro">${esc(ro(k))}</span><span class="es">${esc(es)}</span></button>`).join("")+`</div>`});
+    Ls.voc.forEach(([g,ws])=>{h+=`<h2 class="mh">${esc(g)}</h2><div class="vg">`+ws.map(([k,kj,es])=>`<button class="vc" aria-expanded="false"><span class="vh"><span class="jp big" lang="ja">${esc(k)}</span><span class="sayi" data-say="${esc(k.replace(/～/g,""))}" role="button" aria-label="Escuchar">🔊</span></span>${kj?`<span class="kjw" lang="ja">${esc(kj)}</span>`:""}<span class="ro">${esc(ro(k))}</span><span class="es">${RI(es)}</span></button>`).join("")+`</div>`});
     h+=`<div class="next"><button class="cta" data-go="gram">Ahora la gramática ›</button></div>`;
   }else if(cur.v==="gram"){
-    Ls.gram.forEach((g,i)=>{h+=`<section class="gp"><div class="gh"><span class="gn">${i+1}</span><div><h2 lang="ja">${esc(g.p)}</h2><p class="trom">${esc(ro(g.p))}</p><p class="gt">${esc(g.t)}</p></div></div><p>${g.d}</p><ul class="ex">`+g.ex.map(([j,e])=>`<li><div class="bt">${JP(j)}<span class="es">${esc(e)}</span></div><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button></li>`).join("")+`</ul></section>`});
+    Ls.gram.forEach((g,i)=>{h+=`<section class="gp"><div class="gh"><span class="gn">${i+1}</span><div><h2 lang="ja">${esc(g.p)}</h2><p class="trom">${esc(ro(g.p))}</p><p class="gt">${esc(g.t)}</p></div></div><p>${RIH(g.d)}</p><ul class="ex">`+g.ex.map(([j,e])=>`<li><div class="bt">${JP(j)}<span class="es">${esc(e)}</span></div><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button></li>`).join("")+`</ul></section>`});
     h+=`<div class="next"><button class="cta" data-go="dlg">Al diálogo ›</button></div>`;
   }else if(cur.v==="dlg"){
     const D=DLG[Ls.n];
@@ -638,7 +642,7 @@ function render(){
     <div class="spk"><button class="cta" id="playAll">🔊 Escuchar todo</button><button class="kt" id="showEs" aria-pressed="false">Mostrar la traducción</button></div>${NOVOICE}
     <ol class="dl">`+D.l.map(([who,j,e],i)=>`<li class="${i%2?"b":"a"}${D.l[i-1]&&D.l[i-1][0]===who?" same":""}"><span class="who" lang="ja">${esc(who)}<small>${esc(ro(who))}</small></span><div class="bub"><div class="bt">${JP(j)}<span class="es tr">${esc(e)}</span></div><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button></div></li>`).join("")+`</ol>
     <h2 class="mh">¿Entendiste? · <span lang="ja">わかりましたか</span><small class="trom">wakarimashita ka</small></h2>`+
-    D.q.map((q,i)=>{const ord=shuf(q[1].map((t,k)=>({t,ok:k===0})));return `<div class="qc dq" data-a="${ord.findIndex(o=>o.ok)}"><p class="qs">${i+1}. ${esc(q[0])}</p><div class="ops">${ord.map((o,k)=>`<button class="op dop" data-k="${k}">${esc(o.t)}</button>`).join("")}</div><div class="fb" hidden data-e="${esc(q[2])}"></div></div>`}).join("")+
+    D.q.map((q,i)=>{const ord=shuf(q[1].map((t,k)=>({t,ok:k===0})));return `<div class="qc dq" data-a="${ord.findIndex(o=>o.ok)}"><p class="qs">${i+1}. ${RI(q[0])}</p><div class="ops">${ord.map((o,k)=>`<button class="op dop" data-k="${k}">${esc(o.t)}</button>`).join("")}</div><div class="fb" hidden data-e="${esc(RI(q[2]))}"></div></div>`}).join("")+
     `</section><div class="next"><button class="cta" data-go="dict">Al dictado ›</button></div>`;
   }else if(cur.v==="dict"){
     h+=`<h2 class="mh">🎧 Dictado · <span lang="ja">ディクテーション</span><small class="trom">dikutēshon</small></h2><p class="cnt">10 dictados por lección, entre palabras y frases (más frases en cada lección nueva). Puedes escribir en hiragana, katakana o rōmaji, y tienes dos intentos por cada una.</p><div id="dict"></div><div class="next"><button class="cta" data-go="draw">A los dibujos ›</button></div>`;
@@ -675,7 +679,7 @@ function opt(t,jo){return jo?JP(t):`<span>${esc(t)}</span>`}
 function drawQ(){
   const z=$("quiz"),q=Q.qs[Q.i],N=Q.qs.length,best=store.get("best"+Q.l,null);
   z.innerHTML=`<div class="prog"><span>${Q.i+1} / ${N}</span><span class="bar"><i style="width:${Q.i/N*100}%"></i></span><span>✔ ${Q.ok}</span></div>
-  <div class="qc">${q.sec?`<p class="src" lang="ja">${SECN[q.sec][0]} · ${SECN[q.sec][2]}</p>`:""}<p class="qs">${esc(q.s)}</p>${q.read?`<div class="qj read">${q.read.split("\n").map(x=>JP(x)).join("")}</div>`:""}${q.j?`<div class="qj">${JP(q.j,true)}</div>`:""}${q.say?`<div class="qj"><button class="cta" data-say="${esc(q.say)}">🔊 Escuchar</button> <button class="kt" data-slow="${esc(q.say)}">🐢 Más lento</button></div>`:""}
+  <div class="qc">${q.sec?`<p class="src" lang="ja">${SECN[q.sec][0]} · ${SECN[q.sec][2]}</p>`:""}<p class="qs">${q.nr?esc(q.s):RI(q.s)}</p>${q.read?`<div class="qj read">${q.read.split("\n").map(x=>JP(x)).join("")}</div>`:""}${q.j?`<div class="qj">${JP(q.j,true)}</div>`:""}${q.say?`<div class="qj"><button class="cta" data-say="${esc(q.say)}">🔊 Escuchar</button> <button class="kt" data-slow="${esc(q.say)}">🐢 Más lento</button></div>`:""}
   <div class="ops">${q.ord.map((o,k)=>`<button class="op" data-k="${k}">${opt(o.t,q.jo)}</button>`).join("")}</div>
   <div id="fb" class="fb" hidden></div></div>${best!=null&&Q.i===0?`<p class="cnt">Tu mejor puntaje aquí: ${best}%</p>`:""}`;
   z.querySelectorAll(".op").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
@@ -686,7 +690,7 @@ function answer(k){
   q.got=good;if(good)Q.ok++;else Q.miss.push(q);
   DECK.add("q:"+(q.vk?q.o[0]:q.s+"|"+(q.j||"")),{f:q.s+(q.j?" "+q.j:""),b:q.o[0]+(q.jo?" ("+ro(q.o[0])+")":"")+" · "+q.e,say:q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""),src:Q.l==="x"?"Examen N5 versión "+Q.v:Q.l==="r"?"Quiz repaso":"Quiz lección "+Q.l,say:q.say||(q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""))},good);
   const fb=$("fb");fb.hidden=false;fb.className="fb "+(good?"g":"b");
-  fb.innerHTML=`<b>${good?"せいかい！ ¡Correcto!":"ざんねん… No era esa."}</b> ${esc(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Siguiente ›":"Ver mi puntaje ›"}</button></div>`;
+  fb.innerHTML=`<b>${good?"せいかい！ ¡Correcto!":"ざんねん… No era esa."}</b> ${RI(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Siguiente ›":"Ver mi puntaje ›"}</button></div>`;
   $("nx").onclick=()=>{Q.i++;Q.i<Q.qs.length?drawQ():done()};$("nx").focus();
 }
 function done(){
@@ -696,7 +700,7 @@ function done(){
   if(p>best)store.set("best"+Q.l,p);
   const msg=p===100?"かんぺき！ Perfecto.":p>=80?"すごい！ Muy bien.":p>=50?"いいね！ Vas bien.":"がんばって！ Una vuelta más.";
   $("quiz").innerHTML=`<div class="res"><div class="hanko"><b>${Q.ok}</b><small>/ ${N}</small></div><div><h2>${msg}</h2><p>${p}% correcto${p>best&&best>0?" · ¡nuevo récord!":""}</p></div></div>
-  ${Q.miss.length?`<h2 class="mh">Para repasar</h2><ul class="miss">`+Q.miss.map(q=>`<li><p class="qs">${esc(q.s)}</p>${q.j?JP(q.j):""}<p class="ans">Respuesta: ${q.jo?JP(q.o[0]):esc(q.o[0])}</p><p class="es">${esc(q.e)}</p></li>`).join("")+`</ul>`:""}
+  ${Q.miss.length?`<h2 class="mh">Para repasar</h2><ul class="miss">`+Q.miss.map(q=>`<li><p class="qs">${RI(q.s)}</p>${q.j?JP(q.j):""}<p class="ans">Respuesta: ${q.jo?JP(q.o[0]):esc(q.o[0])}</p><p class="es">${RI(q.e)}</p></li>`).join("")+`</ul>`:""}
   <div class="next spk" style="justify-content:center">${Q.miss.length?`<button class="cta no" data-mis="${Q.l==="r"?"Quiz repaso":"Quiz lección "+Q.l}">🃏 Repasar mis errores</button>`:""}<button class="cta" id="again">Otra vez (con otras preguntas) ↻</button></div>`;
   $("again").onclick=()=>{startQuiz(Q.l);window.scrollTo({top:0})};
 }
