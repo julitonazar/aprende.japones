@@ -79,11 +79,16 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
  <span class="go">›</span>
 </a>
 <h3 class="lvl"><b>N4</b> el segundo nivel</h3>
-<div class="song soon" aria-disabled="true">
- <span class="ico">4</span>
- <span><h2>N4 · Vocabulario, gramática, kanji y examen</h2><p>próximamente</p></span>
+<a class="song" href="n4/">
+ <span class="ico">語</span>
+ <span><h2>Vocabulario y gramática N4<span class="new">✨ nuevo</span></h2><p>N4 · lecciones 26 a 29 · se van sumando hasta la 50 · con audio, dibujos para describir y un quiz por lección</p><p id="avance4" class="av"></p></span>
  <span class="go">›</span>
-</div>
+</a>
+<a class="song" href="n4/#examen">
+ <span class="ico">📝</span>
+ <span><h2>Examen tipo JLPT N4</h2><p>もぎしけん · mogi shiken · 3 versiones · crece con cada lección nueva</p></span>
+ <span class="go">›</span>
+</a>
 <h3 class="lvl"><b>N3</b> el nivel intermedio</h3>
 <div class="song soon" aria-disabled="true">
  <span class="ico">3</span>
@@ -125,5 +130,6 @@ document.getElementById("sndTest").onclick=()=>{const o=document.getElementById(
   setTimeout(()=>{if(!o.textContent.startsWith("❌"))o.textContent=o.textContent.replace("⏳ Probando…","✅ Si escuchaste “konnichiwa”, el audio funciona.")+" Si no escuchaste nada, revisa el modo silencio y el volumen.";},2600);
 };
 try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const NL=25,t=Array.from({length:NL},(_,i)=>c(i+1)),s=t.reduce((a,b)=>a+b,0);
+const t4=Array.from({length:25},(_,i)=>c(i+26)),s4=t4.reduce((a,b)=>a+b,0);if(s4)document.getElementById("avance4").innerHTML="Tu avance: "+t4.map((x,i)=>x?"L"+(i+26)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s4/150*100)+'%"></i></span>';
 if(s)document.getElementById("avance").innerHTML="Tu avance: "+t.map((x,i)=>x?"L"+(i+1)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s/(NL*6)*100)+'%"></i></span>';}catch(e){}
 </script></body></html>

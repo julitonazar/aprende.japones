@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vocabulario y gramática N5 · lecciones 1 a 25</title>
-<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N5 para principiantes, lecciones 1 a 25: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
+<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N5 lecciones 1 a 25: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: alentador, de cuaderno de estudio, con un guiño navideño
@@ -134,6 +134,9 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
   <main id="main"></main>
 </div>
 <script>
+/* nivel N5 */
+const LV="N5",KWS="1 a 18";
+const KW=[["一つ","ひとつ","uno (cosa)"],["二人","ふたり","dos personas"],["三月","さんがつ","marzo"],["四日","よっか","día 4"],["五百","ごひゃく","quinientos"],["六時","ろくじ","las seis"],["七つ","ななつ","siete (cosas)"],["八百","はっぴゃく","ochocientos"],["九月","くがつ","septiembre"],["十日","とおか","día 10"],["百円","ひゃくえん","cien yenes"],["千円","せんえん","mil yenes"],["一万","いちまん","diez mil"],["日曜日","にちようび","domingo"],["月曜日","げつようび","lunes"],["火曜日","かようび","martes"],["水","みず","agua"],["木","き","árbol"],["金曜日","きんようび","viernes"],["土曜日","どようび","sábado"],["今年","ことし","este año"],["何時","なんじ","¿qué hora?"],["三十分","さんじゅっぷん","treinta minutos"],["半分","はんぶん","la mitad"],["大きい","おおきい","grande"],["小さい","ちいさい","pequeño"],["中国","ちゅうごく","China"],["上","うえ","arriba"],["下","した","abajo"],["日本人","にほんじん","japonés (persona)"],["三人","さんにん","tres personas"],["入口","いりぐち","entrada"],["目","め","ojo"],["手","て","mano"],["足","あし","pie"],["山","やま","montaña"],["川","かわ","río"],["田中","たなか","Tanaka (apellido)"],["力","ちから","fuerza"],["男の人","おとこのひと","hombre"],["女の子","おんなのこ","niña"],["子ども","こども","niño"],["本","ほん","libro"],["休み","やすみ","descanso"],["学生","がくせい","estudiante"],["先生","せんせい","profesor"],["父","ちち","mi papá"],["母","はは","mi mamá"],["友だち","ともだち","amigo"],["名前","なまえ","nombre"],["何","なに","¿qué?"],["東","ひがし","este"],["西","にし","oeste"],["南","みなみ","sur"],["北","きた","norte"],["外国","がいこく","extranjero"],["右","みぎ","derecha"],["左","ひだり","izquierda"],["前","まえ","delante"],["後ろ","うしろ","detrás"],["時間","じかん","tiempo"],["今","いま","ahora"],["午後","ごご","tarde (p.m.)"],["毎日","まいにち","todos los días"],["天気","てんき","clima"],["元気","げんき","con energía"],["雨","あめ","lluvia"],["白い","しろい","blanco"],["長い","ながい","largo"],["高い","たかい","alto, caro"],["電車","でんしゃ","tren"],["行く","いく","ir"],["来る","くる","venir"],["出口","でぐち","salida"],["見る","みる","ver"],["耳","みみ","oreja"],["食べる","たべる","comer"],["聞く","きく","escuchar"],["読む","よむ","leer"],["書く","かく","escribir"],["学校","がっこう","escuela"],["日本語","にほんご","idioma japonés"],["話す","はなす","hablar"],["国","くに","país"],["駅","えき","estación"],["店","みせ","tienda"],["会社","かいしゃ","empresa"],["電話","でんわ","teléfono"]];
 /* Lecciones: vocabulario, explicaciones, ejemplos y preguntas propios. */
 const L=[
 {n:1,t:"Presentarse",jt:"じこしょうかい",
@@ -414,7 +417,7 @@ function dictItems(Ls){
   return shuf([...words,...phr]);
 }
 let DQ=null;
-function startDict(){const Ls=L[cur.l-1];DQ={items:dictItems(Ls),i:0,ok:0,miss:[],tries:0};drawDict()}
+function startDict(){const Ls=LN(cur.l);DQ={items:dictItems(Ls),i:0,ok:0,miss:[],tries:0};drawDict()}
 function drawDict(){
   const z=$("dict"),it=DQ.items[DQ.i],N=DQ.items.length;
   z.innerHTML=`<div class="prog"><span>${DQ.i+1} / ${N}</span><span class="bar"><i style="width:${DQ.i/N*100}%"></i></span><span>✔ ${DQ.ok}</span></div>
@@ -477,8 +480,8 @@ function progN(n){const p=getProg(n);return PARTS.filter(([k])=>p[k]!=null).leng
 function markProg(n,k,v){if(typeof n!=="number")return;const p=getProg(n);p[k]=Math.max(p[k]??-1,v);store.set("prog"+n,p);renderTabs()}
 function progBar(n){const p=getProg(n),c=progN(n);
   return `<div class="pg"><div class="prog"><span>Tu avance: ${c} de ${PARTS.length}</span><span class="bar"><i style="width:${c/PARTS.length*100}%"></i></span></div><div class="pgp">${PARTS.map(([k,t])=>`<span class="${p[k]!=null?"on":""}">${p[k]!=null?"✓":"○"} ${t}${(k==="quiz"||k==="dict")&&p[k]!=null?` ${p[k]}%`:""}</span>`).join("")}</div></div>`}
-/* --- examen tipo JLPT N5 (práctica propia, preguntas originales armadas con lo visto) --- */
-const KW=[["一つ","ひとつ","uno (cosa)"],["二人","ふたり","dos personas"],["三月","さんがつ","marzo"],["四日","よっか","día 4"],["五百","ごひゃく","quinientos"],["六時","ろくじ","las seis"],["七つ","ななつ","siete (cosas)"],["八百","はっぴゃく","ochocientos"],["九月","くがつ","septiembre"],["十日","とおか","día 10"],["百円","ひゃくえん","cien yenes"],["千円","せんえん","mil yenes"],["一万","いちまん","diez mil"],["日曜日","にちようび","domingo"],["月曜日","げつようび","lunes"],["火曜日","かようび","martes"],["水","みず","agua"],["木","き","árbol"],["金曜日","きんようび","viernes"],["土曜日","どようび","sábado"],["今年","ことし","este año"],["何時","なんじ","¿qué hora?"],["三十分","さんじゅっぷん","treinta minutos"],["半分","はんぶん","la mitad"],["大きい","おおきい","grande"],["小さい","ちいさい","pequeño"],["中国","ちゅうごく","China"],["上","うえ","arriba"],["下","した","abajo"],["日本人","にほんじん","japonés (persona)"],["三人","さんにん","tres personas"],["入口","いりぐち","entrada"],["目","め","ojo"],["手","て","mano"],["足","あし","pie"],["山","やま","montaña"],["川","かわ","río"],["田中","たなか","Tanaka (apellido)"],["力","ちから","fuerza"],["男の人","おとこのひと","hombre"],["女の子","おんなのこ","niña"],["子ども","こども","niño"],["本","ほん","libro"],["休み","やすみ","descanso"],["学生","がくせい","estudiante"],["先生","せんせい","profesor"],["父","ちち","mi papá"],["母","はは","mi mamá"],["友だち","ともだち","amigo"],["名前","なまえ","nombre"],["何","なに","¿qué?"],["東","ひがし","este"],["西","にし","oeste"],["南","みなみ","sur"],["北","きた","norte"],["外国","がいこく","extranjero"],["右","みぎ","derecha"],["左","ひだり","izquierda"],["前","まえ","delante"],["後ろ","うしろ","detrás"],["時間","じかん","tiempo"],["今","いま","ahora"],["午後","ごご","tarde (p.m.)"],["毎日","まいにち","todos los días"],["天気","てんき","clima"],["元気","げんき","con energía"],["雨","あめ","lluvia"],["白い","しろい","blanco"],["長い","ながい","largo"],["高い","たかい","alto, caro"],["電車","でんしゃ","tren"],["行く","いく","ir"],["来る","くる","venir"],["出口","でぐち","salida"],["見る","みる","ver"],["耳","みみ","oreja"],["食べる","たべる","comer"],["聞く","きく","escuchar"],["読む","よむ","leer"],["書く","かく","escribir"],["学校","がっこう","escuela"],["日本語","にほんご","idioma japonés"],["話す","はなす","hablar"],["国","くに","país"],["駅","えき","estación"],["店","みせ","tienda"],["会社","かいしゃ","empresa"],["電話","でんわ","teléfono"]];
+/* --- examen tipo JLPT (práctica propia, preguntas originales armadas con lo visto) --- */
+
 function rng(seed){let x=seed*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280}}
 function sshuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pick4(pool,ans,key,r){return [ans,...sshuf(pool.filter(x=>x[key]!==ans[key]),r).slice(0,3)]}
@@ -502,22 +505,22 @@ function examQs(v){
 }
 const SECN={moji:["文字・語彙","もじ・ごい · moji goi","Vocabulario y escritura"],bunpo:["文法・読解","ぶんぽう・どっかい · bunpō dokkai","Gramática y lectura"],chokai:["聴解","ちょうかい · chōkai","Comprensión auditiva"]};
 function examHome(){
-  const res=store.get("exam",{});
-  $("main").innerHTML=`<div class="hero"><p class="num">N5 · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT N5 <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 1 a 25 y kanji de las semanas 1 a 18. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
+  const res=store.get(LV==="N5"?"exam":"exam"+LV,{});
+  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 1 a 25 y kanji de las semanas ${KWS}. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
   <div class="secs">${Object.values(SECN).map(([j,r,e])=>`<div><b lang="ja">${j}</b><small>${r}</small><span>${e}</span></div>`).join("")}</div>
   <h2 class="mh">Elige una versión</h2><div class="vers">${[1,2,3].map(v=>`<button class="vbtn" data-exam="${v}"><b>Versión ${v}</b><span>${res[v]!=null?`Tu mejor puntaje: ${res[v]}%`:"Sin hacer todavía"}</span></button>`).join("")}</div>
   <p class="cnt">Para esta práctica cuenta como aprobado sacar 60% o más en total y al menos 40% en cada parte. El JLPT real tiene sus propios puntajes mínimos.</p>${NOVOICE}`;
   TTS.pick();
 }
-function startExam(v){Q={l:"x",v,qs:examQs(v).map(q=>({...q,ord:shuf(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ok:0,miss:[],sec:{}};$("main").innerHTML=`<div class="hero"><p class="num">N5 · Versión ${v}</p><h1>📝 Examen tipo JLPT N5<small class="trom">mogi shiken</small></h1></div><div id="quiz"></div>`;drawQ();window.scrollTo({top:0})}
+function startExam(v){Q={l:"x",v,qs:examQs(v).map(q=>({...q,ord:shuf(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ok:0,miss:[],sec:{}};$("main").innerHTML=`<div class="hero"><p class="num">${LV} · Versión ${v}</p><h1>📝 Examen tipo JLPT ${LV}<small class="trom">mogi shiken</small></h1></div><div id="quiz"></div>`;drawQ();window.scrollTo({top:0})}
 function examDone(){
   const S={};Q.qs.forEach(q=>{S[q.sec]=S[q.sec]||{n:0,ok:0};S[q.sec].n++;if(q.got)S[q.sec].ok++});
   const N=Q.qs.length,p=Math.round(Q.ok/N*100),pass=p>=60&&Object.values(S).every(x=>x.ok/x.n>=.4);
-  const res=store.get("exam",{});if(res[Q.v]==null||p>res[Q.v]){res[Q.v]=p;store.set("exam",res)}
+  const res=store.get(LV==="N5"?"exam":"exam"+LV,{});if(res[Q.v]==null||p>res[Q.v]){res[Q.v]=p;store.set(LV==="N5"?"exam":"exam"+LV,res)}
   $("quiz").innerHTML=`<div class="res"><div class="hanko"><b>${p}%</b><small>${Q.ok}/${N}</small></div><div><h2>${pass?"ごうかく！ Aprobado":"もう すこし！ Te falta poco"}</h2><p>Versión ${Q.v}</p></div></div>
   <div class="secs">${Object.entries(S).map(([k,x])=>`<div><b lang="ja">${SECN[k][0]}</b><small>${SECN[k][2]}</small><span class="bar"><i style="width:${x.ok/x.n*100}%"></i></span><span>${x.ok} / ${x.n}</span></div>`).join("")}</div>
   ${Q.miss.length?`<h2 class="mh">Para repasar</h2><ul class="miss">`+Q.miss.map(q=>`<li><p class="qs">${RI(q.s)}</p>${q.j?JP(q.j):""}${q.say?`<button class="kt" data-say="${esc(q.say)}">🔊</button> `+JP(q.say):""}<p class="ans">Respuesta: ${q.jo?JP(q.o[0]):esc(q.o[0])}</p><p class="es">${RI(q.e)}</p></li>`).join("")+`</ul>`:""}
-  <div class="next spk" style="justify-content:center">${Q.miss.length?`<button class="cta no" data-mis="Examen N5 versión ${Q.v}">🃏 Repasar mis errores</button>`:""}<button class="cta" data-l="x">Elegir otra versión</button></div>`;
+  <div class="next spk" style="justify-content:center">${Q.miss.length?`<button class="cta no" data-mis="Examen ${LV} versión ${Q.v}">🃏 Repasar mis errores</button>`:""}<button class="cta" data-l="x">Elegir otra versión</button></div>`;
 }
 /* --- Describe el dibujo: escenas propias en SVG; cada uno escribe la frase --- */
 const DRAW={
@@ -1616,7 +1619,7 @@ function rw(w){
   }
   return r.replace(/ou/g,"ō").replace(/oo/g,"ō").replace(/uu/g,"ū").replace(/aa/g,"ā");
 }
-const SUF=["ませんでしたか","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でしょう","だった","けど","だ","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["こども","のんだ","よんだ","あそんだ","しんだ","やすんだ","すんだ","えらんだ","からだ","まだ","ただ","あいだ","やまだ","くだ","いただ","ほんだ","しまだ","はなだ","くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
+const SUF=["ませんでしたか","しか","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でしょう","だった","けど","だ","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["こども","おと","たしか","むかしか","のんだ","よんだ","あそんだ","しんだ","やすんだ","すんだ","えらんだ","からだ","まだ","ただ","あいだ","やまだ","くだ","いただ","ほんだ","しまだ","はなだ","くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
 const OVR={"おせわに":"osewa ni","ほんや":"hon ya","パンや":"pan ya","CDなどが":"CD nado ga","ですか":"desu ka"};
 function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(/^ま.*か$/.test(x)){out.unshift("か");t=t.slice(0,-1);changed=true;break}const SPL={"ですが":["です","が"],"ですか":["です","か"],"ですよ":["です","よ"],"ですね":["です","ね"],"では":["de","wa"]};if(SPL[x])out.unshift(...SPL[x]);else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
 const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").replace(/・/g," ・ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");
@@ -1628,7 +1631,8 @@ const RIH=h=>String(h).replace(/[\u3040-\u30ff][\u3040-\u30ffー～・ 　、。
 const RI=t=>RIH(esc(t));
 
 /* --- estado --- */
-let cur={l:1,v:"voc"};
+const LN=n=>L.find(x=>x.n==n);
+let cur={l:L[0]?L[0].n:1,v:"voc"};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("mnn:"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("mnn:"+k,JSON.stringify(v))}catch(e){}}};
 
 function setRo(on){document.body.classList.toggle("noro",!on);$("roBtn").setAttribute("aria-pressed",on?"false":"true");store.set("ro",on)}
@@ -1651,7 +1655,7 @@ function render(){
   if(cur.l==="x"){examHome();return}
   if(cur.v==="voc"||cur.v==="gram")markProg(cur.l,cur.v,1);
   if(cur.l==="r"){m.innerHTML=`<div class="hero"><h1>🎄 <span class="kj">ふくしゅう</span> · Repaso de todas las lecciones<small class="trom">fukushū</small></h1><p>Mezcla de preguntas de todas las lecciones: gramática y vocabulario. Cada vez salen otras.</p></div><div id="quiz"></div>`;startQuiz("r");return}
-  const Ls=L[cur.l-1];
+  const Ls=LN(cur.l);
   let h=`<div class="hero"><p class="num">第${Ls.n}課 · だい${daiK(Ls.n)[0]}か · dai ${daiK(Ls.n)[1]} · Lección ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span><small class="trom">${esc(ro(Ls.jt))}</small></h1><p>${esc(Ls.intro)}</p>${progBar(Ls.n)}</div>`;
   if(cur.v==="voc"){
     let n=0;Ls.voc.forEach(g=>n+=g[1].length);
@@ -1696,7 +1700,7 @@ let Q=null;
 function startQuiz(l){
   let qs;
   if(l==="r"){qs=[];const kq=L.length>3?(L.length>6?2:3):5,kv=L.length>3?1:2;L.forEach(Ls=>{qs.push(...shuf(Ls.quiz).slice(0,kq),...vocabQs(Ls,kv))});qs=shuf(qs).slice(0,30)}
-  else{const Ls=L[l-1];qs=[...shuf(Ls.quiz),...vocabQs(Ls,6)]}
+  else{const Ls=LN(l);qs=[...shuf(Ls.quiz),...vocabQs(Ls,6)]}
   Q={l,qs:qs.map(q=>({...q,ord:shuf(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ok:0,miss:[]};
   drawQ();
 }
@@ -1713,7 +1717,7 @@ function answer(k){
   const q=Q.qs[Q.i],z=$("quiz"),good=q.ord[k].ok;
   z.querySelectorAll(".op").forEach((b,i)=>{b.disabled=true;if(q.ord[i].ok)b.classList.add("right");else if(i===k)b.classList.add("wrong")});
   q.got=good;if(good)Q.ok++;else Q.miss.push(q);
-  DECK.add("q:"+(q.vk?q.o[0]:q.s+"|"+(q.j||"")),{f:q.s+(q.j?" "+q.j:""),b:q.o[0]+(q.jo?" ("+ro(q.o[0])+")":"")+" · "+q.e,say:q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""),src:Q.l==="x"?"Examen N5 versión "+Q.v:Q.l==="r"?"Quiz repaso":"Quiz lección "+Q.l,say:q.say||(q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""))},good);
+  DECK.add("q:"+(q.vk?q.o[0]:q.s+"|"+(q.j||"")),{f:q.s+(q.j?" "+q.j:""),b:q.o[0]+(q.jo?" ("+ro(q.o[0])+")":"")+" · "+q.e,say:q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""),src:Q.l==="x"?"Examen "+LV+" versión "+Q.v:Q.l==="r"?"Quiz repaso":"Quiz lección "+Q.l,say:q.say||(q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""))},good);
   const fb=$("fb");fb.hidden=false;fb.className="fb "+(good?"g":"b");
   fb.innerHTML=`<b>${good?"せいかい！ ¡Correcto!":"ざんねん… No era esa."}</b> ${RI(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Siguiente ›":"Ver mi puntaje ›"}</button></div>`;
   $("nx").onclick=()=>{Q.i++;Q.i<Q.qs.length?drawQ():done()};$("nx").focus();
@@ -1761,7 +1765,7 @@ document.addEventListener("click",e=>{
   const nav=$("ltabs"),ref=nav.querySelector('[data-l="r"]');L.forEach(({n})=>{if(!nav.querySelector(`[data-l="${n}"]`)){const b=document.createElement("button");b.dataset.l=n;b.innerHTML=`L${n}<span class="kk"> 第${n}課</span>`;nav.insertBefore(b,ref)}});
   let h=location.hash.slice(1);const m=h.match(/^l([0-9]{1,2})-(voc|gram|dlg|dict|draw|quiz)$/);
   const mf=h.match(/^tarjetas-(.+)$/);if(mf){FC.f=decodeURIComponent(mf[1]);h="tarjetas"}
-  if(h==="examen")cur={l:"x",v:"exam"};else if(h==="repaso")cur={l:"r",v:"quiz"};else if(h==="tarjetas")cur={l:"c",v:"cards"};else if(m)cur={l:+m[1],v:m[2]};
+  if(h==="examen")cur={l:"x",v:"exam"};else if(h==="repaso")cur={l:"r",v:"quiz"};else if(h==="tarjetas")cur={l:"c",v:"cards"};else if(m&&LN(+m[1]))cur={l:+m[1],v:m[2]};
   renderTabs();render();
 })();
 </script></body></html>
