@@ -110,6 +110,7 @@ h1 small{display:block;font-size:16px;font-weight:500;margin-top:6px;color:var(-
 .cred{font-size:13px;color:var(--mute);margin:14px 0 0}
 </style>
 <section class="card can jsonly" id="can">
+ <p class="lead" style="margin:0 0 12px"><a href="https://www.youtube.com/watch?v=shZyg5VFI1Y" target="_blank" rel="noopener" style="display:inline-block;font-weight:800;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--y);text-decoration:none">▶️ Escuchar la canción: YOASOBI「Biri-Biri」, video oficial en YouTube</a></p>
  <div class="fnav"><button id="cPrev" aria-label="Línea anterior">‹</button><div class="fmid"><b id="cNum"></b><span id="cSub"></span></div><button id="cNext" aria-label="Línea siguiente">›</button></div>
  <div class="combo jump"><input id="cFind" role="combobox" aria-expanded="false" aria-controls="cList" aria-autocomplete="list" placeholder="🔎 Ir a una línea: número, sección o palabra…" autocomplete="off"><ul class="list" id="cList" role="listbox"></ul></div>
  <div id="ficha"></div>
@@ -320,7 +321,7 @@ async function unpackLines(t){const k=t[0],bytes=ub64(t.slice(1));
  const j=JSON.parse(new TextDecoder().decode(raw));return (k==='y'||k==='x')?fatLines(j):j}
 function staticHTML(){
  const cellsH=L=>`<div class="row">${toCells(L).map(([c,r])=>`<span class="cell"><b>${esc(c)}</b><i>${esc(r)}</i></span>`).join('')}</div>`;
- let h=`<section class="card" id="static"><h2>🎧 Biri-Biri línea por línea</h2><p class="lead">Versión para leer. Para los quizzes interactivos y los trazos animados, abre este archivo en Chrome o Safari.</p>`;
+ let h=`<section class="card" id="static"><h2>🎧 Biri-Biri línea por línea</h2><p class="lead"><a href="https://www.youtube.com/watch?v=shZyg5VFI1Y" target="_blank" rel="noopener">▶️ Escuchar la canción: YOASOBI「Biri-Biri」, video oficial en YouTube</a></p><p class="lead">Versión para leer. Para los quizzes interactivos y los trazos animados, abre este archivo en Chrome o Safari.</p>`;
  FICHAS.forEach((F,i)=>{const O=F.rep?FICHAS.find(x=>x.n===F.rep):F,L=LINES[F.rep||F.n];KRL=O.kr||{};
   h+=`<div class="sl"><h3>Línea ${i+1} · ${F.sec}${F.rep?` · 🔁 se repite la línea ${LBL[F.rep]}`:''}</h3>${L?cellsH(L):'<p class="lead">(sin escribir)</p>'}`;
   if(!F.rep){h+=`<p><b>📚 Vocabulario:</b> ${O.v.map(([w,r,m])=>`<span class="jp">${w}</span> (${r}): ${m}`).join(' · ')}</p>`+
