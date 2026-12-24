@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vocabulario y gramática N3 · lecciones 51 a 62</title>
-<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N3 lecciones 51 a 62: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
+<title>Vocabulario y gramática N3 · lecciones 51 a 66</title>
+<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N3 lecciones 51 a 66: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: alentador, de cuaderno de estudio, con un guiño navideño
@@ -129,7 +129,7 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
   <button class="kt" id="roBtn" aria-pressed="false">Ocultar rōmaji</button>
 </div></header>
 <div class="wrap">
-  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 51 a 62 del nivel N3, con quizzes.</p>
+  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 51 a 66 del nivel N3, con quizzes.</p>
   <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="dlg">💬 Diálogo</button><button data-v="dict">🎧 Dictado</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
   <main id="main"></main>
 </div>
@@ -346,7 +346,7 @@ function examQs(v){
 const SECN={moji:["文字・語彙","もじ・ごい · moji goi","Vocabulario y escritura"],bunpo:["文法・読解","ぶんぽう・どっかい · bunpō dokkai","Gramática y lectura"],chokai:["聴解","ちょうかい · chōkai","Comprensión auditiva"]};
 function examHome(){
   const res=store.get(LV==="N5"?"exam":"exam"+LV,{});
-  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 51 a 62 y kanji de las semanas ${KWS}. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
+  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 51 a 66 y kanji de las semanas ${KWS}. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
   <div class="secs">${Object.values(SECN).map(([j,r,e])=>`<div><b lang="ja">${j}</b><small>${r}</small><span>${e}</span></div>`).join("")}</div>
   <h2 class="mh">Elige una versión</h2><div class="vers">${Array.from({length:10},(_,i)=>i+1).map(v=>`<button class="vbtn" data-exam="${v}"><b>Versión ${v}</b><span>${res[v]!=null?`Tu mejor puntaje: ${res[v]}%`:"Sin hacer todavía"}</span></button>`).join("")}</div>
   <p class="cnt">Para esta práctica cuenta como aprobado sacar 60% o más en total y al menos 40% en cada parte. El JLPT real tiene sus propios puntajes mínimos.</p>${NOVOICE}`;
@@ -907,6 +907,165 @@ Object.assign(DRAW,{
  {s:[["e",100,112,60,"⛩️"],["t",220,108,"🙏 しけん",18]],ans:["しけんに うかりますように。"],es:"Ojalá apruebe el examen.",h:"Pide un deseo en el santuario (ますように)."},
  {s:[["e",100,112,60,"📺"],["t",220,108,"じまく ✗",18]],ans:["にほんの ドラマが じまく なしで わかるように なった。"],es:"Ya entiendo las teleseries japonesas sin subtítulos.",h:"Lo que ya logras entender (ように なる)."}]
 });
+/* Lecciones N3 63 a 66: vocabulario, explicaciones, ejemplos y preguntas propios. */
+L.push(
+{n:63,t:"Gracias a, por culpa de",jt:"あなたの おかげで",
+intro:"Cómo decir la causa de algo bueno (おかげで) o de algo malo (せいで), y cómo culparse o agradecer.",
+voc:[
+["Verbos",[["たすかります","助かります","ser de gran ayuda, salvarse"],["まにあいます","間に合います","llegar a tiempo"],["のりおくれます","乗り遅れます","perder (el tren, el bus)"],["しっぱいします","失敗します","fracasar"],["なおります","治ります","sanarse"],["ふとります","太ります","engordar"]]],
+["Cosas",[["じゅうたい","渋滞","taco (de autos)"],["ねぼう","寝坊","quedarse dormido"],["ていでん","停電","corte de luz"],["くすり","薬","remedio"],["アドバイス","","consejo"],["おうえん","応援","apoyo, barra"],["ちから","力","fuerza"],["ストレス","","estrés"],["あめ","雨","lluvia"],["しあい","試合","partido"],["ちゅうし","中止","suspensión"],["めがね","眼鏡","anteojos"]]]
+],
+gram:[
+{p:"～おかげで",t:"Gracias a...",d:"La causa trajo un buen resultado. Con sustantivo: N の おかげで.",
+ex:[["せんせいの アドバイスの おかげで、ごうかくできました。","Gracias al consejo del profesor, pude aprobar."],["くすりを のんだ おかげで、すぐ なおりました。","Gracias a que tomé el remedio, me sané rápido."]]},
+{p:"～せいで",t:"Por culpa de...",d:"La causa trajo un mal resultado. Con sustantivo: N の せいで.",
+ex:[["じゅうたいの せいで、しあいに まにあわなかった。","Por culpa del taco, no llegué a tiempo al partido."],["ねぼうした せいで、でんしゃに のりおくれた。","Por quedarme dormido, perdí el tren."]]},
+{p:"～せいか",t:"Quizás por...",d:"Una causa probable, sin estar seguro.",
+ex:[["ストレスの せいか、さいきん よく ねむれない。","Quizás por el estrés, últimamente no duermo bien."]]},
+{p:"N の せいに する",t:"Echarle la culpa a...",d:"Culpar a alguien o algo.",
+ex:[["じぶんの しっぱいを ひとの せいに しないで。","No le eches la culpa de tu error a otros."]]}
+],
+quiz:[
+{s:"¿Cómo dices “gracias al consejo del profesor”?",o:["せんせいの アドバイスの おかげで","せんせいの アドバイスの せいで","せんせいの アドバイスに よって せいで","せんせいの アドバイスで おかげ"],jo:1,e:"Resultado bueno: おかげで."},
+{s:"¿Cómo dices “por culpa del taco no llegué a tiempo”?",o:["じゅうたいの せいで、まにあわなかった。","じゅうたいの おかげで、まにあわなかった。","じゅうたいに せいで、まにあわなかった。","じゅうたいの せいか、まにあった。"],jo:1,e:"Resultado malo: せいで."},
+{s:"Completa: “Gracias a que tomé el remedio...”",j:"くすりを のんだ ＿、すぐ なおりました。",o:["おかげで","せいで","せいか","くせに"],e:"Buen resultado."},
+{s:"¿Qué expresa せいか?",o:["una causa probable","una causa segura","un agradecimiento","una condición"],e:"せいか = quizás por."},
+{s:"¿Cómo dices “no le eches la culpa a otros”?",o:["ひとの せいに しないで。","ひとの おかげに しないで。","ひとに せいで しないで。","ひとの せいか しないで。"],jo:1,e:"N の せいに する."},
+{s:"¿Qué significa “ねぼう”?",o:["quedarse dormido","dormir la siesta","trasnochar","soñar"],e:"ねぼう = no despertar a tiempo."},
+{s:"¿Qué significa “のりおくれます”?",o:["perder el tren o el bus","subirse","bajarse","cambiar de tren"],e:"のりおくれる."},
+{s:"¿Qué significa “じゅうたい”?",o:["taco de autos","accidente","semáforo","carretera"],e:"じゅうたい = congestión."},
+{s:"¿Qué significa “たすかりました”?",o:["me ayudó mucho","me cansé","me perdí","me asusté"],e:"たすかる = ser de ayuda."},
+{s:"¿Qué significa “ちゅうし”?",o:["suspensión","comienzo","final","descanso"],e:"ちゅうし = se cancela."}
+]},
+{n:64,t:"A pesar de",jt:"しって いる くせに",
+intro:"Dos formas de decir “aunque”: くせに (con reproche) y ものの (formal, sin reproche).",
+voc:[
+["Verbos",[["もんくを いいます","文句を言います","reclamar, quejarse"],["てつだいます","手伝います","ayudar"],["じまんします","自慢します","presumir"],["きにいります","気に入ります","gustar (algo elegido)"],["つづけます","続けます","continuar"],["あきらめます","諦めます","rendirse"]]],
+["Cosas",[["へた(な)","下手","malo para algo"],["じょうず(な)","上手","bueno para algo"],["けち(な)","","tacaño"],["わがまま(な)","","caprichoso"],["めんきょ","免許","licencia"],["うんてん","運転","manejo"],["にゅうがく","入学","ingreso (a un colegio)"],["そつぎょう","卒業","titulación, egreso"],["しかく","資格","título, certificación"],["ジム","","gimnasio"],["ダイエット","","dieta"],["せっかく","","con lo que costó"]]]
+],
+gram:[
+{p:"～くせに",t:"Aunque... (con reproche)",d:"Critica que alguien haga algo que no corresponde. Con sustantivo: N の くせに. Es informal y fuerte.",
+ex:[["しって いる くせに、おしえて くれない。","Aunque lo sabe, no me lo dice."],["じぶんは なにも しない くせに、もんくばかり いう。","No hace nada, pero se lo pasa reclamando."],["へたな くせに、じまんする。","Es malo para eso y aun así presume."]]},
+{p:"～ものの",t:"Aunque..., si bien...",d:"Reconoce un hecho, pero el resultado no es el esperado. Más formal y sin crítica.",
+ex:[["めんきょは とった ものの、まだ うんてんが こわい。","Si bien saqué la licencia, todavía me da miedo manejar."],["ジムに にゅうかいした ものの、ほとんど いって いない。","Aunque me inscribí en el gimnasio, casi no he ido."]]},
+{p:"せっかく ～のに",t:"Con lo que costó..., y aun así",d:"Lamenta que un esfuerzo no sirviera.",
+ex:[["せっかく つくったのに、だれも たべて くれなかった。","Con lo que me costó cocinarlo, nadie se lo comió."]]},
+{p:"～とはいえ",t:"Aun así, si bien",d:"Parecido a ものの, en tono escrito.",
+ex:[["はる とはいえ、まだ さむい。","Si bien es primavera, todavía hace frío."]]}
+],
+quiz:[
+{s:"¿Cómo dices (con reproche) “aunque lo sabe, no me lo dice”?",o:["しって いる くせに、おしえて くれない。","しって いる ものの、おしえて くれない。","しって いる おかげで、おしえて くれない。","しって いる くせで、おしえて くれない。"],jo:1,e:"Reproche: くせに."},
+{s:"¿Cuál tiene tono de crítica?",o:["くせに","ものの","とはいえ","のに たいして"],e:"くせに critica."},
+{s:"Completa: “es malo y aun así presume”.",j:"へた＿ くせに、じまんする。",o:["な","の","だ","に"],e:"な-adj + な くせに."},
+{s:"¿Cómo dices “si bien saqué la licencia, me da miedo manejar”?",o:["めんきょは とった ものの、まだ うんてんが こわい。","めんきょは とった くせに、まだ うんてんが こわい。","めんきょは とる ものの、こわかった。","めんきょは とった せいで、こわい。"],jo:1,e:"ものの = reconoce sin reprochar."},
+{s:"¿Qué expresa “せっかく つくったのに”?",o:["con lo que costó hacerlo...","gracias a que lo hice","por culpa de hacerlo","aunque no lo hice"],e:"Lamenta un esfuerzo perdido."},
+{s:"¿Qué significa “はる とはいえ、まだ さむい”?",o:["Si bien es primavera, todavía hace frío.","Por la primavera hace frío.","Ojalá llegue la primavera.","Como es primavera, hace calor."],e:"とはいえ = si bien."},
+{s:"¿Qué significa “けち”?",o:["tacaño","generoso","flojo","alegre"],e:"けち = tacaño."},
+{s:"¿Qué significa “あきらめます”?",o:["rendirse","continuar","empezar","ayudar"],e:"あきらめる = darse por vencido."},
+{s:"¿Qué significa “しかく”?",o:["título, certificación","cuadrado","licencia de conducir","diploma de colegio"],e:"しかく = certificación."},
+{s:"¿Qué significa “もんくを いう”?",o:["reclamar","agradecer","felicitar","explicar"],e:"もんく = queja."}
+]},
+{n:65,t:"Si fuera así",jt:"もし あたったと したら",
+intro:"Condiciones hipotéticas: としたら y とすれば (suponiendo que), ならば y たとすれば.",
+voc:[
+["Verbos",[["あたります","当たります","ganar (la lotería), acertar"],["うまれかわります","生まれ変わります","renacer"],["ためます","貯めます","ahorrar"],["かないます","叶います","cumplirse (un deseo)"],["まほうを つかいます","魔法を使います","usar magia"],["とびます","飛びます","volar"]]],
+["Cosas",[["たからくじ","宝くじ","lotería"],["いちおくえん","一億円","cien millones de yenes"],["もし","","si (hipotético)"],["かりに","仮に","suponiendo"],["むじんとう","無人島","isla desierta"],["タイムマシン","","máquina del tiempo"],["かこ","過去","pasado"],["みらい","未来","futuro"],["せかいいっしゅう","世界一周","vuelta al mundo"],["ねがい","願い","deseo"],["どうぶつ","動物","animal"],["とり","鳥","pájaro"]]]
+],
+gram:[
+{p:"(forma simple) と したら / と すれば",t:"Suponiendo que..., si fuera...",d:"Para imaginar una situación que quizás no es real.",
+ex:[["もし たからくじに あたったと したら、なにに つかいますか。","Si ganaras la lotería, ¿en qué lo gastarías?"],["うまれかわる と したら、とりに なりたい。","Si renaciera, me gustaría ser pájaro."]]},
+{p:"かりに ～と したら",t:"Suponiendo que...",d:"かりに hace la suposición más clara, como もし.",
+ex:[["かりに むじんとうに ひとつだけ もって いけると したら、なにを もって いく？","Suponiendo que pudieras llevar una sola cosa a una isla desierta, ¿qué llevarías?"]]},
+{p:"～と すれば (conclusión)",t:"Si es así, entonces...",d:"También sirve para sacar una conclusión de un dato.",
+ex:[["しんかんせんで ３じかんと すれば、ひるまえには つくね。","Si son 3 horas en el tren bala, llegamos antes de mediodía."]]},
+{p:"N なら (repaso)",t:"Si se trata de...",d:"Condición que retoma lo que dijo el otro.",
+ex:[["にほんりょうりなら、あの みせが いちばん おいしいよ。","Si es comida japonesa, ese local es el más rico."]]}
+],
+quiz:[
+{s:"¿Cómo dices “si ganaras la lotería...”?",o:["もし たからくじに あたったと したら","もし たからくじに あたるの したら","もし たからくじに あたって したら","もし たからくじが あたったと する"],jo:1,e:"Forma simple + と したら."},
+{s:"¿Qué palabra refuerza una suposición, como もし?",o:["かりに","やっと","すでに","ぜひ"],e:"かりに = suponiendo."},
+{s:"Completa: “Si renaciera, quiero ser pájaro”.",j:"うまれかわる と ＿、とりに なりたい。",o:["したら","しても","すると","して"],e:"と したら."},
+{s:"¿Qué expresa “３じかんと すれば、ひるまえには つくね”?",o:["una conclusión a partir de un dato","una orden","un deseo","una queja"],e:"と すれば = si es así."},
+{s:"¿Qué significa “にほんりょうりなら、あの みせ”?",o:["Si es comida japonesa, ese local.","Aunque sea comida japonesa...","Gracias a la comida japonesa...","Para la comida japonesa..."],e:"なら retoma el tema."},
+{s:"¿Qué significa “たからくじ”?",o:["lotería","tesoro","regalo","sorteo de amigo secreto"],e:"たからくじ = lotería."},
+{s:"¿Qué significa “むじんとう”?",o:["isla desierta","volcán","desierto","pueblo vacío"],e:"むじんとう = isla sin gente."},
+{s:"¿Qué significa “ためます”?",o:["ahorrar","gastar","prestar","pedir"],e:"おかねを ためる."},
+{s:"¿Qué significa “かこ”?",o:["pasado","futuro","presente","recuerdo"],e:"かこ = pasado."},
+{s:"¿Qué significa “かないます”?",o:["cumplirse (un deseo)","fallar","olvidarse","prometer"],e:"ゆめが かなう."}
+]},
+{n:66,t:"Aunque fuera",jt:"たとえ あめでも",
+intro:"Concesiones hipotéticas: としても (aun suponiendo que) y たとえ～ても (aunque sea), más いくら～ても.",
+voc:[
+["Verbos",[["はんたいされます","反対されます","que se opongan a uno"],["しかられます","叱られます","ser regañado"],["さそいます","誘います","invitar"],["まけます","負けます","perder"],["かちます","勝ちます","ganar"],["こうかいします","後悔します","arrepentirse"]]],
+["Cosas",[["たとえ","","aunque, incluso si"],["いくら","","por más que"],["どんなに","","por más que"],["けっしん","決心","decisión firme"],["きもち","気持ち","sentimiento"],["しんゆう","親友","mejor amigo"],["ちゅうじつ(な)","忠実","fiel"],["ゆうき","勇気","valor, coraje"],["さいご","最後","final"],["あきらめ","諦め","resignación"],["ぜったいに","絶対に","sí o sí"],["たいかい","大会","torneo"]]]
+],
+gram:[
+{p:"(forma simple) と しても",t:"Aun suponiendo que...",d:"Imagina algo y dice que el resultado no cambia.",
+ex:[["いま から はしったと しても、もう まにあわないよ。","Aunque corriéramos desde ahora, ya no llegamos."],["かったと しても、あまり うれしく ない。","Aun ganando, no me alegraría mucho."]]},
+{p:"たとえ ～ても / でも",t:"Aunque sea..., incluso si...",d:"たとえ refuerza el ても. Con sustantivo: たとえ N でも.",
+ex:[["たとえ りょうしんに はんたいされても、にほんへ いきます。","Aunque mis papás se opongan, voy a Japón."],["たとえ あめでも、しあいは あります。","Aunque llueva, el partido va igual."]]},
+{p:"いくら / どんなに ～ても",t:"Por más que...",d:"Por mucho que se haga, el resultado no cambia.",
+ex:[["いくら れんしゅうしても、うまく ならない。","Por más que practique, no mejoro."],["どんなに つかれて いても、まいにち にほんごを べんきょうする。","Por más cansado que esté, estudio japonés todos los días."]]},
+{p:"～ても かまわない",t:"No importa si...",d:"Da permiso o dice que algo no molesta.",
+ex:[["おくれても かまわないから、きて ください。","No importa si llegas tarde, pero ven."]]}
+],
+quiz:[
+{s:"¿Cómo dices “aunque corriéramos, ya no llegamos”?",o:["はしったと しても、もう まにあわない。","はしったと したら、もう まにあわない。","はしった おかげで、まにあわない。","はしる くせに、まにあわない。"],jo:1,e:"と しても = aun suponiendo."},
+{s:"¿Qué palabra refuerza ～ても?",o:["たとえ","もし","かりに","せっかく"],e:"たとえ ～ても."},
+{s:"Completa: “Aunque llueva, hay partido”.",j:"たとえ あめ＿、しあいは あります。",o:["でも","なら","だと","で"],e:"Sustantivo + でも."},
+{s:"¿Cómo dices “por más que practique, no mejoro”?",o:["いくら れんしゅうしても、うまく ならない。","いくら れんしゅうしたら、うまく ならない。","いくら れんしゅうする せいで、うまく ならない。","いくら れんしゅうして、うまく ならない。"],jo:1,e:"いくら ～ても."},
+{s:"¿Qué significa “おくれても かまわない”?",o:["no importa si llegas tarde","no puedes llegar tarde","llegaste tarde","debes llegar tarde"],e:"ても かまわない = no importa."},
+{s:"¿Cuál es la diferencia entre と したら y と しても?",o:["したら = si fuera; しても = aun si fuera","son iguales","したら es pasado","しても es una orden"],e:"Condición vs. concesión."},
+{s:"¿Qué significa “こうかいします”?",o:["arrepentirse","alegrarse","enojarse","rendirse"],e:"こうかい = arrepentimiento."},
+{s:"¿Qué significa “しんゆう”?",o:["mejor amigo","compañero de trabajo","novio","pariente"],e:"しんゆう = amigo íntimo."},
+{s:"¿Qué significa “ゆうき”?",o:["coraje","miedo","suerte","fuerza física"],e:"ゆうき = valor."},
+{s:"¿Qué significa “しかられます”?",o:["ser regañado","ser felicitado","ser invitado","ser ayudado"],e:"しかる = regañar."}
+]}
+);
+Object.assign(DLG,{
+63:{t:"Llegué tarde",jt:"ちこく",sc:"Benja llega tarde al partido de Diego.",
+ l:[["ベンハ","ごめん！じゅうたいの せいで、おくれちゃった。","¡Perdón! Por culpa del taco, llegué tarde."],["ディエゴ","だいじょうぶ。あめの せいで、しあいも おくれて はじまったから。","No pasa nada. Por la lluvia, el partido también empezó tarde."],["ベンハ","よかった。けがは もう いいの？","Qué bueno. ¿Y la lesión ya está bien?"],["ディエゴ","うん。はやく びょういんに いった おかげで、すぐ なおったよ。","Sí. Gracias a que fui rápido al hospital, me sané al tiro."],["ベンハ","みんなの おうえんの おかげも あるね。","También es gracias al apoyo de todos."],["ディエゴ","そうだね。きょうも がんばるよ！","Sí. ¡Hoy también me la voy a jugar!"]],
+ q:[["¿Por qué llegó tarde Benja?",["Por el taco","Se quedó dormido","Por la lluvia","Perdió el bus"],"じゅうたいの せいで."],["¿Por qué empezó tarde el partido?",["Por la lluvia","Por un corte de luz","Por el árbitro","Por el público"],"あめの せいで."],["¿Por qué se sanó rápido Diego?",["Fue rápido al hospital","Tomó vacaciones","Hizo dieta","No jugó"],"はやく びょういんに いった おかげで."]]},
+64:{t:"El gimnasio",jt:"ジム",sc:"Coni conversa con Cata sobre un amigo.",
+ l:[["カタ","ジムに にゅうかいした ものの、ぜんぜん いって いないんだ。","Aunque me inscribí en el gimnasio, no he ido nunca."],["コニ","わたしも。せっかく おかねを はらったのにね。","Yo también. Con lo que pagamos..."],["カタ","でも、フランくんは もっと ひどいよ。","Pero Fran está peor."],["コニ","どうして？","¿Por qué?"],["カタ","いちども いって いない くせに、きんにくが ついたって じまんして いるの。","No ha ido ni una vez, pero anda presumiendo que sacó músculos."],["コニ","ははは。あした いっしょに いこうか。","Jaja. ¿Vamos juntas mañana?"]],
+ q:[["¿Qué le pasa a Cata con el gimnasio?",["Se inscribió pero no ha ido","Va todos los días","No se quiere inscribir","Lo cerraron"],"にゅうかいした ものの、いって いない."],["¿Qué lamenta Coni?",["Haber pagado","No tener tiempo","Estar cansada","El horario"],"せっかく おかねを はらったのに."],["¿Por qué critica a Fran?",["Presume sin haber ido","No paga","Llega tarde","No saluda"],"いって いない くせに じまんして いる."]]},
+65:{t:"Si ganara la lotería",jt:"たからくじ",sc:"Paula y Ken imaginan qué harían.",
+ l:[["パウラ","もし たからくじに あたったと したら、なにを する？","Si ganaras la lotería, ¿qué harías?"],["ケン","せかいいっしゅうりょこうを したいな。パウラさんは？","Me gustaría dar la vuelta al mundo. ¿Y tú, Paula?"],["パウラ","わたしは にほんに いえを かいたい。","Yo quiero comprar una casa en Japón."],["ケン","いいね。かりに タイムマシンが あると したら、かこと みらい、どっちに いく？","Bacán. Suponiendo que hubiera una máquina del tiempo, ¿pasado o futuro?"],["パウラ","みらいかな。じぶんが どうなって いるか しりたい。","Futuro, creo. Quiero saber cómo voy a estar."],["ケン","ぼくは かこ。また こどもに もどりたい。","Yo, pasado. Quiero volver a ser niño."]],
+ q:[["¿Qué haría Ken con la lotería?",["La vuelta al mundo","Comprar una casa","Ahorrar todo","Ayudar a su familia"],"せかいいっしゅう."],["¿Qué quiere Paula?",["Una casa en Japón","Un auto","Estudiar","Viajar a la luna"],"にほんに いえを かいたい."],["¿A dónde iría Ken en la máquina del tiempo?",["Al pasado","Al futuro","A ningún lado","A Chile"],"ぼくは かこ."]]},
+66:{t:"Voy igual",jt:"それでも いく",sc:"Javiera le cuenta a Matías su decisión.",
+ l:[["ハビエラ","らいねん、にほんの だいがくいんに いく ことに したの。","Decidí irme a hacer un posgrado en Japón el próximo año."],["マティアス","ごりょうしんは さんせいして いる？","¿Tus papás están de acuerdo?"],["ハビエラ","ううん。でも、たとえ はんたいされても、いく つもり。","No. Pero aunque se opongan, pienso ir."],["マティアス","すごい けっしんだね。","Qué decisión más firme."],["ハビエラ","いま いかなかったら、きっと こうかいするから。","Porque si no voy ahora, seguro me arrepiento."],["マティアス","どんなに たいへんでも、ハビエラなら だいじょうぶだよ。","Por más difícil que sea, contigo va a estar bien."]],
+ q:[["¿Qué decidió Javiera?",["Hacer un posgrado en Japón","Casarse","Cambiar de trabajo","Mudarse al sur"],"にほんの だいがくいんに いく."],["¿Qué dicen sus papás?",["No están de acuerdo","Están felices","No saben","La acompañan"],"はんたいされても."],["¿Por qué va igual?",["Se arrepentiría si no va","Tiene beca","Su novio vive allá","Le pagan el viaje"],"きっと こうかいするから."]]}
+});
+Object.assign(DRAW,{
+63:[
+ {s:[["e",100,112,60,"🧑‍🏫"],["t",220,108,"アドバイス 🎓",16]],ans:["せんせいの アドバイスの おかげで、ごうかくできました。"],es:"Gracias al consejo del profesor, pude aprobar.",h:"Agradece al profesor (おかげで)."},
+ {s:[["e",100,112,60,"💊"],["t",220,108,"すぐ 😊",18]],ans:["くすりを のんだ おかげで、すぐ なおりました。"],es:"Gracias a que tomé el remedio, me sané rápido.",h:"¿Por qué te sanaste rápido?"},
+ {s:[["e",100,112,60,"🚗🚗🚗"],["t",220,108,"⚽ ✗",22]],ans:["じゅうたいの せいで、しあいに まにあわなかった。"],es:"Por culpa del taco, no llegué al partido.",h:"Culpa del taco (せいで)."},
+ {s:[["e",100,112,60,"😴"],["t",220,108,"🚃 💨",22]],ans:["ねぼうした せいで、でんしゃに のりおくれた。"],es:"Por quedarme dormido, perdí el tren.",h:"¿Por qué perdiste el tren?"},
+ {s:[["e",100,112,60,"😵"],["t",220,108,"ストレス？",18]],ans:["ストレスの せいか、さいきん よく ねむれない。"],es:"Quizás por el estrés, no duermo bien.",h:"Una causa probable (せいか)."},
+ {s:[["e",100,112,60,"👉"],["t",220,108,"✗ ひと",18]],ans:["じぶんの しっぱいを ひとの せいに しないで。"],es:"No le eches la culpa de tu error a otros.",h:"Pide no culpar a otros."}],
+64:[
+ {s:[["e",100,112,60,"🤐"],["t",220,108,"しって いる",16]],ans:["しって いる くせに、おしえて くれない。"],es:"Aunque lo sabe, no me lo dice.",h:"Reprocha que no te diga (くせに)."},
+ {s:[["e",100,112,60,"🛋️"],["t",220,108,"もんく 💬",18]],ans:["じぶんは なにも しない くせに、もんくばかり いう。"],es:"No hace nada, pero se lo pasa reclamando.",h:"Critica al que solo reclama."},
+ {s:[["e",100,112,60,"🪪"],["t",220,108,"🚗 😨",22]],ans:["めんきょは とった ものの、まだ うんてんが こわい。"],es:"Si bien saqué la licencia, me da miedo manejar.",h:"Tienes licencia, pero... (ものの)"},
+ {s:[["e",100,112,60,"🏋️"],["t",220,108,"ほとんど ✗",16]],ans:["ジムに にゅうかいした ものの、ほとんど いって いない。"],es:"Aunque me inscribí en el gimnasio, casi no he ido.",h:"Te inscribiste, pero... (ものの)"},
+ {s:[["e",100,112,60,"🍲"],["t",220,108,"だれも ✗",18]],ans:["せっかく つくったのに、だれも たべて くれなかった。"],es:"Con lo que me costó cocinarlo, nadie se lo comió.",h:"Lamenta tu esfuerzo (せっかく)."},
+ {s:[["e",100,112,60,"🌸"],["t",220,108,"🥶",30]],ans:["はる とはいえ、まだ さむい。"],es:"Si bien es primavera, todavía hace frío.",h:"Es primavera, pero... (とはいえ)"}],
+65:[
+ {s:[["e",100,112,60,"🎟️"],["t",220,108,"💴？",26]],ans:["もし たからくじに あたったと したら、なにに つかいますか。"],es:"Si ganaras la lotería, ¿en qué lo gastarías?",h:"Pregunta qué harían con la lotería."},
+ {s:[["e",100,112,60,"🐦"],["t",220,108,"うまれかわる",14]],ans:["うまれかわる と したら、とりに なりたい。"],es:"Si renaciera, me gustaría ser pájaro.",h:"¿Qué serías si renacieras?"},
+ {s:[["e",100,112,60,"🏝️"],["t",220,108,"ひとつ だけ",16]],ans:["かりに むじんとうに ひとつだけ もって いけると したら、なにを もって いく？"],es:"Si pudieras llevar una sola cosa a una isla desierta, ¿qué llevarías?",h:"Pregunta qué llevarían (かりに)."},
+ {s:[["e",100,112,60,"🚅"],["t",220,108,"３じかん",18]],ans:["しんかんせんで ３じかんと すれば、ひるまえには つくね。"],es:"Si son 3 horas en tren bala, llegamos antes de mediodía.",h:"Saca la conclusión (と すれば)."},
+ {s:[["e",100,112,60,"🍱"],["t",220,108,"あの みせ",18]],ans:["にほんりょうりなら、あの みせが いちばん おいしいよ。"],es:"Si es comida japonesa, ese local es el más rico.",h:"Recomienda un local (なら)."},
+ {s:[["e",100,112,60,"⏳"],["t",220,108,"かこ？ みらい？",14]],ans:["かりに タイムマシンが あると したら、かこと みらい、どっちに いく？"],es:"Si hubiera una máquina del tiempo, ¿pasado o futuro?",h:"Pregunta: ¿pasado o futuro?"}],
+66:[
+ {s:[["e",100,112,60,"🏃"],["t",220,108,"⏰ ✗",22]],ans:["いま から はしったと しても、もう まにあわないよ。"],es:"Aunque corriéramos, ya no llegamos.",h:"Aun corriendo... (と しても)"},
+ {s:[["e",100,112,60,"✈️"],["t",220,108,"りょうしん ✗",16]],ans:["たとえ りょうしんに はんたいされても、にほんへ いきます。"],es:"Aunque mis papás se opongan, voy a Japón.",h:"Tu decisión firme (たとえ ～ても)."},
+ {s:[["e",100,112,60,"🌧️"],["t",220,108,"⚽ ✓",22]],ans:["たとえ あめでも、しあいは あります。"],es:"Aunque llueva, el partido va igual.",h:"Aunque llueva... (たとえ N でも)"},
+ {s:[["e",100,112,60,"🎸"],["t",220,108,"うまく ✗",18]],ans:["いくら れんしゅうしても、うまく ならない。"],es:"Por más que practique, no mejoro.",h:"Por más que practicas... (いくら)"},
+ {s:[["e",100,112,60,"😩"],["t",220,108,"まいにち 📖",18]],ans:["どんなに つかれて いても、まいにち にほんごを べんきょうする。"],es:"Por más cansado que esté, estudio japonés todos los días.",h:"Por más cansado... (どんなに)"},
+ {s:[["e",100,112,60,"⏰"],["t",220,108,"OK",22]],ans:["おくれても かまわないから、きて ください。"],es:"No importa si llegas tarde, pero ven.",h:"Da permiso para llegar tarde."}]
+});
 /* --- kana → rōmaji (Hepburn, con macrones) --- */
 const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const YO={きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo",てぃ:"ti",でぃ:"di",ふぁ:"fa",ふぃ:"fi",ふぇ:"fe",ふぉ:"fo",うぃ:"wi",うぇ:"we",しぇ:"she",じぇ:"je",ちぇ:"che"};
@@ -928,7 +1087,7 @@ function rw(w){
   return r.replace(/ou/g,"ō").replace(/oo/g,"ō").replace(/uu/g,"ū").replace(/aa/g,"ā");
 }
 const SUF=["ませんでしたか","いね","いよ","だね","だよ","からでないと","からでなければ","ばかりでなく","ばかりか","ばかり","さえ","こそ","なんか","なんて","かどうか","ので","ように","なら","ほど","しか","ますね","ますよ","かも","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でしょう","だった","けど","だ","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["こども","おとしより","ふるさと","そと","ひとこと","あまいもの","ばかり","さえ","こそ","なんか","なんて","どこ","そこ","あそこ","ここ","せいと","あと","いもうと","おとうと","どうか","あとで","さようなら","なになら","よう","ように","ほど","もと","おと","たしか","むかしか","のんだ","よんだ","あそんだ","しんだ","やすんだ","すんだ","えらんだ","からだ","まだ","ただ","あいだ","やまだ","くだ","いただ","ほんだ","しまだ","はなだ","くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
-const OVR={"げんきで":"genki de","わけではない":"wake de wa nai","わけではないけど":"wake de wa nai kedo","わけがない":"wake ga nai","わけにはいかない":"wake ni wa ikanai","べきではない":"beki de wa nai","はずがない":"hazu ga nai","ことはない":"koto wa nai","ことはないよ":"koto wa nai yo","まるで":"marude","すしや":"sushi ya","ように":"yō ni","からでないと":"kara denai to","からでなければ":"kara denakereba","ばかりでなく":"bakari denaku","おせわに":"osewa ni","ほんや":"hon ya","パンや":"pan ya","CDなどが":"CD nado ga","ですか":"desu ka"};
+const OVR={"せいか":"sei ka","とはいえ":"to wa ie","つくね":"tsuku ne","げんきで":"genki de","わけではない":"wake de wa nai","わけではないけど":"wake de wa nai kedo","わけがない":"wake ga nai","わけにはいかない":"wake ni wa ikanai","べきではない":"beki de wa nai","はずがない":"hazu ga nai","ことはない":"koto wa nai","ことはないよ":"koto wa nai yo","まるで":"marude","すしや":"sushi ya","ように":"yō ni","からでないと":"kara denai to","からでなければ":"kara denakereba","ばかりでなく":"bakari denaku","おせわに":"osewa ni","ほんや":"hon ya","パンや":"pan ya","CDなどが":"CD nado ga","ですか":"desu ka"};
 function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(/^ま.*[かねよ]$/.test(x)||/^[いだ][ねよ]$/.test(x)){out.unshift(x.slice(-1));t=t.slice(0,-1);changed=true;break}const SPL={"からでないと":["から","でないと"],"からでなければ":["から","でなければ"],"ばかりでなく":["ばかり","でなく"],"ばかりか":["ばかり","か"],"かどうか":["か","どうか"],"ように":["よう","に"],"かも":["か","も"],"ですが":["です","が"],"ですか":["です","か"],"ですよ":["です","よ"],"ですね":["です","ね"],"では":["de","wa"]};if(SPL[x])out.unshift(...SPL[x]);else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
 const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").replace(/・/g," ・ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！…]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
