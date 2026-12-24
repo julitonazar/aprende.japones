@@ -170,7 +170,29 @@ details.nivel .song{margin-bottom:10px}
  <span class="go">›</span>
 </a>
 </div></details>
-<div class="nivel soonlv"><div class="sumx"><b>N1</b><span>el nivel más alto · próximamente</span></div></div>
+<details class="nivel" data-k="N1"><summary><b>N1</b><span>el nivel más alto</span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<a class="song" href="n1/">
+ <span class="ico">極</span>
+ <span><h2>Vocabulario y gramática N1<span class="new">✨ nuevo</span></h2><p>N1 · lecciones 100 a 104 · se van sumando · con audio, dibujos para describir y un quiz por lección</p><p id="avance1" class="av"></p></span>
+ <span class="go">›</span>
+</a>
+<div class="song soon" aria-disabled="true">
+ <span class="ico">漢</span>
+ <span><h2>Kanji N1</h2><p>漢字 · próximamente</p></span>
+ <span class="go">›</span>
+</div>
+<a class="song" href="n1/#tarjetas">
+ <span class="ico">🃏</span>
+ <span><h2>Tarjetas de repaso N1</h2><p>ふくしゅうカード · se arman con lo que fallas en dictados y quizzes</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n1/#examen">
+ <span class="ico">📝</span>
+ <span><h2>Examen tipo JLPT N1</h2><p>もぎしけん · mogi shiken · 10 versiones · lecciones 100 a 104</p></span>
+ <span class="go">›</span>
+</a>
+</div></details>
 </div></details>
 
 <div class="snd"><button id="shareHome" type="button">🔗 Compartir esta página</button><p id="shOut" aria-live="polite">Manda al grupo el enlace del menú principal, con canciones, kanji y lecciones.</p></div>
@@ -215,4 +237,5 @@ try{const K="menu:open",st=JSON.parse(localStorage.getItem(K)||"{}");document.qu
 if(location.hash){const d=document.querySelector('details[data-k="'+decodeURIComponent(location.hash.slice(1))+'"]');if(d){d.open=true;let p=d.parentElement.closest("details");if(p)p.open=true;}}}catch(e){}
 try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const t3=Array.from({length:24},(_,i)=>c(i+51)),s3=t3.reduce((a,b)=>a+b,0);if(s3)document.getElementById("avance3").innerHTML="Tu avance: "+t3.map((x,i)=>x?"L"+(i+51)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s3/144*100)+'%"></i></span>';}catch(e){}
 try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const t2=Array.from({length:25},(_,i)=>c(i+75)),s2=t2.reduce((a,b)=>a+b,0);if(s2)document.getElementById("avance2").innerHTML="Tu avance: "+t2.map((x,i)=>x?"L"+(i+75)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s2/150*100)+'%"></i></span>';}catch(e){}
+try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const t1=Array.from({length:25},(_,i)=>c(i+100)),s1=t1.reduce((a,b)=>a+b,0);if(s1)document.getElementById("avance1").innerHTML="Tu avance: "+t1.map((x,i)=>x?"L"+(i+100)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s1/150*100)+'%"></i></span>';}catch(e){}
 </script></body></html>
