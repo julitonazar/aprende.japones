@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ro{display:block;color:var(--mut);font-size:14px;font-style:italic}
 .noro .ro{display:none!important}
 .es{display:block}
-.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .vc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);min-height:100px}
 .vc:hover{border-color:var(--ink)}
 .vc .kjw{font-size:14px;color:var(--red);font-weight:700}
@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
 .gp h2{margin:0;font-size:21px;line-height:1.3}.gt{margin:0;color:var(--mut);font-weight:700}
 .gp>p{margin:10px 0}
-.ex{list-style:none;margin:0;padding:0}.ex li{padding:10px 0 10px 12px;border-left:3px solid var(--red);margin:8px 0;background:light-dark(#fbf8f1,#1b1814);border-radius:0 8px 8px 0}
+.ex{list-style:none;margin:0;padding:0}.ex li{padding:10px 8px 10px 12px;border-left:3px solid var(--red);margin:8px 0;background:light-dark(#fbf8f1,#1b1814);border-radius:0 8px 8px 0}
 .ex .es{font-size:15px}
 .next{margin:22px 0 40px;text-align:center}
 .cta{min-height:48px;padding:10px 20px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:900;font-size:16px}
@@ -86,7 +86,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dlg.showes .tr{display:block}
 .dq{margin:12px 0}
 .spk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.say{float:right;margin:-4px -6px 4px 8px;width:40px;height:40px;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);font-size:17px}
 .novoice{font-size:14px;color:var(--mut);background:var(--redbg);padding:8px 12px;border-radius:10px}
 #dForm{display:flex;gap:8px;margin:12px 0 4px}#dIn{flex:1;min-height:48px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);font-size:20px}
 .hint{color:var(--mut);font-size:14px;margin:4px 0}.fb .kjw{color:var(--red);font-weight:700}
@@ -103,8 +102,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .vers{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.vbtn{text-align:left;padding:14px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);display:flex;flex-direction:column;gap:4px}.vbtn b{font-size:18px}.vbtn span{color:var(--mut);font-size:14px}
 .qc .src{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--red)}.read .jp{font-size:16px}.read .ro{margin-bottom:6px}
 #ltabs{flex-wrap:wrap}
-.vc{position:relative}.sayi{position:absolute;top:8px;right:8px;width:34px;height:34px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);font-size:15px}
-.ex .say{margin-right:8px}
+.vh{display:flex;gap:6px;align-items:flex-start;justify-content:space-between;width:100%}.vh .jp{flex:1}
+.sayi,.say{flex:none;width:34px;height:34px;display:grid;place-items:center;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);font-size:15px;line-height:1}
+.bub,.ex li{display:flex;gap:8px;align-items:flex-start}.bt{flex:1}
+.jp,.kjw,.ro{overflow-wrap:anywhere}
+.miss li{display:flow-root}
 .foot{color:var(--mut);font-size:13px;margin:30px 0 40px;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body>
 <header class="top"><div class="wrap">
@@ -537,16 +539,16 @@ function render(){
   if(cur.v==="voc"){
     let n=0;Ls.voc.forEach(g=>n+=g[1].length);
     h+=warmup(Ls.n)+`<p class="cnt">${n} palabras. Toca una tarjeta para ver su significado y 🔊 para oírla.</p>${NOVOICE}<button class="kt" id="showAll" aria-pressed="false">Mostrar todos los significados</button>`;
-    Ls.voc.forEach(([g,ws])=>{h+=`<h2 class="mh">${esc(g)}</h2><div class="vg">`+ws.map(([k,kj,es])=>`<button class="vc" aria-expanded="false"><span class="sayi" data-say="${esc(k.replace(/～/g,""))}" role="button" aria-label="Escuchar">🔊</span><span class="jp big" lang="ja">${esc(k)}</span>${kj?`<span class="kjw" lang="ja">${esc(kj)}</span>`:""}<span class="ro">${esc(ro(k))}</span><span class="es">${esc(es)}</span></button>`).join("")+`</div>`});
+    Ls.voc.forEach(([g,ws])=>{h+=`<h2 class="mh">${esc(g)}</h2><div class="vg">`+ws.map(([k,kj,es])=>`<button class="vc" aria-expanded="false"><span class="vh"><span class="jp big" lang="ja">${esc(k)}</span><span class="sayi" data-say="${esc(k.replace(/～/g,""))}" role="button" aria-label="Escuchar">🔊</span></span>${kj?`<span class="kjw" lang="ja">${esc(kj)}</span>`:""}<span class="ro">${esc(ro(k))}</span><span class="es">${esc(es)}</span></button>`).join("")+`</div>`});
     h+=`<div class="next"><button class="cta" data-go="gram">Ahora la gramática ›</button></div>`;
   }else if(cur.v==="gram"){
-    Ls.gram.forEach((g,i)=>{h+=`<section class="gp"><div class="gh"><span class="gn">${i+1}</span><div><h2 lang="ja">${esc(g.p)}</h2><p class="trom">${esc(ro(g.p))}</p><p class="gt">${esc(g.t)}</p></div></div><p>${g.d}</p><ul class="ex">`+g.ex.map(([j,e])=>`<li><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button>${JP(j)}<span class="es">${esc(e)}</span></li>`).join("")+`</ul></section>`});
+    Ls.gram.forEach((g,i)=>{h+=`<section class="gp"><div class="gh"><span class="gn">${i+1}</span><div><h2 lang="ja">${esc(g.p)}</h2><p class="trom">${esc(ro(g.p))}</p><p class="gt">${esc(g.t)}</p></div></div><p>${g.d}</p><ul class="ex">`+g.ex.map(([j,e])=>`<li><div class="bt">${JP(j)}<span class="es">${esc(e)}</span></div><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button></li>`).join("")+`</ul></section>`});
     h+=`<div class="next"><button class="cta" data-go="dlg">Al diálogo ›</button></div>`;
   }else if(cur.v==="dlg"){
     const D=DLG[Ls.n];
     h+=`<section class="dlg"><h2 class="mh">💬 ${esc(D.t)} · <span lang="ja">${esc(D.jt)}</span><small class="trom">${esc(ro(D.jt))}</small></h2><p class="sc">${esc(D.sc)}</p>
     <div class="spk"><button class="cta" id="playAll">🔊 Escuchar todo</button><button class="kt" id="showEs" aria-pressed="false">Mostrar la traducción</button></div>${NOVOICE}
-    <ol class="dl">`+D.l.map(([who,j,e],i)=>`<li class="${i%2?"b":"a"}${D.l[i-1]&&D.l[i-1][0]===who?" same":""}"><span class="who" lang="ja">${esc(who)}<small>${esc(ro(who))}</small></span><div class="bub"><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button>${JP(j)}<span class="es tr">${esc(e)}</span></div></li>`).join("")+`</ol>
+    <ol class="dl">`+D.l.map(([who,j,e],i)=>`<li class="${i%2?"b":"a"}${D.l[i-1]&&D.l[i-1][0]===who?" same":""}"><span class="who" lang="ja">${esc(who)}<small>${esc(ro(who))}</small></span><div class="bub"><div class="bt">${JP(j)}<span class="es tr">${esc(e)}</span></div><button class="say" data-say="${esc(j)}" aria-label="Escuchar">🔊</button></div></li>`).join("")+`</ol>
     <h2 class="mh">¿Entendiste? · <span lang="ja">わかりましたか</span><small class="trom">wakarimashita ka</small></h2>`+
     D.q.map((q,i)=>{const ord=shuf(q[1].map((t,k)=>({t,ok:k===0})));return `<div class="qc dq" data-a="${ord.findIndex(o=>o.ok)}"><p class="qs">${i+1}. ${esc(q[0])}</p><div class="ops">${ord.map((o,k)=>`<button class="op dop" data-k="${k}">${esc(o.t)}</button>`).join("")}</div><div class="fb" hidden data-e="${esc(q[2])}"></div></div>`}).join("")+
     `</section><div class="next"><button class="cta" data-go="dict">Al dictado ›</button></div>`;
