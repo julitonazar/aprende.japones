@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vocabulario y gramática N5 · lecciones 1 a 18</title>
-<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N5 para principiantes, lecciones 1 a 18: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
+<title>Vocabulario y gramática N5 · lecciones 1 a 22</title>
+<meta name="claude:search" content="Vocabulario y gramática del nivel JLPT N5 para principiantes, lecciones 1 a 22: vocabulario con audio, gramática en español con ejemplos propios, diálogos, dictado, dibujos y quiz por lección.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: alentador, de cuaderno de estudio, con un guiño navideño
@@ -129,7 +129,7 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
   <button class="kt" id="roBtn" aria-pressed="false">Ocultar rōmaji</button>
 </div></header>
 <div class="wrap">
-  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 1 a 18 del nivel N5, con quizzes.</p>
+  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 1 a 22 del nivel N5, con quizzes.</p>
   <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="dlg">💬 Diálogo</button><button data-v="dict">🎧 Dictado</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
   <main id="main"></main>
 </div>
@@ -503,7 +503,7 @@ function examQs(v){
 const SECN={moji:["文字・語彙","もじ・ごい · moji goi","Vocabulario y escritura"],bunpo:["文法・読解","ぶんぽう・どっかい · bunpō dokkai","Gramática y lectura"],chokai:["聴解","ちょうかい · chōkai","Comprensión auditiva"]};
 function examHome(){
   const res=store.get("exam",{});
-  $("main").innerHTML=`<div class="hero"><p class="num">N5 · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT N5 <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 1 a 18 y kanji de las semanas 1 a 9. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
+  $("main").innerHTML=`<div class="hero"><p class="num">N5 · もぎしけん · mogi shiken</p><h1>📝 Examen tipo JLPT N5 <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · examen de práctica</small></h1><p>Un examen de práctica con lo que hemos visto: lecciones 1 a 22 y kanji de las semanas 1 a 9. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
   <div class="secs">${Object.values(SECN).map(([j,r,e])=>`<div><b lang="ja">${j}</b><small>${r}</small><span>${e}</span></div>`).join("")}</div>
   <h2 class="mh">Elige una versión</h2><div class="vers">${[1,2,3].map(v=>`<button class="vbtn" data-exam="${v}"><b>Versión ${v}</b><span>${res[v]!=null?`Tu mejor puntaje: ${res[v]}%`:"Sin hacer todavía"}</span></button>`).join("")}</div>
   <p class="cnt">Para esta práctica cuenta como aprobado sacar 60% o más en total y al menos 40% en cada parte. El JLPT real tiene sus propios puntajes mínimos.</p>${NOVOICE}`;
@@ -1195,7 +1195,7 @@ quiz:[
 {s:"¿Qué significa “あたまが いい”?",o:["inteligente","le duele la cabeza","tiene buen pelo","es alto"],e:"あたまが いい = inteligente."},
 {s:"¿Qué significa “おろします” en el banco?",o:["sacar plata","depositar","pedir un préstamo","cambiar moneda"],e:"おかねを おろします = sacar plata."}
 ]},
-{n:17,t:"No hagas eso",jt:"〜ないで ください",
+{n:17,t:"No hagas eso",jt:"ないで ください",
 intro:"La forma ない de los verbos: para pedir que no se haga algo, decir lo que es obligatorio y lo que no hace falta.",
 voc:[
 ["Verbos",[["おぼえます","覚えます","memorizar"],["わすれます","忘れます","olvidar"],["なくします","","perder (algo)"],["はらいます","払います","pagar"],["かえします","返します","devolver"],["でかけます","出かけます","salir (de casa)"],["ぬぎます","脱ぎます","sacarse (ropa, zapatos)"],["もって いきます","持って行きます","llevar (algo)"],["もって きます","持って来ます","traer (algo)"],["しんぱいします","心配します","preocuparse"],["ざんぎょうします","残業します","hacer horas extra"],["しゅっちょうします","出張します","viajar por trabajo"]]],
@@ -1226,7 +1226,7 @@ quiz:[
 {s:"Un amigo está enfermo. ¿Qué le dices al despedirte?",o:["おだいじに。","だいじょうぶです。","しんぱいします。","どう しましたか。"],jo:1,e:"おだいじに = que te mejores."},
 {s:"¿Qué significa “わすれます”?",o:["olvidar","memorizar","perder","devolver"],e:"わすれます ↔ おぼえます."}
 ]},
-{n:18,t:"Lo que sé hacer",jt:"〜ことが できます",
+{n:18,t:"Lo que sé hacer",jt:"ことが できます",
 intro:"La forma de diccionario de los verbos: para decir lo que sabes o puedes hacer, cuál es tu pasatiempo y qué haces antes de algo.",
 voc:[
 ["Verbos",[["できます","","poder, saber hacer"],["あらいます","洗います","lavar"],["ひきます","弾きます","tocar (un instrumento de cuerda o piano)"],["うたいます","歌います","cantar"],["あつめます","集めます","juntar, coleccionar"],["すてます","捨てます","botar"],["かえます","換えます","cambiar (plata)"],["うんてんします","運転します","manejar"],["よやくします","予約します","reservar"]]],
@@ -1302,6 +1302,175 @@ Object.assign(DRAW,{
  {s:[["e",80,112,50,"📔"],["t",150,108,"←",28],["e",225,112,50,"🛏️"]],ans:["ねる まえに、にっきを かきます。"],es:"Antes de dormir, escribo mi diario.",h:"¿Qué haces antes de dormir? (まえに)"},
  {s:[["e",80,112,50,"🧼"],["t",150,108,"←",28],["e",225,112,50,"🍱"]],ans:["しょくじの まえに、てを あらいます。","たべる まえに、てを あらいます。"],es:"Antes de comer, me lavo las manos.",h:"¿Qué haces antes de comer?"}]
 });
+/* Lecciones 19 a 22: vocabulario, explicaciones, ejemplos y preguntas propios. */
+L.push(
+{n:19,t:"Experiencias y cambios",jt:"いった ことが あります",
+intro:"La forma た de los verbos: para contar lo que alguna vez hiciste, dar ejemplos de actividades y decir cómo algo cambió.",
+voc:[
+["Verbos",[["のぼります","登ります","subir (un cerro)"],["とまります","泊まります","alojarse"],["そうじします","掃除します","limpiar, ordenar"],["せんたくします","洗濯します","lavar ropa"],["れんしゅうします","練習します","practicar"],["なります","","llegar a ser, ponerse"]]],
+["Adjetivos",[["ねむい","眠い","tener sueño"],["つよい","強い","fuerte"],["よわい","弱い","débil"],["ちょうしが いい","調子がいい","estar en buena forma"],["ちょうしが わるい","調子が悪い","estar mal, no andar bien"]]],
+["Cosas",[["ゴルフ","","golf"],["すもう","相撲","sumo"],["パチンコ","","pachinko"],["おちゃ","お茶","té, ceremonia del té"],["ひ","日","día"],["いちど","一度","una vez"],["いちども","一度も","ni una vez (con negativo)"],["だんだん","","poco a poco"],["もうすぐ","","pronto, ya casi"]]],
+["Expresiones",[["おかげさまで","","gracias a Dios, todo bien"],["かんぱい","乾杯","¡salud! (al brindar)"],["ダイエット","","dieta"],["むり(な)","無理","imposible, demasiado"],["からだに いい","体にいい","sano, bueno para el cuerpo"]]]
+],
+gram:[
+{p:"Forma た",t:"Cómo se arma",d:"Es igual que la forma て, pero con た en vez de て y だ en vez de で: かいて → かいた, のんで → のんだ, たべて → たべた, して → した.",
+ex:[["かいます → かった","comprar"],["のみます → のんだ","beber"],["かきます → かいた","escribir"],["たべます → たべた","comer"],["きます → きた","venir"]]},
+{p:"V た ことが あります",t:"Alguna vez hice...",d:"Para contar una experiencia (no algo de ayer). Si nunca: ～た ことが ありません.",
+ex:[["にほんへ いった ことが あります。","He ido a Japón."],["すしを たべた ことが ありますか。","¿Alguna vez has comido sushi?"],["いいえ、いちども ありません。","No, ni una vez."]]},
+{p:"V たり、V たり します",t:"Cosas como...",d:"Para dar algunos ejemplos de lo que haces, sin nombrarlo todo.",
+ex:[["にちようびは そうじしたり、せんたくしたり します。","Los domingos hago cosas como limpiar y lavar ropa."],["やすみの ひは えいがを みたり、ともだちに あったり します。","Los días libres veo películas, me junto con amigos..."]]},
+{p:"い-adj → く なります",t:"Ponerse (adjetivos い)",d:"Para un cambio: い se cambia por く + なります.",
+ex:[["さむく なりました。","Se puso frío."],["にほんごが おもしろく なりました。","El japonés se puso entretenido."]]},
+{p:"な-adj / N → に なります",t:"Llegar a ser",d:"Adjetivos な y sustantivos llevan に + なります.",
+ex:[["げんきに なりました。","Me mejoré (quedé con energía)."],["ハナさんは いしゃに なりました。","Hana se hizo médica."]]}
+],
+quiz:[
+{s:"¿Cuál es la forma た de “のみます”?",o:["のんだ","のんた","のみた","のった"],jo:1,e:"のんで → のんだ."},
+{s:"¿Cuál es la forma た de “いきます”?",o:["いった","いいた","いきた","いんだ"],jo:1,e:"いって → いった."},
+{s:"¿Cómo dices “he ido a Japón”?",o:["にほんへ いった ことが あります。","にほんへ いきました ことが あります。","にほんへ いく ことが あります。","にほんへ いって ことが あります。"],jo:1,e:"Forma た + ことが あります."},
+{s:"¿Qué significa “いちども ありません”?",o:["Ni una vez.","Una vez.","Muchas veces.","Pronto."],e:"いちども + negativo = nunca."},
+{s:"Completa: “Los domingos limpio, lavo ropa, etc.”",j:"そうじしたり、せんたく＿ します。",o:["したり","して","した","しり"],jo:1,e:"～たり、～たり します."},
+{s:"¿Cómo dices “se puso frío”?",o:["さむく なりました。","さむいに なりました。","さむに なりました。","さむくて なりました。"],jo:1,e:"い → く なります."},
+{s:"¿Cómo dices “me mejoré”?",o:["げんきに なりました。","げんきく なりました。","げんきが なりました。","げんきで なりました。"],jo:1,e:"Adjetivo な + に なります."},
+{s:"Al brindar, ¿qué se dice?",o:["かんぱい！","おかげさまで。","いただきます。","おだいじに。"],jo:1,e:"かんぱい = ¡salud!"},
+{s:"¿Qué significa “ねむい”?",o:["tener sueño","estar enfermo","tener hambre","estar aburrido"],e:"ねむい = con sueño."},
+{s:"¿Qué significa “だんだん”?",o:["poco a poco","de repente","nunca","otra vez"],e:"だんだん = poco a poco."}
+]},
+{n:20,t:"Hablar con confianza",jt:"ふつうけい",
+intro:"La forma simple (ふつうけい): como se habla con amigos y familia, sin です ni ます.",
+voc:[
+["Verbos",[["いります","要ります","necesitar"],["しらべます","調べます","averiguar, buscar"],["なおします","直します","arreglar, corregir"],["しゅうりします","修理します","reparar"],["でんわします","電話します","llamar por teléfono"]]],
+["Personas y cosas",[["ぼく","僕","yo (hombre, informal)"],["きみ","君","tú (informal)"],["～くん","～君","~ (para hombres jóvenes, con confianza)"],["うん","","sí (informal)"],["ううん","","no (informal)"],["サラリーマン","","oficinista"],["ことば","言葉","palabra, idioma"],["ぶっか","物価","costo de la vida"],["きもの","着物","kimono"],["ビザ","","visa"],["はじめ","初め","comienzo"],["おわり","終わり","final"]]],
+["Palabras útiles",[["こっち","","acá (informal de こちら)"],["そっち","","ahí (informal)"],["あっち","","allá (informal)"],["どっち","","¿cuál? (informal de どちら)"],["みんなで","","todos juntos"],["～けど","","pero (informal)"],["おなかが いっぱい","","estar lleno"]]]
+],
+gram:[
+{p:"Forma educada y forma simple",t:"Dos maneras de hablar",d:"Con desconocidos, profesores o en el trabajo: forma educada (です・ます). Con amigos y familia: forma simple. El contenido es el mismo, cambia la cercanía.",
+ex:[["あした きますか。 → あした くる？","¿Vienes mañana?"],["うん、いく。","Sí, voy."]]},
+{p:"Verbos en forma simple",t:"Las cuatro formas",d:"Presente: diccionario (かく). Negativo: ない (かかない). Pasado: た (かいた). Pasado negativo: なかった (かかなかった).",
+ex:[["のむ ・ のまない ・ のんだ ・ のまなかった","beber"],["たべる ・ たべない ・ たべた ・ たべなかった","comer"]]},
+{p:"Adjetivos y sustantivos en forma simple",t:"Sin です",d:"Adjetivo い: se saca です (たかい, たかくない, たかかった). Adjetivo な y sustantivo: です → だ, じゃない, だった, じゃなかった.",
+ex:[["この ラーメン、おいしい！","¡Este ramen está rico!"],["きょうは ひまだ。","Hoy estoy libre."],["きのうは あめだった。","Ayer llovió."]]},
+{p:"Preguntas con confianza",t:"Sin か",d:"En forma simple la pregunta no lleva か: se sube la entonación. Con sustantivos y adjetivos な se saca también だ.",
+ex:[["コーヒー のむ？","¿Tomas café?"],["うん、のむ。 ・ ううん、のまない。","Sí, tomo. / No, no tomo."],["あした ひま？","¿Estás libre mañana?"]]},
+{p:"～けど",t:"Pero (informal)",d:"けど une dos ideas como が, pero con tono más informal. También suaviza una frase.",
+ex:[["この かばん、たかいけど、かわいい。","Esta cartera es cara, pero linda."]]}
+],
+quiz:[
+{s:"¿Cuál es la forma simple de “いきます”?",o:["いく","いき","いった","いかない"],jo:1,e:"Presente simple = forma de diccionario."},
+{s:"¿Cuál es la forma simple de “たべませんでした”?",o:["たべなかった","たべない","たべた","たべなかったです"],jo:1,e:"Pasado negativo: なかった."},
+{s:"¿Cuál es la forma simple de “ひまです”?",o:["ひまだ","ひま","ひまい","ひまな"],jo:1,e:"Adjetivo な: です → だ."},
+{s:"¿Cuál es la forma simple de “たかくなかったです”?",o:["たかくなかった","たかいじゃなかった","たかくない","たかかった"],jo:1,e:"Adjetivo い: se saca です."},
+{s:"¿Cuál es la forma simple de “あめでした”?",o:["あめだった","あめだ","あめかった","あめでした"],jo:1,e:"Sustantivo: でした → だった."},
+{s:"Un amigo te pregunta “コーヒー のむ？” y quieres decir que no. ¿Qué respondes?",o:["ううん、のまない。","うん、のむ。","いいえ、のみません です。","ううん、のむ。"],jo:1,e:"ううん = no (informal)."},
+{s:"¿Cómo preguntas a un amigo “¿estás libre mañana?”",o:["あした ひま？","あした ひまだか？","あした ひまですか か？","あした ひまだ？"],jo:1,e:"Con sustantivos y adjetivos な se saca だ en la pregunta."},
+{s:"¿Qué significa “けど”?",o:["pero (informal)","porque","entonces","también"],e:"けど = pero."},
+{s:"¿Qué significa “いります”?",o:["necesitar","entrar","estar","decir"],e:"いります = necesitar."},
+{s:"¿Con quién usarías la forma simple?",o:["con un amigo","con un profesor","con un cliente","con alguien que acabas de conocer"],e:"Forma simple = confianza."}
+]},
+{n:21,t:"Lo que pienso",jt:"そう おもいます",
+intro:"Cómo dar tu opinión, contar lo que dijo alguien y pedir que te confirmen algo.",
+voc:[
+["Verbos",[["おもいます","思います","pensar, creer"],["いいます","言います","decir"],["かちます","勝ちます","ganar"],["まけます","負けます","perder (un partido)"],["やくに たちます","役に立ちます","ser útil"],["うごきます","動きます","moverse, funcionar"],["しあいを します","試合をします","jugar un partido"],["はなしを します","話をします","conversar"]]],
+["Cosas",[["しゅしょう","首相","primer ministro"],["だいとうりょう","大統領","presidente (de un país)"],["せいじ","政治","política"],["ニュース","","noticias"],["スピーチ","","discurso"],["しあい","試合","partido"],["アルバイト","","trabajo de medio tiempo"],["いけん","意見","opinión"],["おはなし","お話","charla"],["ユーモア","","humor"],["むだ","無駄","desperdicio"],["デザイン","","diseño"],["こうつう","交通","tránsito, transporte"],["ラッシュ","","hora punta"]]],
+["Palabras útiles",[["きっと","","seguro"],["ほんとうに","本当に","de verdad"],["たぶん","","quizás, probablemente"],["もちろん","","por supuesto"],["～に ついて","","sobre ~, acerca de ~"],["しかたが ありません","仕方がありません","no hay nada que hacer"]]]
+],
+gram:[
+{p:"(forma simple) と おもいます",t:"Creo que...",d:"Para dar tu opinión o una suposición. Antes de と va la forma simple. Con sustantivos y adjetivos な: だ と おもいます.",
+ex:[["あしたは あめが ふると おもいます。","Creo que mañana va a llover."],["この えいがは おもしろいと おもいます。","Creo que esta película es entretenida."],["ケンさんは もう かえったと おもいます。","Creo que Ken ya se fue."]]},
+{p:"N について どう おもいますか",t:"¿Qué opinas de...?",d:"Para pedir una opinión. Se responde con ～と おもいます.",
+ex:[["チリの こうつうに ついて どう おもいますか。","¿Qué opinas del tránsito en Chile?"],["ラッシュは たいへんだと おもいます。","Creo que la hora punta es terrible."]]},
+{p:"「…」と いいました",t:"Dijo...",d:"Para contar lo que dijo alguien, con sus palabras exactas entre 「」 o con forma simple sin comillas.",
+ex:[["せんせいは 「しゅくだいを わすれないで ください」と いいました。","El profesor dijo: “No olviden la tarea”."],["コニさんは あした こないと いいました。","Coni dijo que mañana no viene."]]},
+{p:"(forma simple) でしょう？",t:"¿Cierto?",d:"Para pedir que el otro confirme algo que crees que sabe. Con sustantivos y adjetivos な se saca だ.",
+ex:[["あした パーティーに いくでしょう？","Mañana vas a la fiesta, ¿cierto?"],["ええ、いきます。","Sí, voy."],["チリの ワインは おいしいでしょう？","El vino chileno es rico, ¿cierto?"]]}
+],
+quiz:[
+{s:"¿Cómo dices “creo que va a llover”?",o:["あめが ふると おもいます。","あめが ふりますと おもいます。","あめが ふって おもいます。","あめが ふるを おもいます。"],jo:1,e:"Forma simple + と おもいます."},
+{s:"¿Cómo dices “creo que es fácil” (かんたん)?",o:["かんたんだと おもいます。","かんたんと おもいます。","かんたんなと おもいます。","かんたんですと おもいます。"],jo:1,e:"Adjetivo な: だ と おもいます."},
+{s:"¿Qué pregunta “～に ついて どう おもいますか”?",o:["¿Qué opinas de ~?","¿Qué dijiste de ~?","¿Dónde está ~?","¿Te gusta ~?"],e:"Pedir opinión."},
+{s:"Completa: “Coni dijo que no viene”.",j:"コニさんは こない＿ いいました。",o:["と","を","が","に"],e:"Lo dicho + と いいました."},
+{s:"¿Qué significa “いくでしょう？”",o:["Vas, ¿cierto?","¿Vamos?","Quiero ir.","No voy."],e:"でしょう？ = ¿cierto?"},
+{s:"¿Qué significa “かちました”?",o:["ganó","perdió","jugó","empató"],e:"かちます ↔ まけます."},
+{s:"¿Qué significa “たぶん”?",o:["quizás, probablemente","seguro","nunca","de verdad"],e:"たぶん = probablemente."},
+{s:"¿Qué significa “やくに たちます”?",o:["ser útil","ser difícil","estar ocupado","ayudar a alguien a pararse"],e:"やくに たちます = sirve, es útil."},
+{s:"Perdiste el tren y no hay otro. ¿Qué dices?",o:["しかたが ありません。","もちろんです。","きっと かちます。","おかげさまで。"],jo:1,e:"しかたが ありません = no hay nada que hacer."},
+{s:"¿Qué significa “いけん”?",o:["opinión","pregunta","discurso","política"],e:"いけん = opinión."}
+]},
+{n:22,t:"La foto que saqué",jt:"わたしが とった しゃしん",
+intro:"Cómo describir algo o a alguien con una frase entera: la foto que saqué, la persona que lleva lentes, el tiempo para estudiar.",
+voc:[
+["Verbos",[["きます","着ます","ponerse (camisa, chaqueta)"],["はきます","","ponerse (zapatos, pantalones)"],["かぶります","","ponerse (sombrero)"],["かけます","","ponerse (lentes)"],["うまれます","生まれます","nacer"],["します","","ponerse (corbata, accesorio)"]]],
+["Ropa",[["コート","","abrigo"],["セーター","","chaleco, suéter"],["スーツ","","traje"],["ぼうし","帽子","sombrero, gorro"],["めがね","眼鏡","lentes"],["くつした","靴下","calcetines"],["ズボン","","pantalón"],["スカート","","falda"]]],
+["Cosas",[["よく","","a menudo"],["おめでとう ございます","","¡felicitaciones!"],["こちら","","esto (formal)"],["やちん","家賃","arriendo"],["ダイニングキッチン","","cocina comedor"],["わしつ","和室","pieza de estilo japonés"],["おしいれ","押し入れ","clóset japonés"],["ふとん","布団","futón"],["アパート","","departamento"],["パリ","","París"],["ばんごはん","晩ご飯","cena"]]],
+["Palabras útiles",[["やくそく","約束","compromiso, cita"],["ようじ","用事","algo que hacer"],["じかん","時間","tiempo"]]]
+],
+gram:[
+{p:"(forma simple) + N",t:"Frases que describen",d:"En japonés la descripción va antes del sustantivo, en forma simple. わたしが とった しゃしん = la foto que yo saqué.",
+ex:[["これは わたしが とった しゃしんです。","Esta es la foto que saqué."],["きのう みた えいがは おもしろかったです。","La película que vi ayer estuvo entretenida."]]},
+{p:"El que hace la acción: が",t:"Quién lo hace",d:"Dentro de la frase que describe, quien hace la acción va con が, no con は.",
+ex:[["ハナさんが つくった ケーキは おいしいです。","La torta que hizo Hana está rica."],["ディエゴさんが すんで いる まちは バルパライソです。","La ciudad donde vive Diego es Valparaíso."]]},
+{p:"Describir personas",t:"La persona que...",d:"Muy útil para señalar a alguien por lo que lleva o hace.",
+ex:[["めがねを かけて いる ひとは だれですか。","¿Quién es la persona que lleva lentes?"],["あの あかい セーターを きて いる ひとが コニさんです。","La que lleva el chaleco rojo es Coni."]]},
+{p:"V (diccionario) + じかん / やくそく / ようじ",t:"Tiempo para..., compromiso de...",d:"Un verbo en forma de diccionario delante de じかん, やくそく o ようじ dice para qué es.",
+ex:[["あさごはんを たべる じかんが ありません。","No tengo tiempo para desayunar."],["ともだちと えいがを みる やくそくが あります。","Tengo un compromiso de ir al cine con un amigo."]]}
+],
+quiz:[
+{s:"¿Cómo dices “la foto que saqué”?",o:["わたしが とった しゃしん","しゃしん わたしが とった","わたしは とりました しゃしん","とった わたしの しゃしん"],jo:1,e:"La descripción va antes del sustantivo."},
+{s:"Completa: “La torta que hizo Hana”.",j:"ハナさん＿ つくった ケーキ",o:["が","は","を","で"],e:"Dentro de la descripción, quien hace la acción va con が."},
+{s:"¿Qué significa “めがねを かけて いる ひと”?",o:["la persona que lleva lentes","la persona que compra lentes","los lentes de la persona","la persona que no ve"],e:"かけて いる ひと = la persona que lleva."},
+{s:"¿Qué verbo va con ぼうし (sombrero)?",o:["かぶります","きます","はきます","かけます"],e:"Sombrero: かぶります."},
+{s:"¿Qué verbo va con くつ (zapatos)?",o:["はきます","きます","かぶります","かけます"],e:"Zapatos y pantalones: はきます."},
+{s:"¿Qué verbo va con セーター?",o:["きます","はきます","かぶります","かけます"],e:"Lo que va arriba del cuerpo: きます."},
+{s:"¿Cómo dices “no tengo tiempo para estudiar”?",o:["べんきょうする じかんが ありません。","べんきょうします じかんが ありません。","べんきょうの する じかんが ありません。","じかんが べんきょうする ありません。"],jo:1,e:"Diccionario + じかん."},
+{s:"¿Qué significa “やくそくが あります”?",o:["tengo un compromiso","tengo una promesa rota","tengo tiempo","tengo algo que comprar"],e:"やくそく = compromiso, cita."},
+{s:"Un amigo se casó. ¿Qué le dices?",o:["おめでとう ございます！","おだいじに。","しかたが ありません。","かんぱい。"],jo:1,e:"おめでとう ございます = ¡felicitaciones!"},
+{s:"¿Qué significa “うまれました”?",o:["nació","murió","creció","se casó"],e:"うまれます = nacer."}
+]}
+);
+Object.assign(DLG,{
+19:{t:"¿Has comido sushi?",jt:"すしを たべた ことが ありますか",sc:"Ken le pregunta a Javiera por sus experiencias.",
+ l:[["ケン","ハビエラさんは にほんへ いった ことが ありますか。","Javiera, ¿has ido a Japón?"],["ハビエラ","いいえ、いちども ありません。でも、いきたいです。","No, nunca. Pero quiero ir."],["ケン","すしを たべた ことは ありますか。","¿Y has comido sushi?"],["ハビエラ","ええ、サンティアゴで なんかいも たべました。","Sí, lo he comido muchas veces en Santiago."],["ケン","にほんごの べんきょうは どうですか。","¿Qué tal el estudio de japonés?"],["ハビエラ","だんだん おもしろく なりました。かんじも すきに なりました。","Se ha ido poniendo entretenido. Ya me gustan los kanji."]],
+ q:[["¿Ha ido Javiera a Japón?",["No, nunca","Sí, una vez","Sí, muchas veces","Va a ir mañana"],"いちども ありません."],["¿Dónde ha comido sushi?",["En Santiago","En Japón","En la casa de Ken","Nunca ha comido"],"サンティアゴで なんかいも たべました."],["¿Qué pasó con el japonés?",["Se puso entretenido","Se puso difícil","Lo dejó","No le gusta"],"だんだん おもしろく なりました."]]},
+20:{t:"Entre amigos",jt:"ともだちと",sc:"Benja y Diego se encuentran en la universidad.",
+ l:[["ベンハ","ディエゴ、あした ひま？","Diego, ¿estás libre mañana?"],["ディエゴ","うん、ひまだけど、なんで？","Sí, estoy libre, pero ¿por qué?"],["ベンハ","みんなで ラーメンを たべに いかない？","¿Vamos todos a comer ramen?"],["ディエゴ","いいね。どこで たべる？","¡Buena! ¿Dónde comemos?"],["ベンハ","えきの ちかくの みせ。きのう いったけど、おいしかった。","En el local cerca de la estación. Fui ayer y estaba rico."],["ディエゴ","じゃ、あした ７じに えきで。","Entonces, mañana a las 7 en la estación."]],
+ q:[["¿Diego está libre mañana?",["Sí","No","No sabe","Solo en la mañana"],"うん、ひまだけど."],["¿Qué van a comer?",["Ramen","Sushi","Pizza","Empanadas"],"ラーメンを たべに いかない？"],["¿Dónde se juntan?",["En la estación, a las 7","En la universidad","En la casa de Benja","En el local, a las 8"],"あした ７じに えきで."]]},
+21:{t:"Después del partido",jt:"しあいの あとで",sc:"Coni y Matías comentan el partido de Chile.",
+ l:[["コニ","きのうの しあい、みましたか。","¿Viste el partido de ayer?"],["マティアス","ええ。チリが かちましたね。","Sí. Ganó Chile, ¿no?"],["コニ","つぎの しあいも かつと おもいますか。","¿Crees que va a ganar el próximo también?"],["マティアス","たぶん むずかしいと おもいます。あいては つよいですから。","Creo que va a ser difícil. Porque el rival es fuerte."],["コニ","でも、チリの チームは いいでしょう？","Pero el equipo de Chile es bueno, ¿cierto?"],["マティアス","ええ。かんとくも 「つぎも がんばります」と いいました。","Sí. El técnico también dijo: “Nos vamos a esforzar en el próximo”."]],
+ q:[["¿Quién ganó el partido de ayer?",["Chile","El rival","Empataron","No jugaron"],"チリが かちましたね."],["¿Qué piensa Matías del próximo partido?",["Que va a ser difícil","Que Chile gana seguro","Que no lo va a ver","Que el rival es débil"],"むずかしいと おもいます."],["¿Qué dijo el técnico?",["Que se van a esforzar","Que van a perder","Que están cansados","Nada"],"「つぎも がんばります」と いいました."]]},
+22:{t:"Buscando departamento",jt:"アパートを さがして います",sc:"Paula busca un departamento con la ayuda de Ken.",
+ l:[["ケン","パウラさん、どんな アパートが いいですか。","Paula, ¿qué tipo de departamento quieres?"],["パウラ","えきから ちかくて、やちんが やすい アパートが いいです。","Uno cerca de la estación y con arriendo barato."],["ケン","これは どうですか。わしつが ある アパートです。","¿Qué tal este? Es un departamento con pieza japonesa."],["パウラ","いいですね。ふとんで ねる ことが できますね。","¡Qué bueno! Así puedo dormir en futón."],["ケン","あした みに いく じかんが ありますか。","¿Tienes tiempo de ir a verlo mañana?"],["パウラ","すみません、あしたは ともだちと あう やくそくが あります。","Perdón, mañana tengo un compromiso con una amiga."]],
+ q:[["¿Qué departamento busca Paula?",["Cerca de la estación y barato","Grande y caro","Con jardín","En el centro"],"えきから ちかくて、やちんが やすい."],["¿Qué tiene el departamento que propone Ken?",["Una pieza japonesa","Piscina","Estacionamiento","Dos baños"],"わしつが ある アパート."],["¿Por qué no puede ir mañana?",["Tiene un compromiso con una amiga","Trabaja","Está enferma","No le gustó"],"ともだちと あう やくそくが あります."]]}
+});
+Object.assign(DRAW,{
+19:[
+ {s:[["e",100,112,60,"🗾"],["t",220,108,"✓ いちど",18]],ans:["にほんへ いった ことが あります。","にほんに いった ことが あります。"],es:"He ido a Japón.",h:"¿Has ido a Japón? (～た ことが あります)"},
+ {s:[["e",100,112,60,"🍣"],["t",220,108,"？",34]],ans:["すしを たべた ことが ありますか。"],es:"¿Alguna vez has comido sushi?",h:"Pregunta si ha comido sushi."},
+ {s:[["e",100,112,60,"🗻"],["t",220,108,"✗",34]],ans:["ふじさんに のぼった ことが ありません。","ふじさんに のぼった ことは ありません。"],es:"Nunca he subido el monte Fuji.",h:"Nunca subiste el Fuji (ふじさん)."},
+ {s:[["e",70,112,46,"🧹"],["e",140,112,46,"🧺"],["t",230,108,"にちようび",16]],ans:["にちようびは そうじしたり、せんたくしたり します。","そうじしたり、せんたくしたり します。"],es:"Los domingos limpio, lavo ropa, etc.",h:"¿Qué haces los domingos? (～たり)"},
+ {s:[["e",100,112,60,"🥶"],["t",220,108,"だんだん",18]],ans:["さむく なりました。","だんだん さむく なりました。"],es:"Se puso frío.",h:"¿Qué pasó con el clima? (く なります)"},
+ {s:[["e",90,112,56,"👩‍⚕️"],["tag",90,150,"ハナ"]],ans:["ハナさんは いしゃに なりました。"],es:"Hana se hizo médica.",h:"¿Qué llegó a ser Hana? (に なります)"}],
+20:[
+ {s:[["e",100,112,60,"☕"],["t",220,108,"のむ？",22]],ans:["コーヒー のむ？","コーヒー、のむ？"],es:"¿Tomas café?",h:"Pregúntale a un amigo si toma café (forma simple)."},
+ {s:[["e",100,112,60,"🙅"],["t",220,108,"のまない",18]],ans:["ううん、のまない。"],es:"No, no tomo.",h:"Responde que no, con confianza."},
+ {s:[["e",100,112,60,"📅"],["t",220,108,"あした？",20]],ans:["あした ひま？"],es:"¿Estás libre mañana?",h:"Pregunta si está libre mañana (forma simple)."},
+ {s:[["e",100,112,60,"🍜"],["t",220,108,"！",34]],ans:["この ラーメン、おいしい！","おいしい！","この ラーメン おいしい。"],es:"¡Este ramen está rico!",h:"Di que el ramen está rico, con confianza."},
+ {s:[["e",100,112,60,"🌧️"],["t",220,108,"きのう",20]],ans:["きのうは あめだった。","きのう あめだった。"],es:"Ayer llovió.",h:"Cuenta que ayer llovió (forma simple)."},
+ {s:[["e",80,112,50,"👜"],["t",150,95,"たかい",16],["t",150,130,"かわいい",16]],ans:["この かばん、たかいけど、かわいい。","たかいけど、かわいい。"],es:"Esta cartera es cara, pero linda.",h:"Cara, pero linda (けど)."}],
+21:[
+ {s:[["e",100,112,60,"🌧️"],["t",220,108,"あした",20]],ans:["あしたは あめが ふると おもいます。","あした あめが ふると おもいます。"],es:"Creo que mañana va a llover.",h:"¿Qué crees que va a pasar mañana?"},
+ {s:[["e",100,112,60,"🎬"],["t",220,108,"👍",30]],ans:["この えいがは おもしろいと おもいます。"],es:"Creo que esta película es entretenida.",h:"Da tu opinión de la película."},
+ {s:[["e",100,112,60,"⚽"],["t",220,95,"チリ",18],["t",220,130,"🏆",26]],ans:["チリが かつと おもいます。","チリが かつと おもう。"],es:"Creo que Chile va a ganar.",h:"¿Quién crees que gana?"},
+ {s:[["e",90,112,56,"🧑‍🏫"],["t",210,108,"「しゅくだい！」",16]],ans:["せんせいは 「しゅくだいを わすれないで ください」と いいました。","せんせいは しゅくだいを わすれないで くださいと いいました。"],es:"El profesor dijo: “No olviden la tarea”.",h:"¿Qué dijo el profesor?"},
+ {s:[["e",100,112,60,"🍷"],["t",220,95,"チリ",18],["t",220,130,"でしょう？",16]],ans:["チリの ワインは おいしいでしょう？"],es:"El vino chileno es rico, ¿cierto?",h:"Pide que confirmen que el vino chileno es rico."},
+ {s:[["e",90,112,56,"👩"],["tag",90,150,"コニ"],["t",210,108,"✗ あした",18]],ans:["コニさんは あした こないと いいました。"],es:"Coni dijo que mañana no viene.",h:"¿Qué dijo Coni sobre mañana?"}],
+22:[
+ {s:[["e",100,112,60,"🖼️"],["p",230,"わたし"]],ans:["これは わたしが とった しゃしんです。","わたしが とった しゃしんです。"],es:"Esta es la foto que saqué.",h:"Muestra la foto que sacaste."},
+ {s:[["e",90,112,56,"🎂"],["tag",90,150,"ハナ"],["t",210,108,"👍",30]],ans:["ハナさんが つくった ケーキは おいしいです。"],es:"La torta que hizo Hana está rica.",h:"Habla de la torta que hizo Hana."},
+ {s:[["e",110,112,64,"🧑‍💼"],["t",230,95,"👓",30],["t",230,135,"だれ？",18]],ans:["めがねを かけて いる ひとは だれですか。"],es:"¿Quién es la persona que lleva lentes?",h:"Pregunta quién es la persona con lentes."},
+ {s:[["e",100,118,72,"👩‍🦰"],["tag",100,150,"コニ"],["t",220,108,"❤️ セーター",16]],ans:["あの あかい セーターを きて いる ひとが コニさんです。","あかい セーターを きて いる ひとが コニさんです。"],es:"La que lleva el chaleco rojo es Coni.",h:"Señala a Coni por su chaleco rojo."},
+ {s:[["e",100,112,60,"🍳"],["t",220,108,"⏰ ✗",26]],ans:["あさごはんを たべる じかんが ありません。"],es:"No tengo tiempo para desayunar.",h:"No tienes tiempo de desayunar."},
+ {s:[["e",100,112,60,"🎬"],["t",220,95,"ともだち",16],["t",220,130,"やくそく",16]],ans:["ともだちと えいがを みる やくそくが あります。"],es:"Tengo un compromiso de ver una película con un amigo.",h:"Cuenta tu compromiso de ir al cine."}]
+});
 /* --- kana → rōmaji (Hepburn, con macrones) --- */
 const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const YO={きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo",てぃ:"ti",でぃ:"di",ふぁ:"fa",ふぃ:"fi",ふぇ:"fe",ふぉ:"fo",うぃ:"wi",うぇ:"we",しぇ:"she",じぇ:"je",ちぇ:"che"};
@@ -1322,7 +1491,7 @@ function rw(w){
   }
   return r.replace(/ou/g,"ō").replace(/oo/g,"ō").replace(/uu/g,"ū").replace(/aa/g,"ā");
 }
-const SUF=["ませんでしたか","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
+const SUF=["ませんでしたか","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でしょう","だった","けど","だ","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["のんだ","よんだ","あそんだ","しんだ","やすんだ","すんだ","えらんだ","からだ","まだ","ただ","あいだ","やまだ","くだ","いただ","ほんだ","しまだ","はなだ","くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
 const OVR={"おせわに":"osewa ni","ほんや":"hon ya","パンや":"pan ya","CDなどが":"CD nado ga","ですか":"desu ka"};
 function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(/^ま.*か$/.test(x)){out.unshift("か");t=t.slice(0,-1);changed=true;break}const SPL={"ですが":["です","が"],"ですか":["です","か"],"ですよ":["です","よ"],"ですね":["です","ね"],"では":["de","wa"]};if(SPL[x])out.unshift(...SPL[x]);else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return[t,...out]}
 const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").replace(/・/g," ・ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");

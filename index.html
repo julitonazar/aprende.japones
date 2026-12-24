@@ -60,7 +60,7 @@ body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ �
 <h3 class="lvl"><b>N5</b> el primer nivel</h3>
 <a class="song" href="n5/">
  <span class="ico">文</span>
- <span><h2>Vocabulario y gramática N5<span class="new">🎄 nuevo</span></h2><p>N5 · lecciones 1 a 18 · con audio, dibujos para describir y un quiz por lección</p><p id="avance" class="av"></p></span>
+ <span><h2>Vocabulario y gramática N5<span class="new">🎄 nuevo</span></h2><p>N5 · lecciones 1 a 22 · con audio, dibujos para describir y un quiz por lección</p><p id="avance" class="av"></p></span>
  <span class="go">›</span>
 </a>
 <a class="song" href="kanji/">
@@ -124,6 +124,6 @@ document.getElementById("sndTest").onclick=()=>{const o=document.getElementById(
   JV.say("こんにちは。にほんごを べんきょう しましょう。",.9,err=>{o.textContent="❌ No sonó ("+err+"). "+JV.help});
   setTimeout(()=>{if(!o.textContent.startsWith("❌"))o.textContent=o.textContent.replace("⏳ Probando…","✅ Si escuchaste “konnichiwa”, el audio funciona.")+" Si no escuchaste nada, revisa el modo silencio y el volumen.";},2600);
 };
-try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const NL=18,t=Array.from({length:NL},(_,i)=>c(i+1)),s=t.reduce((a,b)=>a+b,0);
+try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const NL=22,t=Array.from({length:NL},(_,i)=>c(i+1)),s=t.reduce((a,b)=>a+b,0);
 if(s)document.getElementById("avance").innerHTML="Tu avance: "+t.map((x,i)=>x?"L"+(i+1)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s/(NL*6)*100)+'%"></i></span>';}catch(e){}
 </script></body></html>
