@@ -102,7 +102,7 @@ rt{font-size:.55em;font-weight:400;color:var(--mut)}
 @media(max-width:560px){.strokes .cell{width:72px;height:72px}}
 .cell .cb{fill:var(--paper);stroke:var(--mut);stroke-width:1}.cell .cg{stroke:var(--line);stroke-dasharray:3 3}
 .cell path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4}
-.cell .sd{stroke:var(--ink);opacity:.75}.cell .sr{stroke:var(--red)}.cell .sf{stroke:var(--ink);stroke-width:4.5}
+.cell .sd{stroke:light-dark(#aaa49b,#6f6a63)}.cell .nd{fill:light-dark(#8f897f,#8a847a)}.shint{margin:-4px 0 8px}.cell .sr{stroke:var(--red)}.cell .sf{stroke:var(--ink);stroke-width:4.5}
 .cell text{font:700 9px system-ui,sans-serif}.cell .nd{fill:var(--mut)}.cell .nr{fill:var(--red)}
 .fact{background:light-dark(#eef2ff,#1c2140);border-left:4px solid light-dark(#4f46e5,#8b85ff);padding:12px 16px;border-radius:8px;margin:12px 0;line-height:1.6}
 .kr{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px;margin:8px 0}
@@ -2211,13 +2211,13 @@ function renderMat(k){
     <div><span class="tr">ひとつで</span> <span class="jl">${c.solo[0]}</span><div class="ar">→ ${F(j.s)}</div></div>
     <div class="gp"><span class="tb">ほかの じと</span> <span class="jl">${c.acomp[0]}</span><div class="ar">→ ${F(j.a)}</div></div>
     <div class="gp"><b>ほかの れい：</b>${j.ex.map(e=>`<div>・ ${F(e)}</div>`).join("")}</div></div></div>
-    ${radBox(c.ch,true)}<h3 class="mh">かきじゅん</h3><div class="strokes">${strokes(c.ch)}</div><p class="mn">${F(j.note)}</p></article>`
+    ${radBox(c.ch,true)}<h3 class="mh">かきじゅん</h3><p class="mn shint">まえの せんは はいいろ、あたらしい せんは あか。ばんごうは かきはじめる ところです。</p><div class="strokes">${strokes(c.ch)}</div><p class="mn">${F(j.note)}</p></article>`
     :`<article class="kc" id="k-${c.ch}"><h2>${i+1}. <span class="kj">${c.ch}</span> · ${c.mean}</h2><div class="mn">${nS(c)} trazos</div>
     <div class="card"><div class="bigk">${c.ch}</div><div class="info">
     <div><span class="tr">Solo</span> se lee <span class="jl">${c.solo[0]}</span><b class="ro"> ${c.solo[1]}</b><div class="ar">→ ${RO(c.solo[2])}</div></div>
     <div class="gp"><span class="tb">Acompañado</span> se lee <span class="jl">${c.acomp[0]}</span><b class="ro"> ${c.acomp[1]}</b><div class="ar">→ ${RO(c.acomp[2])}</div></div>
     <div class="gp"><b>Otros ejemplos:</b>${c.ex.map(e=>`<div>• ${RO(e)}</div>`).join("")}</div></div></div>
-    ${radBox(c.ch,false)}<h3 class="mh">Orden de los trazos</h3><div class="strokes">${strokes(c.ch)}</div><p class="mn">${c.note}</p></article>`;
+    ${radBox(c.ch,false)}<h3 class="mh">Orden de los trazos</h3><p class="mn shint">Cada cuadro suma un trazo: los anteriores en gris y el nuevo en rojo, con el número donde empieza.</p><div class="strokes">${strokes(c.ch)}</div><p class="mn">${c.note}</p></article>`;
   });
   h=h.replace("__KC__",()=>`<div class="kcards">${kc}</div>`);
   h+=`<p class="mn" style="margin-top:28px">${J?"かきじゅんの データ":"Datos de trazos"}: KanjiVG (© Ulrich Apel y colaboradores), licencia CC BY-SA 3.0.</p>`;
