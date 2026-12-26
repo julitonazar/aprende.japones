@@ -74,7 +74,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 .cell .sr{stroke:light-dark(#d9411e,#ff7a5c)!important}.cell .nr{fill:light-dark(#d9411e,#ff7a5c)!important}
 
 /* portada: presentación y pétalos */
-.petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.wrap{position:relative;z-index:1}
+.petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 .petalos i{position:absolute;top:-6vh;width:calc(14px*var(--s));height:calc(10px*var(--s));background:radial-gradient(circle at 30% 30%,#fde4ea,#f4b6c6 70%);border-radius:80% 0 80% 0;opacity:.75;animation:caer linear infinite}
 @keyframes caer{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(4vw,28vh) rotate(90deg)}50%{transform:translate(-3vw,56vh) rotate(180deg)}75%{transform:translate(5vw,84vh) rotate(270deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.petalos{display:none}}
