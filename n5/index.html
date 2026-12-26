@@ -9,7 +9,7 @@
    PICTURE: tarjetas de vocabulario que se dan vuelta al tocarlas; el puntaje final como timbre hanko
    COLOUR/TYPE: papel washi, tinta sumi, bermellón de timbre y un verde pino; Zen Kaku Gothic New
    LAYOUT: barra con lecciones, sub-pestañas Vocabulario / Gramática / Quiz, una columna */
-:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#16130f);--paper:light-dark(#fffdf8,#201c17);--ink:light-dark(#1d1b18,#efe9df);--mut:light-dark(#6d675e,#a79f93);--line:light-dark(#e3ddd0,#3a332b);--red:light-dark(#c8102e,#ff5a5f);--redbg:light-dark(#fdecee,#3a1a1d);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e9f6ef,#16301f);--pine:light-dark(#1f5f3f,#7fd1a3)}
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#16130f);--paper:light-dark(#fffcf5,#201c17);--ink:light-dark(#1d1b18,#efe9df);--mut:light-dark(#6d675e,#a79f93);--line:light-dark(#e3ddd0,#3a332b);--red:light-dark(#c8102e,#ff5a5f);--redbg:light-dark(#fdecee,#3a1a1d);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e9f6ef,#16301f);--pine:light-dark(#1f5f3f,#7fd1a3)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,14px)}
@@ -114,24 +114,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .drf{display:flex;gap:8px;margin:8px 0 4px}.drf input{flex:1;min-width:0;min-height:48px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);font-size:18px}
 .bh{display:flex;gap:8px;align-items:flex-start}.bh .jp{flex:1}.dr .fb .es{margin-top:4px}
 .foot{color:var(--mut);font-size:13px;margin:30px 0 40px;border-top:1px solid var(--line);padding-top:12px}
-/* navidad 2026 */
-:root{--bg:light-dark(#fbf3e4,#0f2018);--paper:light-dark(#fffdf8,#1a3125);--ink:light-dark(#1d1b18,#f3ede1);--mut:light-dark(#4f5a50,#b3bfb2);--line:light-dark(#dccfb6,#35503f);--red:light-dark(#b3122e,#ff6b7d);--redbg:light-dark(#fbe7ea,#3a1a20)}
-.top{border-bottom:3px solid #1d6b45!important}
-.hero h1,.hero .kj{color:light-dark(#b3122e,#ff8a99)}
-.cta{background:#1d6b45!important;color:#fff!important}.cta.no{background:#b3122e!important}
-.gn{background:#1d6b45!important}
-body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#d4a72c;background:linear-gradient(90deg,#b3122e,#1d6b45 50%,#b3122e);}
+/* paleta Japón 2027: washi, índigo, sakura y bermellón */
+:root{--bg:light-dark(#f6f0e2,#121b24);--paper:light-dark(#fffcf5,#1b2733);--ink:light-dark(#1d1b18,#f3ede1);--mut:light-dark(#545e68,#b3bcc6);--line:light-dark(#dccfb6,#2f4352);--red:light-dark(#b84a62,#f0a6b5);--redbg:light-dark(#fbe7ea,#3a1a20)}
+.top{border-bottom:3px solid #264653!important}
+.hero h1,.hero .kj{color:light-dark(#b84a62,#f0a6b5)}
+.cta{background:#264653!important;color:#fff!important}.cta.no{background:#b84a62!important}
+.gn{background:#264653!important}
+body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#264653;background:linear-gradient(90deg,#b84a62,#264653 50%,#b84a62);}
 .dmsec.dm-kana .jv,.dmsec:not(.dm-kana) .kv{display:none}.dmsec .jv{display:block;font-weight:700;font-size:18px;line-height:2}.dmsec h2 .jv{display:inline;font-size:inherit;line-height:inherit}.dmsec .jv rt{font-size:.55em;font-weight:600;color:var(--mut)}.dmsec.dm-kanji .jv rt{display:none}.dmsec.dm-kanji li.peek .jv rt{display:revert;color:var(--red)}.dmsec.dm-kanji .bt .ro{display:none}.dmsec.dm-kanji li.peek .bt .ro{display:block}.dmsec.dm-kanji .bt{cursor:pointer}.dmode{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0 2px}.dmode .kt{float:none;font-family:inherit}.dml{font-weight:700;font-size:14px;color:var(--mut)}.dmh{margin:4px 0 6px}
 .gram .dmode{margin:0 0 14px}.gram .ex .jv{font-size:18px}
+
+/* japón 2027 */
+h1,.hero h1,.hero .kj{color:light-dark(#264653,#9cc3d8)!important}
+.chev,.go{color:light-dark(#b84a62,#f0a6b5)!important}
+body::before{content:""!important;height:6px!important;line-height:0!important;letter-spacing:0!important;background:linear-gradient(90deg,#264653 0 72%,#f4c2c9 72% 100%)!important}
+.cell .sr{stroke:light-dark(#d9411e,#ff7a5c)!important}.cell .nr{fill:light-dark(#d9411e,#ff7a5c)!important}
 </style></head><body>
 <header class="top"><div class="wrap">
   <a class="home" href="../">‹ Menú</a>
   <div class="brand">Estudio JLPT <span>·</span> N5</div>
-  <nav class="tabs" id="ltabs" aria-label="Lección"><button data-l="r">🎄 Repaso</button><button data-l="c">🃏 Tarjetas</button><button data-l="x">📝 Examen</button></nav>
+  <nav class="tabs" id="ltabs" aria-label="Lección"><button data-l="r">🌸 Repaso</button><button data-l="c">🃏 Tarjetas</button><button data-l="x">📝 Examen</button></nav>
   <button class="kt" id="roBtn" aria-pressed="false">Ocultar rōmaji</button>
 </div></header>
 <div class="wrap">
-  <p class="xmas">🎄 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 1 a 25 del nivel N5, con quizzes.</p>
+  <p class="xmas">🌸 メリー クリスマス！ Un regalo de Julito para el grupo: las lecciones 1 a 25 del nivel N5, con quizzes.</p>
   <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="dlg">💬 Diálogo</button><button data-v="dict">🎧 Dictado</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
   <main id="main"></main>
 </div>
@@ -1662,7 +1668,7 @@ function render(){
   if(cur.l==="c"){cardsView();return}
   if(cur.l==="x"){examHome();return}
   if(cur.v==="voc"||cur.v==="gram")markProg(cur.l,cur.v,1);
-  if(cur.l==="r"){m.innerHTML=`<div class="hero"><h1>🎄 <span class="kj">ふくしゅう</span> · Repaso de todas las lecciones<small class="trom">fukushū</small></h1><p>Mezcla de preguntas de todas las lecciones: gramática y vocabulario. Cada vez salen otras.</p></div><div id="quiz"></div>`;startQuiz("r");return}
+  if(cur.l==="r"){m.innerHTML=`<div class="hero"><h1>🌸 <span class="kj">ふくしゅう</span> · Repaso de todas las lecciones<small class="trom">fukushū</small></h1><p>Mezcla de preguntas de todas las lecciones: gramática y vocabulario. Cada vez salen otras.</p></div><div id="quiz"></div>`;startQuiz("r");return}
   const Ls=LN(cur.l);
   let h=`<div class="hero"><p class="num">第${Ls.n}課 · だい${daiK(Ls.n)[0]}か · dai ${daiK(Ls.n)[1]} · Lección ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span><small class="trom">${esc(ro(Ls.jt))}</small></h1><p>${esc(Ls.intro)}</p>${progBar(Ls.n)}</div>`;
   if(cur.v==="voc"){

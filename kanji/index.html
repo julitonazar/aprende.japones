@@ -9,7 +9,7 @@
    PICTURE: el puntaje como un timbre rojo grande; cada pregunta, una casilla del examen
    COLOUR/TYPE: papel washi, tinta sumi, bermellón de timbre; Zen Kaku Gothic New
    LAYOUT: barra superior con selector de semana, columna de preguntas, resultados y buscador al final */
-:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#16130f);--paper:light-dark(#fffdf8,#201c17);--ink:light-dark(#1d1b18,#efe9df);--mut:light-dark(#6d675e,#a79f93);--line:light-dark(#e3ddd0,#3a332b);--red:light-dark(#c8102e,#ff5a5f);--redbg:light-dark(#fdecee,#3a1a1d);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e9f6ef,#16301f)}
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#16130f);--paper:light-dark(#fffcf5,#201c17);--ink:light-dark(#1d1b18,#efe9df);--mut:light-dark(#6d675e,#a79f93);--line:light-dark(#e3ddd0,#3a332b);--red:light-dark(#c8102e,#ff5a5f);--redbg:light-dark(#fdecee,#3a1a1d);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e9f6ef,#16301f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
@@ -25,14 +25,20 @@ td.rr{color:var(--red)}
 .trom{display:block;font-size:15px;font-weight:700;color:var(--mut);margin-top:6px;letter-spacing:.02em}
 .chip.mis{background:var(--red);color:#fff;border-color:var(--red);text-decoration:none;display:inline-flex;align-items:center}
 td .say{display:inline-grid;place-items:center;padding:0;flex:none;width:30px;height:30px;margin:0 6px 4px 0;border:1px solid var(--line);border-radius:50%;background:var(--paper);font-size:13px;cursor:pointer;vertical-align:middle}
-/* navidad 2026 */
-:root{--bg:light-dark(#fbf3e4,#0f2018);--paper:light-dark(#fffdf8,#1a3125);--ink:light-dark(#1d1b18,#f3ede1);--mut:light-dark(#4f5a50,#b3bfb2);--line:light-dark(#dccfb6,#35503f);--red:light-dark(#b3122e,#ff6b7d);--redbg:light-dark(#fbe7ea,#3a1a20)}
-.top{border-bottom:3px solid #1d6b45!important}
-.hero h1,.hero .kj{color:light-dark(#b3122e,#ff8a99)}
-.cta{background:#1d6b45!important;color:#fff!important}.cta.no{background:#b3122e!important}
-.gn{background:#1d6b45!important}
-body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#d4a72c;background:linear-gradient(90deg,#b3122e,#1d6b45 50%,#b3122e);}
-.kanw{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}.kanbox .cell{width:150px;height:150px}.kanb{font:800 16px inherit;font-family:inherit;padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:#1d6b45;color:#fff;cursor:pointer}.cell .sw{stroke:transparent}.cell .nw{fill:transparent}
+/* paleta Japón 2027: washi, índigo, sakura y bermellón */
+:root{--bg:light-dark(#f6f0e2,#121b24);--paper:light-dark(#fffcf5,#1b2733);--ink:light-dark(#1d1b18,#f3ede1);--mut:light-dark(#545e68,#b3bcc6);--line:light-dark(#dccfb6,#2f4352);--red:light-dark(#b84a62,#f0a6b5);--redbg:light-dark(#fbe7ea,#3a1a20)}
+.top{border-bottom:3px solid #264653!important}
+.hero h1,.hero .kj{color:light-dark(#b84a62,#f0a6b5)}
+.cta{background:#264653!important;color:#fff!important}.cta.no{background:#b84a62!important}
+.gn{background:#264653!important}
+body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#264653;background:linear-gradient(90deg,#b84a62,#264653 50%,#b84a62);}
+.kanw{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}.kanbox .cell{width:150px;height:150px}.kanb{font:800 16px inherit;font-family:inherit;padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:#264653;color:#fff;cursor:pointer}.cell .sw{stroke:transparent}.cell .nw{fill:transparent}
+
+/* japón 2027 */
+h1,.hero h1,.hero .kj{color:light-dark(#264653,#9cc3d8)!important}
+.chev,.go{color:light-dark(#b84a62,#f0a6b5)!important}
+body::before{content:""!important;height:6px!important;line-height:0!important;letter-spacing:0!important;background:linear-gradient(90deg,#264653 0 72%,#f4c2c9 72% 100%)!important}
+.cell .sr{stroke:light-dark(#d9411e,#ff7a5c)!important}.cell .nr{fill:light-dark(#d9411e,#ff7a5c)!important}
 </style></head><body>
 
 <style>
