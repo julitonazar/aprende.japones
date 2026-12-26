@@ -141,6 +141,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
   <nav class="tabs" id="vtabs" aria-label="Parte de la lección"><button data-v="voc">📖 Vocabulario</button><button data-v="gram">✏️ Gramática</button><button data-v="dlg">💬 Diálogo</button><button data-v="dict">🎧 Dictado</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
   <main id="main"></main>
 </div>
+<script src="../prog.js"></script>
 <script>
 /* nivel N3 */
 const LV="N3",KWS="37 a 71";
@@ -936,7 +937,7 @@ function examHome(){
   TTS.pick();
 }
 function startExam(v){if(store.get("sim",false))return startSim(v);Q={l:"x",v,qs:examQs(v).map(q=>({...q,ord:shuf(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ok:0,miss:[],sec:{}};$("main").innerHTML=`<div class="hero"><p class="num">${LV} · Versión ${v}</p><h1>📝 Examen tipo JLPT ${LV}<small class="trom">mogi shiken</small></h1></div><div id="quiz"></div>`;drawQ();window.scrollTo({top:0})}
-function examDone(){
+function examDone(){if(window.AJ)AJ.act();
   const S={};Q.qs.forEach(q=>{S[q.sec]=S[q.sec]||{n:0,ok:0};S[q.sec].n++;if(q.got)S[q.sec].ok++});
   const N=Q.qs.length,p=Math.round(Q.ok/N*100),pass=p>=60&&Object.values(S).every(x=>x.ok/x.n>=.4);
   const res=store.get(LV==="N5"?"exam":"exam"+LV,{});if(res[Q.v]==null||p>res[Q.v]){res[Q.v]=p;store.set(LV==="N5"?"exam":"exam"+LV,res)}
@@ -2060,7 +2061,7 @@ function render(){
   if(cur.v==="voc"||cur.v==="gram")markProg(cur.l,cur.v,1);
   if(cur.l==="r"){m.innerHTML=`<div class="hero"><h1>🌸 <span class="kj">ふくしゅう</span> · Repaso de todas las lecciones<small class="trom">fukushū</small></h1><p>Mezcla de preguntas de todas las lecciones: gramática y vocabulario. Cada vez salen otras.</p></div><div id="quiz"></div>`;startQuiz("r");return}
   const Ls=LN(cur.l);
-  let h=`<div class="hero"><p class="num">第${Ls.n}課 · だい${daiK(Ls.n)[0]}か · dai ${daiK(Ls.n)[1]} · Lección ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span><small class="trom">${esc(ro(Ls.jt))}</small></h1><p>${esc(Ls.intro)}</p>${progBar(Ls.n)}</div>`;
+  let h=`<div class="hero"><p class="num">第${Ls.n}課 · だい${daiK(Ls.n)[0]}か · dai ${daiK(Ls.n)[1]} · Lección ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span><small class="trom">${esc(ro(Ls.jt))}</small></h1><p>${esc(Ls.intro)}</p>${progBar(Ls.n)}<button class="ajt" data-aj="l:${Ls.n}"></button></div>`;
   if(cur.v==="voc"){
     let n=0;Ls.voc.forEach(g=>n+=g[1].length);
     h+=warmup(Ls.n)+`<p class="cnt">${n} palabras. Toca una tarjeta para ver su significado y 🔊 para oírla.</p>${NOVOICE}<button class="kt" id="showAll" aria-pressed="false">Mostrar todos los significados</button>`;
@@ -2131,7 +2132,7 @@ function answer(k){
 }
 function done(){
   if(Q.l==="x"){examDone();return}
-  if(typeof Q.l==="number")markProg(Q.l,"quiz",Math.round(Q.ok/Q.qs.length*100));
+  if(typeof Q.l==="number")markProg(Q.l,"quiz",Math.round(Q.ok/Q.qs.length*100));if(window.AJ){if(typeof Q.l==="number")AJ.quiz("l:"+Q.l,Q.ok,Q.qs.length);else AJ.act()}
   const N=Q.qs.length,p=Math.round(Q.ok/N*100),best=store.get("best"+Q.l,0);
   if(p>best)store.set("best"+Q.l,p);
   const msg=p===100?"かんぺき！ Perfecto.":p>=80?"すごい！ Muy bien.":p>=50?"いいね！ Vas bien.":"がんばって！ Una vuelta más.";

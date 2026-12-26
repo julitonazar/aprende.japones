@@ -1868,6 +1868,7 @@ function strokeCell(ch,k,final){
   return s+"</svg>";
 }
 function strokes(ch){const n=STROKES[ch]?STROKES[ch].p.length:0;let s="";for(let k=1;k<=n;k++)s+=strokeCell(ch,k);return s+strokeCell(ch,0,true)}
+try{window.STROKES=STROKES}catch(e){}
 /* animación del orden de trazos: anteriores en gris, el nuevo en rojo y numerado */
 function kAnimSvg(d){let s='<svg viewBox="0 0 109 109" class="cell anim" aria-hidden="true"><rect x=".5" y=".5" width="108" height="108" class="cb"/><line x1="54.5" y1="0" x2="54.5" y2="109" class="cg"/><line x1="0" y1="54.5" x2="109" y2="54.5" class="cg"/>';
  d.p.forEach(p=>s+=`<path d="${p}" class="sw"/>`);d.n.forEach((n,i)=>s+=`<text x="${n[0]}" y="${n[1]}" class="nw">${i+1}</text>`);return s+'</svg>'}
@@ -2224,7 +2225,7 @@ function renderMat(k){
       <p class="mn"><b>ずの みかた：</b>1つの はこに 1かく ずつ たします。<b style="color:var(--red)">あかい</b> せんが いま かく せん、ばんごうは かきはじめ。さいごの はこが かんせい です。</p>`
    :`<h3 class="mh">Resumen de la semana</h3><div class="scroll"><table class="mt"><thead><tr><th>Kanji</th><th>Significado</th><th>Solo</th><th>Acompañado</th><th>Trazos</th></tr></thead><tbody>${M.cards.map(c=>`<tr><td class="k big">${c.ch}</td><td>${c.mean}</td><td>${c.solo[0]}<b class="ro"> ${c.solo[1]}</b></td><td>${c.acomp[0]}<b class="ro"> ${c.acomp[1]}</b></td><td>${nS(c)}</td></tr>`).join("")}</tbody></table></div>
       <p class="mn"><b>Cómo leer los diagramas:</b> cada cuadro suma un trazo. El trazo <b style="color:var(--red)">rojo</b> es el que toca dibujar en ese paso y el número indica dónde empieza. El último cuadro muestra el kanji terminado.</p>`;
-  h+=radTable(M,!!J);
+  h+=radTable(M,!!J);h+=`<p><button class="ajt" data-aj="k:${k}"></button></p>`;
   let kc="";M.cards.forEach((c,i)=>{const j=J&&J.c[i];
     kc+=j?`<article class="kc" id="k-${c.ch}"><h2>${i+1}. <span class="kj">${c.ch}</span> ・ ${F(j.mean)}</h2><div class="mn">${nS(c)}かく</div>
     <div class="card"><div class="bigk">${c.ch}</div><div class="info">
@@ -2329,4 +2330,5 @@ if("speechSynthesis" in window){JV.best();try{speechSynthesis.addEventListener("
 const KTTS={say(t){JV.say(t,.85)}};
 document.addEventListener("click",e=>{const b=e.target.closest("button.say");if(b){e.preventDefault();KTTS.say(b.dataset.say)}});
 </script>
+<script src="../prog.js"></script><script src="../kwrite.js" defer></script>
 </body></html>
