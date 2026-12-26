@@ -72,9 +72,18 @@ h1,.hero h1,.hero .kj{color:light-dark(#264653,#9cc3d8)!important}
 .chev,.go{color:light-dark(#b84a62,#f0a6b5)!important}
 body::before{content:""!important;height:6px!important;line-height:0!important;letter-spacing:0!important;background:linear-gradient(90deg,#264653 0 72%,#f4c2c9 72% 100%)!important}
 .cell .sr{stroke:light-dark(#d9411e,#ff7a5c)!important}.cell .nr{fill:light-dark(#d9411e,#ff7a5c)!important}
+
+/* portada: presentación y pétalos */
+.petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.wrap{position:relative;z-index:1}
+.petalos i{position:absolute;top:-6vh;width:calc(14px*var(--s));height:calc(10px*var(--s));background:radial-gradient(circle at 30% 30%,#fde4ea,#f4b6c6 70%);border-radius:80% 0 80% 0;opacity:.75;animation:caer linear infinite}
+@keyframes caer{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(4vw,28vh) rotate(90deg)}50%{transform:translate(-3vw,56vh) rotate(180deg)}75%{transform:translate(5vw,84vh) rotate(270deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petalos{display:none}}
+.hola{margin:4px 0 18px}.hola .sub{font-size:18px;line-height:1.6}.gbr{font:800 24px "M PLUS Rounded 1c",sans-serif;color:#264653;margin:6px 0 0}.gbr small{display:block;font:600 14px "Zen Maru Gothic",sans-serif;color:#b84a62;margin-top:2px}.gbr rt{font-size:11px}
 </style></head><body><div class="wrap">
 <h1>日本語 ⚡ Aprende japonés con Julito<small class="trom">nihongo · japonés</small></h1>
-<p class="sub">Canciones línea por línea y estudio para el JLPT por nivel: vocabulario, gramática y kanji. Todo con quizzes, para estudiar juntos.</p>
+<div class="petalos" aria-hidden="true"><i style="left:4%;animation-delay:0s;animation-duration:13s;--s:1"></i><i style="left:14%;animation-delay:5s;animation-duration:16s;--s:0.8"></i><i style="left:24%;animation-delay:2s;animation-duration:12s;--s:1.1"></i><i style="left:36%;animation-delay:8s;animation-duration:17s;--s:0.7"></i><i style="left:47%;animation-delay:1s;animation-duration:14s;--s:0.9"></i><i style="left:58%;animation-delay:6s;animation-duration:15s;--s:1.2"></i><i style="left:68%;animation-delay:3s;animation-duration:13s;--s:0.8"></i><i style="left:79%;animation-delay:9s;animation-duration:18s;--s:1"></i><i style="left:88%;animation-delay:4s;animation-duration:14s;--s:0.9"></i><i style="left:95%;animation-delay:11s;animation-duration:16s;--s:0.7"></i></div>
+<section class="hola"><p class="sub">Hola, mi nombre es Julio Nazar y hice esta guía para que todos puedan acceder a cualquier tipo de conocimiento en japonés, desde lo más básico hasta lo más avanzado.</p>
+<p class="gbr"><span lang="ja"><ruby>一<rt>いっ</rt></ruby><ruby>緒<rt>しょ</rt></ruby>に<ruby>頑<rt>がん</rt></ruby><ruby>張<rt>ば</rt></ruby>ろう</span> <small>isshoni ganbarō · esforcémonos juntos 🌸</small></p></section>
 
 <details class="menu" data-k="jlpt"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">📘 Estudio JLPT<small>N5 · N4 · N3 · N2 · N1</small></span><i class="chev" aria-hidden="true">›</i></summary>
 <div class="panel">
@@ -97,7 +106,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 </a>
 <a class="song" href="n5/#examen">
  <span class="ico">📝</span>
- <span><h2>Examen tipo JLPT N5</h2><p>もぎしけん · mogi shiken · 10 versiones · vocabulario, gramática y lectura, y comprensión auditiva</p></span>
+ <span><h2>Examen tipo JLPT N5</h2><p>もぎしけん · mogi shiken · 50 versiones, con modo simulacro · vocabulario, gramática y lectura, y comprensión auditiva</p></span>
  <span class="go">›</span>
 </a>
 </div></details>
@@ -120,7 +129,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 </a>
 <a class="song" href="n4/#examen">
  <span class="ico">📝</span>
- <span><h2>Examen tipo JLPT N4</h2><p>もぎしけん · mogi shiken · 10 versiones · lecciones 26 a 50 y kanji de las semanas 19 a 36</p></span>
+ <span><h2>Examen tipo JLPT N4</h2><p>もぎしけん · mogi shiken · 50 versiones, con modo simulacro · lecciones 26 a 50 y kanji de las semanas 19 a 36</p></span>
  <span class="go">›</span>
 </a>
 </div></details>
@@ -143,7 +152,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 </a>
 <a class="song" href="n3/#examen">
  <span class="ico">📝</span>
- <span><h2>Examen tipo JLPT N3</h2><p>もぎしけん · mogi shiken · 10 versiones · lecciones 51 a 74 y kanji de las semanas 37 a 71</p></span>
+ <span><h2>Examen tipo JLPT N3</h2><p>もぎしけん · mogi shiken · 50 versiones, con modo simulacro · lecciones 51 a 74 y kanji de las semanas 37 a 71</p></span>
  <span class="go">›</span>
 </a>
 
@@ -167,7 +176,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 </a>
 <a class="song" href="n2/#examen">
  <span class="ico">📝</span>
- <span><h2>Examen tipo JLPT N2</h2><p>もぎしけん · mogi shiken · 10 versiones · lecciones 75 a 99 y kanji de las semanas 72 a 107</p></span>
+ <span><h2>Examen tipo JLPT N2</h2><p>もぎしけん · mogi shiken · 50 versiones, con modo simulacro · lecciones 75 a 99 y kanji de las semanas 72 a 107</p></span>
  <span class="go">›</span>
 </a>
 </div></details>
@@ -190,7 +199,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 </a>
 <a class="song" href="n1/#examen">
  <span class="ico">📝</span>
- <span><h2>Examen tipo JLPT N1</h2><p>もぎしけん · mogi shiken · 10 versiones · lecciones 100 a 124 y kanji de las semanas 108 a 230</p></span>
+ <span><h2>Examen tipo JLPT N1</h2><p>もぎしけん · mogi shiken · 50 versiones, con modo simulacro · lecciones 100 a 124 y kanji de las semanas 108 a 230</p></span>
  <span class="go">›</span>
 </a>
 </div></details>
