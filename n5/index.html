@@ -1162,7 +1162,7 @@ function simPick(k){const q=Q.qs[Q.i];q.ans=k;q.got=q.ord[k].ok;if(q.got)Q.ok++;
  Q.i++;simDraw()}
 function simNextSec(){clearInterval(SIMT);const sec=Q.secs[Q.si];Q.qs.forEach(q=>{if(q.sec===sec&&q.ans==null){q.ans=-1;q.got=false;q.skip=1;Q.miss.push(q);DECK.add("q:"+(q.vk?q.o[0]:q.s+"|"+(q.j||"")),{f:q.s+(q.j?" "+q.j:""),b:q.o[0]+(q.jo?" ("+ro(q.o[0])+")":"")+" · "+q.e,src:"Examen "+LV+" versión "+Q.v,say:q.say||""},false)}});Q.si++;simSec()}
 function simEnd(){clearInterval(SIMT);examDone();
- const W={};Q.miss.forEach(q=>{const t=q.read?"Lectura de un diálogo":q.say?"Comprensión auditiva":q.s.replace(/[“"].*$/,"").replace(/:.*$/,"").trim();if(/^¿/.test(t)&&!/\?$/.test(t))t+="?";W[t]=(W[t]||0)+1});
+ const W={};Q.miss.forEach(q=>{let t=q.read?"Lectura de un diálogo":q.say?"Comprensión auditiva":q.s.replace(/[“"].*$/,"").replace(/:.*$/,"").trim();if(/^¿/.test(t)&&!/\?$/.test(t))t+="?";W[t]=(W[t]||0)+1});
  const top=Object.entries(W).sort((a,b)=>b[1]-a[1]).slice(0,3),sk=Q.qs.filter(q=>q.skip).length;
  const box=document.createElement("div");box.className="qc";box.innerHTML=`<h2 class="mh">⏱️ Dónde fallaste más</h2>${top.length?`<ol>${top.map(([t,n])=>`<li>${esc(t)}: ${n} ${n===1?"error":"errores"}</li>`).join("")}</ol>`:"<p>¡Sin errores!</p>"}${sk?`<p>Se te acabó el tiempo en ${sk} ${sk===1?"pregunta":"preguntas"}.</p>`:""}<p class="cnt">Tus errores ya están en las tarjetas de repaso.</p>`;
  const res=$("quiz").querySelector(".secs");if(res)res.after(box);if(window.AJ)AJ.act()}
