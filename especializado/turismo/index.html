@@ -216,4 +216,4 @@ function quiz(t){const box=$('q-'+t),pool=D.V.filter(v=>v.tema===t);const Q=shuf
  const dr=()=>{if(i>=Q.length){if(window.AJ)AJ.quiz('a:turismo/'+t,p,Q.length);box.innerHTML=`<p class="qs">${p} de ${Q.length}</p><button class="cta qgo" data-t="${t}">Otra vez</button>`;return}const q=Q[i];
   box.innerHTML=`<p class="mn">Pregunta ${i+1} de ${Q.length} · ¿qué significa?</p><p class="qs" lang="ja">${q.v.rb}</p><p class="r">${q.v.ro}</p><div class="ops">${q.o.map((o,k)=>`<button class="op" data-k="${k}">${o}</button>`).join('')}</div>`;
   box.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;box.querySelectorAll('.op').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok')});if(k===q.a)p++;else{b.classList.add('no');if(window.AJ)AJ.miss({id:'w:'+q.v.t,f:'¿Qué significa? '+q.v.t,b:q.v.m+' · '+q.v.r+' ('+q.v.ro+')',say:q.v.r,src:document.title.split(' · ')[0]})}setTimeout(()=>{i++;dr()},k===q.a?700:1500)})};dr()}
-</script></body></html>
+</script><script src="../../site.js" defer></script></body></html>

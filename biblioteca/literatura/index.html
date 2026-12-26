@@ -203,4 +203,4 @@ function vista(v){$('v-gen').hidden=v!=='gen';$('v-aut').hidden=v!=='aut';docume
 try{const v=localStorage.getItem('litVista');if(v==='aut')vista('aut')}catch(e){}
 function hash(){const h=decodeURIComponent(location.hash.slice(1));if(h==='autores'){vista('aut');return}const el=h&&$(h);if(el&&el.tagName==='DETAILS'){if(h.startsWith('a-'))vista('aut');else vista('gen');el.open=true;el.scrollIntoView&&el.scrollIntoView()}}hash();addEventListener('hashchange',hash);
 document.addEventListener('click',e=>{const b=e.target.closest('.vb');if(b)vista(b.dataset.v)});
-</script></body></html>
+</script><script src="../../site.js" defer></script></body></html>

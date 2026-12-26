@@ -207,4 +207,4 @@ $('lin').addEventListener('click',async e=>{const id=e.target.id,msg=t=>{const m
 document.addEventListener('keydown',e=>{if(e.target.id==='lEdit'&&e.key==='Enter')$('lUpd').click()});
 (async()=>{const m=location.hash.match(/^#d=(.+)$/);if(m){try{const a=await unpack(m[1]);if(Array.isArray(a)&&a.length){if(!LINES.length){LINES=a;saveL()}else LINES=a}}catch(e){}}drawL()})();
 
-</script></body></html>
+</script><script src="../site.js" defer></script></body></html>

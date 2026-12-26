@@ -147,4 +147,4 @@ async function ej(i){const s=Math.floor(i/500);try{if(!EXC[s])EXC[s]=await (awai
  $('x'+i).innerHTML=`<div class="dex"><div class="j" lang="ja">${rb(x[0])} <button class="say" data-say="${E(x[0].replace(/\{[^}]*\}/g,''))}" aria-label="Escuchar ejemplo">🔊</button></div>${x[2]?`<div class="r">${E(x[2])}</div>`:''}<div>${E(x[1])}</div></div>`}catch(e){$('x'+i).textContent='No se pudo cargar el ejemplo.'}}
 let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,150)});$('mas').onclick=more;
 document.addEventListener('click',e=>{const s=e.target.closest('.say');if(s){say(s.dataset.say);return}const b=e.target.closest('.exb');if(b){b.remove();ej(+b.dataset.i)}});
-</script></body></html>
+</script><script src="../site.js" defer></script></body></html>

@@ -173,4 +173,4 @@ function quiz(t){const box=$('q-'+t),qs=Q[t];let p=0,n=0;box.innerHTML=qs.map((q
  box.querySelectorAll('.qc').forEach(c=>c.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const q=qs[+c.dataset.i],k=+b.dataset.k;c.querySelectorAll('.op').forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('ok')});if(k===q[2])p++;else b.classList.add('no');n++;if(n===qs.length){$('s-'+t).textContent=p+' de '+qs.length;if(window.AJ)AJ.quiz('r:n5/'+t,p,qs.length)}}))}
 document.addEventListener('click',e=>{const s=e.target.closest('.say');if(s){say(s.dataset.say);return}const m=e.target.closest('.dmb');if(m){setDM(m.dataset.dm);return}
  const q=e.target.closest('.qgo');if(q){quiz(q.dataset.t);return}const pk=e.target.closest('.dm-kanji .ex .bt');if(pk)pk.closest('li').classList.toggle('peek')});
-</script></body></html>
+</script><script src="../../../site.js" defer></script></body></html>

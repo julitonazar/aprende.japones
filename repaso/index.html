@@ -202,4 +202,4 @@ function grade(it,g){if(it.j){const J=jc(),x=J[it.j],now=Date.now();x.seen=(x.se
 function done(){$('app').innerHTML=`<section class="box"><h2>🎉 Sesión terminada</h2><p>Repasaste ${RUN.ok} tarjetas.</p><div class="next"><button class="cta" id="bk">Volver</button></div></section>`;$('bk').onclick=home}
 document.addEventListener('click',e=>{const s=e.target.closest('.say');if(s)say(s.dataset.say)});
 fetch('../diccionario/d/idx.json').then(r=>r.json()).then(d=>{I=d;d.forEach((e,i)=>IX[e[0]+'|'+e[1]]=i);G=groups();home()}).catch(()=>{$('app').innerHTML='<p>No se pudo cargar el vocabulario. Revisa la conexión y recarga la página.</p>'});
-</script></body></html>
+</script><script src="../site.js" defer></script></body></html>

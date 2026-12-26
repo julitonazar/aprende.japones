@@ -434,4 +434,4 @@ function shareHome(out){const url=new URL(document.querySelector('link[rel=home]
  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>msg("¡Enlace del menú copiado! Pégalo en WhatsApp: "+url)).catch(()=>msg('Copia este enlace: <input readonly style="width:100%" value="'+url+'">'))}
 document.getElementById("shHome")?.addEventListener("click",()=>shareHome(document.getElementById("shOut2")));
 </script>
-</div></body></html>
+</div><script src="../site.js" defer></script></body></html>
