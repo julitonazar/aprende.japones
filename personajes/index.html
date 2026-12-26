@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="home" href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personajes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: menú de estudio entre amigos, eléctrico y simple
+   IDEA: un tocadiscos de tarjetas: cada canción es una tarjeta grande que abre su página
+   PICTURE: las tarjetas de canción con su título en japonés
+   COLOUR: amarillo eléctrico, tinta casi negra, rojo de acento; noche azul profundo
+   TYPE: M PLUS Rounded 1c para títulos, Zen Maru Gothic para texto; LAYOUT: una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffd60a,#101426);--card:light-dark(#fffdf3,#1b2140);--ink:light-dark(#1a1a1a,#f4f1e6);--mute:light-dark(#5b5646,#a9adc4);--red:light-dark(#d7263d,#ff5a6e);--line:light-dark(#1a1a1a,#3a4270)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Zen Maru Gothic",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,14px) 60px}
+h1{font:800 clamp(34px,8vw,52px)/1.05 "M PLUS Rounded 1c",sans-serif;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 24px}
+.song{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 6px 0 var(--line);color:inherit;text-decoration:none}
+.song:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.ico{width:56px;height:56px;border-radius:14px;background:var(--ink);color:#ffd60a;display:grid;place-items:center;font-size:30px}
+.song h2{font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;margin:0}
+.song p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.go{font-size:28px;font-weight:800;color:var(--red)}
+.soon{opacity:.55;box-shadow:none;pointer-events:none}
+.sec{font:800 15px/1.2 "M PLUS Rounded 1c",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:26px 0 10px}
+.new{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.lvl{font:500 15px/1.2 "Zen Maru Gothic",sans-serif;color:var(--mute);margin:18px 0 10px;display:flex;gap:10px;align-items:center}
+.lvl b{font:800 18px/1 "M PLUS Rounded 1c",sans-serif;background:var(--ink);color:var(--card);border-radius:10px;padding:6px 10px}
+.trom{display:block;font:700 16px/1.3 "Zen Maru Gothic",sans-serif;color:var(--mute);margin-top:6px}
+.av{font-size:14px;color:var(--ink);margin-top:4px}.pb{display:inline-block;vertical-align:middle;width:90px;height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-left:6px}.pb i{display:block;height:100%;background:var(--red)}
+.snd{margin:26px 0 0;padding:14px;border:2px dashed var(--line);border-radius:16px;background:var(--card)}.snd button{font:800 17px "M PLUS Rounded 1c",sans-serif;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:var(--ink);color:var(--card);cursor:pointer}.snd p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* paleta Japón 2027: washi, índigo, sakura y bermellón */
+:root{--bg:light-dark(#f6f0e2,#121b24);--card:light-dark(#fffcf5,#1b2733);--ink:light-dark(#1a1a1a,#f6f1e4);--mute:light-dark(#545e68,#b3bcc6);--red:light-dark(#b84a62,#f0a6b5);--line:light-dark(#264653,#3b5466)}
+.ico{background:#264653!important;color:#f6d6db!important}
+.song{box-shadow:0 6px 0 var(--red)}.song:active{box-shadow:0 2px 0 var(--red)}
+.sec{color:light-dark(#264653,#f0a6b5)!important}.lvl b{background:#b84a62!important;color:#fff!important}
+h1{color:light-dark(#b84a62,#f0a6b5)}.snd button{background:#264653!important;color:#fff!important}
+body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#264653;background:linear-gradient(90deg,#b84a62,#264653 50%,#b84a62);}
+
+/* menú desplegable */
+details.menu{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:0 0 16px;box-shadow:0 6px 0 var(--red)}
+details.menu>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;-webkit-tap-highlight-color:transparent;min-height:64px}
+details>summary::-webkit-details-marker{display:none}
+.burger{width:44px;height:44px;flex:none;border-radius:12px;background:#264653;color:#f6d6db;display:grid;place-items:center;font-size:24px}
+.mt{flex:1}.mt small{display:block;font:500 15px/1.3 "Zen Maru Gothic",sans-serif;color:var(--mute);margin-top:2px}
+.chev{font-style:normal;font-size:28px;font-weight:800;color:var(--red);transition:transform .2s}
+details[open]>summary .chev{transform:rotate(90deg)}
+details.menu>.panel{padding:4px 14px 14px}
+details.nivel,div.nivel{border:2px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}
+details.nivel>summary,.sumx{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font:500 16px/1.2 "Zen Maru Gothic",sans-serif;color:var(--mute);min-height:56px}
+details.nivel>summary b,.sumx b{font:800 20px/1 "M PLUS Rounded 1c",sans-serif;background:#b84a62;color:#fff;border-radius:10px;padding:8px 12px}
+details.nivel>summary span{flex:1}
+details.nivel>.panel{padding:0 10px 4px}
+.soonlv{opacity:.55}.soonlv .sumx{cursor:default}.soonlv .sumx b{background:var(--mute)}
+details.nivel .song{margin-bottom:10px}
+details.anio{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
+details.anio>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;color:var(--mute);min-height:50px}
+details.anio>summary b{font:800 20px/1 "M PLUS Rounded 1c",sans-serif;color:var(--red)}details.anio>summary span{flex:1}
+details.anio>.panel{padding:0 8px 6px}
+details.rel{border-top:1px dashed var(--line)}details.rel>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 6px;cursor:pointer;flex-wrap:wrap}
+details.rel .rt{font:800 17px/1.2 "M PLUS Rounded 1c",sans-serif;flex:1}details.rel small{color:var(--mute);font-size:14px}
+details.rel>.panel{padding:0 4px 8px}
+.song.sm{padding:10px 14px;margin-bottom:8px;box-shadow:0 3px 0 var(--red)}.song.sm h2{font-size:18px}.song.sm p{font-size:13px}.song.sm.soon{box-shadow:none}
+.rnote{font-size:14px;color:var(--mute);margin:4px 2px 8px}
+
+/* japón 2027 */
+h1,.hero h1,.hero .kj{color:light-dark(#264653,#9cc3d8)!important}
+.chev,.go{color:light-dark(#b84a62,#f0a6b5)!important}
+body::before{content:""!important;height:6px!important;line-height:0!important;letter-spacing:0!important;background:linear-gradient(90deg,#264653 0 72%,#f4c2c9 72% 100%)!important}
+.cell .sr{stroke:light-dark(#d9411e,#ff7a5c)!important}.cell .nr{fill:light-dark(#d9411e,#ff7a5c)!important}
+
+/* portada: presentación y pétalos */
+.petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.petalos i{position:absolute;top:-6vh;width:calc(14px*var(--s));height:calc(10px*var(--s));background:radial-gradient(circle at 30% 30%,#fde4ea,#f4b6c6 70%);border-radius:80% 0 80% 0;opacity:.75;animation:caer linear infinite}
+@keyframes caer{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(4vw,28vh) rotate(90deg)}50%{transform:translate(-3vw,56vh) rotate(180deg)}75%{transform:translate(5vw,84vh) rotate(270deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petalos{display:none}}
+.hola{margin:4px 0 18px}.hola .sub{font-size:18px;line-height:1.6}.gbr{font:800 24px "M PLUS Rounded 1c",sans-serif;color:#264653;margin:6px 0 0}.gbr small{display:block;font:600 14px "Zen Maru Gothic",sans-serif;color:#b84a62;margin-top:2px}.gbr rt{font-size:11px}
+
+.back{display:inline-block;margin:0 0 14px;font:800 16px "M PLUS Rounded 1c",sans-serif;color:var(--red);text-decoration:none}
+.yt{display:inline-flex;gap:8px;align-items:center;background:#b84a62;color:#fff;border-radius:12px;padding:10px 16px;font:800 17px "M PLUS Rounded 1c",sans-serif;text-decoration:none;margin:6px 0 4px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.box h2{font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px}
+.mn{color:var(--mute);font-size:15px;margin:4px 0 10px}
+table.voc{width:100%;border-collapse:collapse;font-size:16px}table.voc td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.jw{font:700 20px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}ruby rt{font-size:.5em;color:var(--mute)}
+.r{color:var(--mute);font-size:14px}
+.say{border:0;background:none;font-size:18px;cursor:pointer;padding:2px}
+.kgrid{display:flex;flex-wrap:wrap;gap:8px}
+.kbtn{font:800 26px "M PLUS Rounded 1c",sans-serif;width:54px;height:54px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.kbtn[aria-pressed=true]{background:#b84a62;color:#fff;border-color:#b84a62}
+.kf{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
+.kf h3{font:800 26px "M PLUS Rounded 1c",sans-serif;margin:0}.kf h3 .kj{color:var(--red);font-size:46px;vertical-align:middle;margin-right:8px}
+.kf .ws div{margin:4px 0}
+.strokes{display:flex;flex-wrap:wrap;gap:6px}.strokes .cell{width:62px;height:62px}
+.cell .cb{fill:var(--card);stroke:var(--mute);stroke-width:1}.cell .cg{stroke:var(--line);stroke-dasharray:3 3;opacity:.6}
+.cell path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4}
+.cell .sd{stroke:light-dark(#aaa49b,#6f6a63)}.cell .sr{stroke:var(--red)}.cell .sf{stroke:var(--ink);stroke-width:4.5}
+.cell text{font:700 9px system-ui,sans-serif}.cell .nd{fill:light-dark(#8f897f,#8a847a)}.cell .nr{fill:var(--red)}
+.kanw{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}.kanbox .cell{width:150px;height:150px}
+.kanb{font:800 16px "M PLUS Rounded 1c",sans-serif;padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:#264653;color:#fff;cursor:pointer}
+.cell .sw{stroke:transparent}.cell .nw{fill:transparent}
+.qz .ops{display:grid;gap:8px;margin-top:10px}.qz .op{font:700 17px "Zen Maru Gothic",sans-serif;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.op.ok{background:#264653;color:#fff}.op.no{background:#b84a62;color:#fff}.qs{font:800 22px "M PLUS Rounded 1c",sans-serif}
+textarea,#lEdit{width:100%;font:500 18px "M PLUS Rounded 1c",sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:10px}.kt{font:800 16px "M PLUS Rounded 1c",sans-serif;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}.kt:disabled{opacity:.35}
+.lj{font:700 26px/2.3 "M PLUS Rounded 1c",sans-serif;margin:12px 0 0}.lj rt{font-size:.45em;color:var(--mute)}.lk{font:inherit;color:var(--red);background:none;border:0;border-bottom:2px dotted var(--red);padding:0;cursor:pointer}
+.lro{margin:0 0 6px}.lbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.led{margin-top:14px}.led summary{cursor:pointer;font-weight:700;color:var(--mute)}
+.cta{font:800 17px "M PLUS Rounded 1c",sans-serif;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:#264653;color:#fff;cursor:pointer;margin-top:10px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;text-align:center}.stats b{display:block;font:800 28px "M PLUS Rounded 1c",sans-serif}.stats span{font-size:13px;opacity:.8}
+label{display:block;font-weight:700;margin:10px 0}label select,label input{display:block;width:100%;box-sizing:border-box;font:600 17px "Zen Maru Gothic",sans-serif;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;margin-top:4px}
+.fc{text-align:center}.fc .big{font:800 24px "Zen Maru Gothic",sans-serif}.dk{font:800 34px "M PLUS Rounded 1c",sans-serif}.dk.xl{font-size:64px;line-height:1.3}.dr{font:700 20px "M PLUS Rounded 1c",sans-serif}.dro{opacity:.75;font-size:16px}.des{font-size:19px}.dt{font-size:13px;opacity:.8}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.gb{padding:10px 4px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;font:700 15px "Zen Maru Gothic",sans-serif;cursor:pointer}.gb small{display:block;font-weight:500;opacity:.75}
+.g0{border-color:#d9411e}.g1{border-color:#c98a2b}.g2{border-color:#264653}.g3{border-color:#2a7a4b}.qq{font:700 20px "Zen Maru Gothic",sans-serif}.ans{font-size:18px}
+.prog{display:flex;gap:10px;align-items:center;font-size:14px;margin:6px 0}.prog .bar{flex:1}.bar{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:#264653}
+.pr{margin:10px 0}.prh{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+details.tema>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}details.tema>summary::-webkit-details-marker{display:none}details.tema>summary h2{flex:1;margin:0}.box h2 .trom{font-size:14px;font-weight:500}
+#codeBox{width:100%;box-sizing:border-box;min-height:90px;font:13px monospace;margin-top:8px}.exb{display:flex;gap:8px;flex-wrap:wrap}
+
+.pj{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-bottom:14px;box-shadow:0 6px 0 var(--line);overflow:hidden}
+.pj>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px}
+.pj>summary::-webkit-details-marker{display:none}
+.kn{font:800 26px/1.1 "M PLUS Rounded 1c",sans-serif}
+.pj h2{font:800 20px/1.2 "M PLUS Rounded 1c",sans-serif;margin:0}
+.pj .rs{margin:2px 0 0;color:var(--mute);font-size:15px}
+.pj .chev{font-style:normal;font-size:26px;font-weight:800;color:var(--red);transition:transform .2s}
+.pj[open] .chev{transform:rotate(90deg)}
+.pj .bd{padding:0 18px 16px;border-top:1px dashed var(--line)}
+.pj dt{font-weight:700;margin-top:12px}.pj dd{margin:2px 0 0}
+.pj ul{margin:4px 0 0;padding-left:20px}
+.bk{display:inline-block;margin:0 0 18px;color:inherit}
+</style></head><body><main class="wrap">
+<a class="bk" href="../">‹ Inicio</a>
+<h1>Personajes</h1>
+<p class="sub">Los mismos amigos aparecen en todos los ejemplos, diálogos y lecturas del sitio. Su historia va en tres etapas: la universidad en Santiago, los intercambios y primeros trabajos, y el trabajo en Japón.</p>
+<details class="pj" id="matiasu"><summary><span class="kn" lang="ja">マティアス</span><span><h2>Matías (Matías Rojas)</h2><p class="rs">Matiasu</p></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="bd"><p>Chileno de Santiago. Intercambio en Japón en la media; estudia economía en la Universidad de Chile; se va a estudiar a Japón y después entra a la empresa japonesa (filial de Santiago → casa matriz de Tokio → sucursal de Osaka).</p><dl>
+<dt>Qué hace</dt><dd>Estudiante de economía (Universidad de Chile; toma japonés); estudiante en Japón; luego empleado de la empresa (comercio Japón–Chile).</dd>
+<dt>Dónde vive</dt><dd>Santiago → residencia de estudiantes en Japón → vive solo en Tokio → Osaka tras el traslado.</dd>
+<dt>Le gusta</dt><dd><ul><li>Guitarra (canciones chilenas y japonesas)</li><li>Estudia japonés con canciones y noticias</li><li>Concurso de discursos en japonés</li><li>Maratón</li><li>Playa todos los veranos</li><li>Subió el Fuji con Ken</li><li>Tiende a decidir todo solo</li></ul></dd>
+<dt>Con quién</dt><dd><ul><li>Amigo de Coni, Ken, Diego (almuerzan juntos en la u), Benja y Javiera</li><li>Colega de Hana en la empresa</li><li>Ken lo entrevista para entrar a la empresa</li><li>Mamá en Chile</li></ul></dd></dl></div></details>
+<details class="pj" id="habiera"><summary><span class="kn" lang="ja">ハビエラ</span><span><h2>Javiera</h2><p class="rs">Habiera</p></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="bd"><p>Chilena, profesora joven de economía en la Universidad de Chile; hace un magíster en Tokio y después trabaja en la empresa, con Hana como jefa.</p><dl>
+<dt>Qué hace</dt><dd>Profesora de economía (Universidad de Chile) → magíster en Tokio sobre prevención de desastres → empleada de la empresa en Tokio, líder de proyecto.</dd>
+<dt>Dónde vive</dt><dd>Chile (departamento con vista al mar, ciudad no fijada) → Tokio desde el magíster.</dd>
+<dt>Le gusta</dt><dd><ul><li>Sabe japonés desde antes de ir a Japón</li><li>Tenis</li><li>Dibujar</li><li>Música clásica</li><li>Pelo largo</li><li>Vio nieve por primera vez en Japón</li><li>Le asustan los temblores</li></ul></dd>
+<dt>Con quién</dt><dd><ul><li>Conoce a Coni y a Ken en la universidad</li><li>Hana es su amiga y su jefa</li><li>Ken es su senpai de laboratorio en el magíster</li><li>Fran la trata de senpai</li><li>Amiga de Diego y de Paula</li><li>Mamá en Chile</li></ul></dd></dl></div></details>
+<details class="pj" id="benha"><summary><span class="kn" lang="ja">ベンハ</span><span><h2>Benja</h2><p class="rs">Benha</p></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="bd"><p>Chileno de Santiago; universitario que vive con su familia; trabaja en チリぼうえき, hace una pasantía en Osaka y luego trabaja en Tokio con Ken de senpai.</p><dl>
+<dt>Qué hace</dt><dd>Estudiante de la Universidad de Chile → チリぼうえき → pasantía en la sucursal de Osaka → casa matriz de la empresa en Tokio.</dd>
+<dt>Dónde vive</dt><dd>Con su familia en Santiago → Osaka (pasantía) → Tokio.</dd>
+<dt>Le gusta</dt><dd><ul><li>Fútbol (torneos, lesión)</li><li>Piano desde niño</li><li>Jazz</li><li>Malo para cantar</li><li>Videojuegos</li><li>Pieza desordenada</li><li>Come rápido</li><li>Cuenta los secretos</li></ul></dd>
+<dt>Con quién</dt><dd><ul><li>Familia de cuatro: papá médico, mamá profesora de colegio y una hermana menor (16 años)</li><li>Abuelo que le regaló su bicicleta</li><li>Comparte clases con Cata</li><li>Amigo de Diego, Ken, Coni, Paula y Matías</li><li>Ken es su senpai en la empresa</li><li>Fran está interesada en Benja; Benja no tiene polola</li></ul></dd></dl></div></details>
+<details class="pj" id="koni"><summary><span class="kn" lang="ja">コニ</span><span><h2>Coni</h2><p class="rs">Koni</p></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="bd"><p>Chilena de Santiago, 21 años, estudiante de la Universidad de Chile especializada en japonés; vive con sus papás; muy amiga de Hana; se casa con un compañero mayor de la universidad.</p><dl>
+<dt>Qué hace</dt><dd>Estudiante de la Universidad de Chile (japonés); medio tiempo en un café; después un trabajo nuevo (no fijado).</dd>
+<dt>Dónde vive</dt><dd>Con sus papás en Santiago → familia anfitriona en Japón (intercambio) → más adelante comparte departamento con Paula.</dd>
+<dt>Le gusta</dt><dd><ul><li>Cantar</li><li>Cocinar (cazuela)</li><li>Bailar</li><li>Su banda japonesa favorita</li><li>Pelo largo</li><li>Responsable y amable</li></ul></dd>
+<dt>Con quién</dt><dd><ul><li>Conoce a Ken y a Javiera el primer día de clases</li><li>Muy amiga de Hana</li><li>Amiga de Matías, Diego, Cata, Fran y Benja</li><li>Papá estricto</li><li>Se casa con un compañero mayor de la universidad (sin nombre); más adelante espera un bebé</li></ul></dd></dl></div></details>
+<details class="pj" id="kata"><summary><span class="kn" lang="ja">カタ</span><span><h2>Cata</h2><p class="rs">Kata</p></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="bd"><p>Chilena; estudia ingeniería en la Universidad de Chile, hace su intercambio en Kioto y después trabaja como ingeniera en la empresa en Tokio.</p><dl>
+<dt>Qué hace</dt><dd>Estudiante de ingeniería (Universidad de Chile), quiere hacer un posgrado → intercambio en Kioto → ingeniera en la empresa en Tokio.</dd>
+<dt>Dónde vive</dt><dd>Santiago (comparte departamento con Fran) → Kioto (intercambio) → Tokio (comparte casa con Diego).</dd>
+<dt>Le gusta</dt><dd><ul><li>Canta bien</li><li>Baila cueca</li><li>Sushi y tortas</li><li>Licencia de conducir (reprobó una vez)</li><li>Gimnasio al que no va</li><li>Deja todo para después</li></ul></dd>
+<dt>Con quién</dt><dd><ul><li>Muy cercana a Diego</li><li>Amiga de Paula, Coni y Fran</li><li>Colega de Hana</li><li>La mamá de Ken le hizo de guía en Kioto</li><li>Tiene un hermano</li><li>Mamá cariñosa</li><li>Abuela en Valparaíso</li></ul></dd></dl></div></details>
+<details class="pj" id="diego"><summary><span class="kn" lang="ja">ディエゴ</span><span><h2>Diego</h2><p class="rs">Diego</p></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="bd"><p>Chileno nacido en un pueblo minero del norte; estudia ingeniería en la Universidad de Chile; vive un tiempo en Valparaíso; intercambio en Tokio y después novato en la empresa con Hana de senpai.</p><dl>
+<dt>Qué hace</dt><dd>Estudiante de ingeniería (Universidad de Chile) → intercambio en Tokio → novato en la empresa en Tokio; da clases de japonés como pasatiempo.</dd>
+<dt>Dónde vive</dt><dd>Con su familia en Santiago → Valparaíso → Tokio (comparte casa con Cata).</dd>
+<dt>Le gusta</dt><dd><ul><li>Fútbol</li><li>Guitarra</li><li>Su perro Hachi</li><li>Voluntariado</li><li>Cocina en casa para ahorrar</li><li>Amable y divertido</li></ul></dd>
+<dt>Con quién</dt><dd><ul><li>Papá profesor que le enseñó guitarra</li><li>Hermano menor en la media</li><li>Abuela en el pueblo minero</li><li>Amigo de Matías, Benja, Coni, Javiera, Paula y Cata</li><li>Hana es su senpai y le presenta a su familia</li><li>Al final aparece casado y con un hijo pequeño (sin más datos)</li></ul></dd></dl></div></details>
+<details class="pj" id="paura"><summary><span class="kn" lang="ja">パウラ</span><span><h2>Paula</h2><p class="rs">Paura</p></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="bd"><p>Chilena; estudia astronomía en la Universidad de Chile, hace un intercambio en Tokio (vive con Hana), trabaja en チリぼうえき y después en la empresa en Tokio con Ken de jefe; al final vuelve a Chile.</p><dl>
+<dt>Qué hace</dt><dd>Estudiante de astronomía → intercambio en Tokio → チリぼうえき → empresa en Tokio (jefa de equipo) → vuelve a Chile.</dd>
+<dt>Dónde vive</dt><dd>Santiago → Tokio (con Hana durante el intercambio; después por trabajo) → Chile.</dd>
+<dt>Le gusta</dt><dd><ul><li>Correr cada mañana</li><li>Maratones</li><li>Trekking</li><li>Astronomía (ALMA)</li><li>Sueña con una casa en Japón</li></ul></dd>
+<dt>Con quién</dt><dd><ul><li>Ken es su jefe</li><li>Hana es su compañera de departamento</li><li>Papá, mamá estricta, abuela, un hermano</li><li>Amiga de Cata, Fran, Javiera, Coni, Benja y Diego</li></ul></dd></dl></div></details>
+<details class="pj" id="furan"><summary><span class="kn" lang="ja">フラン</span><span><h2>Fran (Francisca)</h2><p class="rs">Furan</p></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="bd"><p>Chilena de Valdivia; estudia en la Universidad de Chile, después en Japón (escuela de japonés en Osaka y universidad en Tokio); trabaja en チリぼうえき en Santiago.</p><dl>
+<dt>Qué hace</dt><dd>Estudiante de la Universidad de Chile; medio tiempo en un café → escuela de japonés en Osaka → universidad en Tokio (tesis sobre pérdida de alimentos) → empleada de チリぼうえき.</dd>
+<dt>Dónde vive</dt><dd>Santiago (comparte departamento con Cata y, más adelante, con Benja) → Osaka y Tokio en Japón.</dd>
+<dt>Le gusta</dt><dd><ul><li>El azul</li><li>Su perro (sale a caminar cada mañana)</li><li>Correr (primera maratón a los 30)</li><li>Olvidadiza</li></ul></dd>
+<dt>Con quién</dt><dd><ul><li>Familia en Valdivia</li><li>Javiera es su senpai</li><li>Amiga de Paula, Cata, Coni y Hana</li><li>Le gusta Benja</li></ul></dd></dl></div></details>
+<details class="pj" id="ken"><summary><span class="kn" lang="ja">ケン</span><span><h2>Ken</h2><p class="rs">Ken</p></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="bd"><p>Japonés de Kioto; hace un año de intercambio en la Universidad de Chile; después trabaja en la casa matriz de la empresa en Tokio (entrevista a Matías, senpai de Benja, jefe de Paula).</p><dl>
+<dt>Qué hace</dt><dd>Estudiante universitario (intercambio en Chile; luego senpai de laboratorio de Javiera en Tokio) → empleado de la empresa en Tokio. De estudiante, trabajos de medio tiempo.</dd>
+<dt>Dónde vive</dt><dd>Kioto (familia) → Santiago (intercambio) → Tokio.</dd>
+<dt>Le gusta</dt><dd><ul><li>Cocinar (aprendió con su mamá)</li><li>Cantar canciones japonesas</li><li>Empanadas</li><li>Alto</li></ul></dd>
+<dt>Con quién</dt><dd><ul><li>Mamá en Kioto</li><li>Hermana mayor</li><li>Un primo</li><li>Amigo de Coni, Javiera, Matías, Benja y Diego</li><li>Colega de Hana</li><li>Jefe de Paula</li><li>Se casa cuando ya trabaja en Japón</li></ul></dd></dl></div></details>
+<details class="pj" id="hana"><summary><span class="kn" lang="ja">ハナ</span><span><h2>Hana</h2><p class="rs">Hana</p></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="bd"><p>Japonesa de Kioto; trabaja en la casa matriz de la empresa en Tokio desde antes que el grupo; muy amiga de Coni; jefa de Javiera y senpai de Diego.</p><dl>
+<dt>Qué hace</dt><dd>Empleada de la empresa en Tokio; viaja a Santiago por trabajo. De estudiante, trabajos de medio tiempo (tienda, restaurante, biblioteca, hotel).</dd>
+<dt>Dónde vive</dt><dd>Tokio (con Paula durante el intercambio de Paula); familia en Kioto; temporadas en Santiago.</dd>
+<dt>Le gusta</dt><dd><ul><li>Su gato</li><li>Ceremonia del té</li><li>Le cuesta hablar en público</li><li>Quiere aprender español</li><li>Siempre preparada</li></ul></dd>
+<dt>Con quién</dt><dd><ul><li>Hija única</li><li>Mamá en Kioto (gran cocinera de sushi)</li><li>Abuelo con taller de washi en Gifu</li><li>Muy amiga de Coni</li><li>Amiga de Javiera, Fran y Cata</li><li>Colega de Matías y Cata; senpai de Diego; jefa de Javiera</li></ul></dd></dl></div></details>
+</main></body></html>
