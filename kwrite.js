@@ -28,7 +28,7 @@ function mount(host,ch,opt){opt=opt||{};const data=ST()[ch];if(!data){host.inner
  function at(e){const r=box.getBoundingClientRect();return[(e.clientX-r.left)/r.width*109,(e.clientY-r.top)/r.height*109]}
  function showHint(){hint.innerHTML='';if(k<P.length&&fails>=2){const s=pts(P[k])[0];hint.innerHTML=`<circle class="dot" cx="${s[0]}" cy="${s[1]}" r="3.2"/>`}}
  function flash(i){bad.innerHTML=`<path d="${P[i]}"/>`;setTimeout(()=>{bad.innerHTML=''},1100)}
- function judge(u){if(k>=P.length)return;if(len(u)<3&&u.length<3)return;const U=resample(u,24),X=pts(P[k]),R=X.slice().reverse(),df=md(U,X),dr=md(U,R),tol=Math.max(11,len(X)*0.35);
+ function judge(u){if(k>=P.length)return;if(len(u)<3&&u.length<3)return;const U=resample(u,24),X=pts(P[k]),R=X.slice().reverse(),df=md(U,X),dr=md(U,R),tol=Math.max(10,len(X)*0.22);
   if(df<=tol){ok.insertAdjacentHTML('beforeend',`<path d="${P[k]}"/>`);k++;fails=0;hint.innerHTML='';
    if(k===P.length){say(err?`¡Terminado! Con ${err} ${err===1?'corrección':'correcciones'}.`:'¡Perfecto! Todo en orden.','g');if(window.AJ)AJ.act();if(opt.onDone)opt.onDone(err)}else say(`Bien. Trazo ${k+1} de ${P.length}.`,'g');return}
   err++;fails++;let w='La forma no calza con el trazo '+(k+1)+'.';
