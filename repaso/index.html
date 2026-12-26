@@ -73,6 +73,13 @@ h1,.hero h1,.hero .kj{color:light-dark(#264653,#9cc3d8)!important}
 body::before{content:""!important;height:6px!important;line-height:0!important;letter-spacing:0!important;background:linear-gradient(90deg,#264653 0 72%,#f4c2c9 72% 100%)!important}
 .cell .sr{stroke:light-dark(#d9411e,#ff7a5c)!important}.cell .nr{fill:light-dark(#d9411e,#ff7a5c)!important}
 
+/* portada: presentación y pétalos */
+.petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.petalos i{position:absolute;top:-6vh;width:calc(14px*var(--s));height:calc(10px*var(--s));background:radial-gradient(circle at 30% 30%,#fde4ea,#f4b6c6 70%);border-radius:80% 0 80% 0;opacity:.75;animation:caer linear infinite}
+@keyframes caer{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(4vw,28vh) rotate(90deg)}50%{transform:translate(-3vw,56vh) rotate(180deg)}75%{transform:translate(5vw,84vh) rotate(270deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petalos{display:none}}
+.hola{margin:4px 0 18px}.hola .sub{font-size:18px;line-height:1.6}.gbr{font:800 24px "M PLUS Rounded 1c",sans-serif;color:#264653;margin:6px 0 0}.gbr small{display:block;font:600 14px "Zen Maru Gothic",sans-serif;color:#b84a62;margin-top:2px}.gbr rt{font-size:11px}
+
 .back{display:inline-block;margin:0 0 14px;font:800 16px "M PLUS Rounded 1c",sans-serif;color:var(--red);text-decoration:none}
 .yt{display:inline-flex;gap:8px;align-items:center;background:#b84a62;color:#fff;border-radius:12px;padding:10px 16px;font:800 17px "M PLUS Rounded 1c",sans-serif;text-decoration:none;margin:6px 0 4px}
 .box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
