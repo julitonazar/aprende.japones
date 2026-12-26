@@ -32,6 +32,7 @@ td .say{display:inline-grid;place-items:center;padding:0;flex:none;width:30px;he
 .cta{background:#1d6b45!important;color:#fff!important}.cta.no{background:#b3122e!important}
 .gn{background:#1d6b45!important}
 body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#d4a72c;background:linear-gradient(90deg,#b3122e,#1d6b45 50%,#b3122e);}
+.kanw{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}.kanbox .cell{width:150px;height:150px}.kanb{font:800 16px inherit;font-family:inherit;padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:#1d6b45;color:#fff;cursor:pointer}.cell .sw{stroke:transparent}.cell .nw{fill:transparent}
 </style></head><body>
 
 <style>
@@ -1861,6 +1862,19 @@ function strokeCell(ch,k,final){
   return s+"</svg>";
 }
 function strokes(ch){const n=STROKES[ch]?STROKES[ch].p.length:0;let s="";for(let k=1;k<=n;k++)s+=strokeCell(ch,k);return s+strokeCell(ch,0,true)}
+/* animación del orden de trazos: anteriores en gris, el nuevo en rojo y numerado */
+function kAnimSvg(d){let s='<svg viewBox="0 0 109 109" class="cell anim" aria-hidden="true"><rect x=".5" y=".5" width="108" height="108" class="cb"/><line x1="54.5" y1="0" x2="54.5" y2="109" class="cg"/><line x1="0" y1="54.5" x2="109" y2="54.5" class="cg"/>';
+ d.p.forEach(p=>s+=`<path d="${p}" class="sw"/>`);d.n.forEach((n,i)=>s+=`<text x="${n[0]}" y="${n[1]}" class="nw">${i+1}</text>`);return s+'</svg>'}
+function kAnim(box,d){if(!d)return;box.innerHTML=kAnimSvg(d);const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const P=[...box.querySelectorAll('path')],N=[...box.querySelectorAll('text')];box._run=(box._run||0)+1;const run=box._run;
+ P.forEach(p=>{const L=p.getTotalLength()+2;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.visibility='hidden'});N.forEach(t=>t.style.visibility='hidden');
+ let i=0;const step=()=>{if(run!==box._run||!box.isConnected)return;
+  if(i>0){P[i-1].setAttribute('class','sd');N[i-1]&&N[i-1].setAttribute('class','nd')}
+  if(i>=P.length){P.forEach(p=>p.setAttribute('class','sf'));N.forEach(t=>t.style.visibility='hidden');return}
+  const p=P[i];p.setAttribute('class','sr');p.style.visibility='visible';N[i]&&(N[i].setAttribute('class','nr'),N[i].style.visibility='visible');
+  if(reduce){p.style.strokeDashoffset=0}else{p.style.transition='none';p.getBoundingClientRect();p.style.transition='stroke-dashoffset .6s ease';requestAnimationFrame(()=>{p.style.strokeDashoffset=0})}
+  i++;setTimeout(step,reduce?900:850)};step()}
+document.addEventListener('click',e=>{const b=e.target.closest('.kanb');if(!b)return;const box=b.parentNode.querySelector('.kanbox');kAnim(box,STROKES[b.dataset.k]);b.textContent=b.textContent.includes('かきじゅん')?'↺ もういちど':'↺ Repetir'});
 function table(t){
   const rc=t.cols.indexOf("Rōmaji"), cl=i=>i===rc?' class="rcol r"':"";
   const hc=t.cols.indexOf("Hiragana"),SAY=r=>hc>=0?`<button class="say" type="button" data-say="${String(r[hc]).replace(/<[^>]+>/g,"").replace(/"/g,"")}" aria-label="Escuchar">🔊</button>`:"";
@@ -2211,13 +2225,13 @@ function renderMat(k){
     <div><span class="tr">ひとつで</span> <span class="jl">${c.solo[0]}</span><div class="ar">→ ${F(j.s)}</div></div>
     <div class="gp"><span class="tb">ほかの じと</span> <span class="jl">${c.acomp[0]}</span><div class="ar">→ ${F(j.a)}</div></div>
     <div class="gp"><b>ほかの れい：</b>${j.ex.map(e=>`<div>・ ${F(e)}</div>`).join("")}</div></div></div>
-    ${radBox(c.ch,true)}<h3 class="mh">かきじゅん</h3><p class="mn shint">まえの せんは はいいろ、あたらしい せんは あか。ばんごうは かきはじめる ところです。</p><div class="strokes">${strokes(c.ch)}</div><p class="mn">${F(j.note)}</p></article>`
+    ${radBox(c.ch,true)}<h3 class="mh">かきじゅん</h3><div class="kanw"><div class="kanbox">${strokeCell(c.ch,0,true)}</div><button class="kanb" type="button" data-k="${c.ch}">▶ うごく かきじゅん</button></div><p class="mn shint">まえの せんは はいいろ、あたらしい せんは あか。ばんごうは かきはじめる ところです。</p><div class="strokes">${strokes(c.ch)}</div><p class="mn">${F(j.note)}</p></article>`
     :`<article class="kc" id="k-${c.ch}"><h2>${i+1}. <span class="kj">${c.ch}</span> · ${c.mean}</h2><div class="mn">${nS(c)} trazos</div>
     <div class="card"><div class="bigk">${c.ch}</div><div class="info">
     <div><span class="tr">Solo</span> se lee <span class="jl">${c.solo[0]}</span><b class="ro"> ${c.solo[1]}</b><div class="ar">→ ${RO(c.solo[2])}</div></div>
     <div class="gp"><span class="tb">Acompañado</span> se lee <span class="jl">${c.acomp[0]}</span><b class="ro"> ${c.acomp[1]}</b><div class="ar">→ ${RO(c.acomp[2])}</div></div>
     <div class="gp"><b>Otros ejemplos:</b>${c.ex.map(e=>`<div>• ${RO(e)}</div>`).join("")}</div></div></div>
-    ${radBox(c.ch,false)}<h3 class="mh">Orden de los trazos</h3><p class="mn shint">Cada cuadro suma un trazo: los anteriores en gris y el nuevo en rojo, con el número donde empieza.</p><div class="strokes">${strokes(c.ch)}</div><p class="mn">${c.note}</p></article>`;
+    ${radBox(c.ch,false)}<h3 class="mh">Orden de los trazos</h3><div class="kanw"><div class="kanbox">${strokeCell(c.ch,0,true)}</div><button class="kanb" type="button" data-k="${c.ch}">▶ Ver trazos animados</button></div><p class="mn shint">Cada cuadro suma un trazo: los anteriores en gris y el nuevo en rojo, con el número donde empieza.</p><div class="strokes">${strokes(c.ch)}</div><p class="mn">${c.note}</p></article>`;
   });
   h=h.replace("__KC__",()=>`<div class="kcards">${kc}</div>`);
   h+=`<p class="mn" style="margin-top:28px">${J?"かきじゅんの データ":"Datos de trazos"}: KanjiVG (© Ulrich Apel y colaboradores), licencia CC BY-SA 3.0.</p>`;
