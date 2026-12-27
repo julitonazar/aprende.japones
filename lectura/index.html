@@ -291,5 +291,5 @@ function open_(s){const d=TX.find(x=>x.s===s);cur=d;t0=0;const app=$("app");
     speechSynthesis.cancel();nx()};
   $("qc").onclick=()=>{let ok=0;d.q.forEach(([q,o,a],i)=>{const f=app.querySelectorAll(".qf")[i],c=f.querySelector("input:checked");f.querySelectorAll("label").forEach((l,j)=>{l.style.fontWeight=j===a?"800":"";l.style.color=j===a?"var(--ok,#2e7d32)":(c&&+c.value===j?"var(--bad,#c62828)":"")});if(c&&+c.value===a)ok++});$("qr").textContent=`${ok} / ${d.q.length} ${T.right}`};
   app.scrollIntoView()}
-list();
+{const h=decodeURIComponent(location.hash.slice(1));const d0=TX.find(x=>x.s===h);if(d0){LV=d0.lv;open_(h)}else list()}
 </script><script src="../site.js" defer></script></body></html>
