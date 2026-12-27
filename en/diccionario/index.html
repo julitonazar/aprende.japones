@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="home" href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanish → Japanese dictionary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: menú de estudio entre amigos, eléctrico y simple
+   IDEA: un tocadiscos de tarjetas: cada canción es una tarjeta grande que abre su página
+   PICTURE: las tarjetas de canción con su título en japonés
+   COLOUR: amarillo eléctrico, tinta casi negra, rojo de acento; noche azul profundo
+   TYPE: M PLUS Rounded 1c para títulos, Zen Maru Gothic para texto; LAYOUT: una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffd60a,#101426);--card:light-dark(#fffdf3,#1b2140);--ink:light-dark(#1a1a1a,#f4f1e6);--mute:light-dark(#5b5646,#a9adc4);--red:light-dark(#d7263d,#ff5a6e);--line:light-dark(#1a1a1a,#3a4270)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Zen Maru Gothic",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,14px) 60px}
+h1{font:800 clamp(34px,8vw,52px)/1.05 "M PLUS Rounded 1c",sans-serif;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 24px}
+.song{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 6px 0 var(--line);color:inherit;text-decoration:none}
+.song:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.ico{width:56px;height:56px;border-radius:14px;background:var(--ink);color:#ffd60a;display:grid;place-items:center;font-size:30px}
+.song h2{font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;margin:0}
+.song p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.go{font-size:28px;font-weight:800;color:var(--red)}
+.soon{opacity:.55;box-shadow:none;pointer-events:none}
+.sec{font:800 15px/1.2 "M PLUS Rounded 1c",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:26px 0 10px}
+.new{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.lvl{font:500 15px/1.2 "Zen Maru Gothic",sans-serif;color:var(--mute);margin:18px 0 10px;display:flex;gap:10px;align-items:center}
+.lvl b{font:800 18px/1 "M PLUS Rounded 1c",sans-serif;background:var(--ink);color:var(--card);border-radius:10px;padding:6px 10px}
+.trom{display:block;font:700 16px/1.3 "Zen Maru Gothic",sans-serif;color:var(--mute);margin-top:6px}
+.av{font-size:14px;color:var(--ink);margin-top:4px}.pb{display:inline-block;vertical-align:middle;width:90px;height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-left:6px}.pb i{display:block;height:100%;background:var(--red)}
+.snd{margin:26px 0 0;padding:14px;border:2px dashed var(--line);border-radius:16px;background:var(--card)}.snd button{font:800 17px "M PLUS Rounded 1c",sans-serif;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:var(--ink);color:var(--card);cursor:pointer}.snd p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* paleta Japón 2027: washi, índigo, sakura y bermellón */
+:root{--bg:light-dark(#f6f0e2,#121b24);--card:light-dark(#fffcf5,#1b2733);--ink:light-dark(#1a1a1a,#f6f1e4);--mute:light-dark(#545e68,#b3bcc6);--red:light-dark(#b84a62,#f0a6b5);--line:light-dark(#264653,#3b5466)}
+.ico{background:#264653!important;color:#f6d6db!important}
+.song{box-shadow:0 6px 0 var(--red)}.song:active{box-shadow:0 2px 0 var(--red)}
+.sec{color:light-dark(#264653,#f0a6b5)!important}.lvl b{background:#b84a62!important;color:#fff!important}
+h1{color:light-dark(#b84a62,#f0a6b5)}.snd button{background:#264653!important;color:#fff!important}
+body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#264653;background:linear-gradient(90deg,#b84a62,#264653 50%,#b84a62);}
+
+/* menú desplegable */
+details.menu{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:0 0 16px;box-shadow:0 6px 0 var(--red)}
+details.menu>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;-webkit-tap-highlight-color:transparent;min-height:64px}
+details>summary::-webkit-details-marker{display:none}
+.burger{width:44px;height:44px;flex:none;border-radius:12px;background:#264653;color:#f6d6db;display:grid;place-items:center;font-size:24px}
+.mt{flex:1}.mt small{display:block;font:500 15px/1.3 "Zen Maru Gothic",sans-serif;color:var(--mute);margin-top:2px}
+.chev{font-style:normal;font-size:28px;font-weight:800;color:var(--red);transition:transform .2s}
+details[open]>summary .chev{transform:rotate(90deg)}
+details.menu>.panel{padding:4px 14px 14px}
+details.nivel,div.nivel{border:2px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}
+details.nivel>summary,.sumx{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font:500 16px/1.2 "Zen Maru Gothic",sans-serif;color:var(--mute);min-height:56px}
+details.nivel>summary b,.sumx b{font:800 20px/1 "M PLUS Rounded 1c",sans-serif;background:#b84a62;color:#fff;border-radius:10px;padding:8px 12px}
+details.nivel>summary span{flex:1}
+details.nivel>.panel{padding:0 10px 4px}
+.soonlv{opacity:.55}.soonlv .sumx{cursor:default}.soonlv .sumx b{background:var(--mute)}
+details.nivel .song{margin-bottom:10px}
+details.anio{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
+details.anio>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;color:var(--mute);min-height:50px}
+details.anio>summary b{font:800 20px/1 "M PLUS Rounded 1c",sans-serif;color:var(--red)}details.anio>summary span{flex:1}
+details.anio>.panel{padding:0 8px 6px}
+details.rel{border-top:1px dashed var(--line)}details.rel>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 6px;cursor:pointer;flex-wrap:wrap}
+details.rel .rt{font:800 17px/1.2 "M PLUS Rounded 1c",sans-serif;flex:1}details.rel small{color:var(--mute);font-size:14px}
+details.rel>.panel{padding:0 4px 8px}
+.song.sm{padding:10px 14px;margin-bottom:8px;box-shadow:0 3px 0 var(--red)}.song.sm h2{font-size:18px}.song.sm p{font-size:13px}.song.sm.soon{box-shadow:none}
+.rnote{font-size:14px;color:var(--mute);margin:4px 2px 8px}
+
+/* japón 2027 */
+h1,.hero h1,.hero .kj{color:light-dark(#264653,#9cc3d8)!important}
+.chev,.go{color:light-dark(#b84a62,#f0a6b5)!important}
+body::before{content:""!important;height:6px!important;line-height:0!important;letter-spacing:0!important;background:linear-gradient(90deg,#264653 0 72%,#f4c2c9 72% 100%)!important}
+.cell .sr{stroke:light-dark(#d9411e,#ff7a5c)!important}.cell .nr{fill:light-dark(#d9411e,#ff7a5c)!important}
+
+/* portada: presentación y pétalos */
+.petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.petalos i{position:absolute;top:-6vh;width:calc(14px*var(--s));height:calc(10px*var(--s));background:radial-gradient(circle at 30% 30%,#fde4ea,#f4b6c6 70%);border-radius:80% 0 80% 0;opacity:.75;animation:caer linear infinite}
+@keyframes caer{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(4vw,28vh) rotate(90deg)}50%{transform:translate(-3vw,56vh) rotate(180deg)}75%{transform:translate(5vw,84vh) rotate(270deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petalos{display:none}}
+.hola{margin:4px 0 18px}.hola .sub{font-size:18px;line-height:1.6}.gbr{font:800 24px "M PLUS Rounded 1c",sans-serif;color:#264653;margin:6px 0 0}.gbr small{display:block;font:600 14px "Zen Maru Gothic",sans-serif;color:#b84a62;margin-top:2px}.gbr rt{font-size:11px}
+
+.back{display:inline-block;margin:0 0 14px;font:800 16px "M PLUS Rounded 1c",sans-serif;color:var(--red);text-decoration:none}
+.yt{display:inline-flex;gap:8px;align-items:center;background:#b84a62;color:#fff;border-radius:12px;padding:10px 16px;font:800 17px "M PLUS Rounded 1c",sans-serif;text-decoration:none;margin:6px 0 4px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.box h2{font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px}
+.mn{color:var(--mute);font-size:15px;margin:4px 0 10px}
+table.voc{width:100%;border-collapse:collapse;font-size:16px}table.voc td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.jw{font:700 20px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}ruby rt{font-size:.5em;color:var(--mute)}
+.r{color:var(--mute);font-size:14px}
+.say{border:0;background:none;font-size:18px;cursor:pointer;padding:2px}
+.kgrid{display:flex;flex-wrap:wrap;gap:8px}
+.kbtn{font:800 26px "M PLUS Rounded 1c",sans-serif;width:54px;height:54px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.kbtn[aria-pressed=true]{background:#b84a62;color:#fff;border-color:#b84a62}
+.kf{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
+.kf h3{font:800 26px "M PLUS Rounded 1c",sans-serif;margin:0}.kf h3 .kj{color:var(--red);font-size:46px;vertical-align:middle;margin-right:8px}
+.kf .ws div{margin:4px 0}
+.strokes{display:flex;flex-wrap:wrap;gap:6px}.strokes .cell{width:62px;height:62px}
+.cell .cb{fill:var(--card);stroke:var(--mute);stroke-width:1}.cell .cg{stroke:var(--line);stroke-dasharray:3 3;opacity:.6}
+.cell path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4}
+.cell .sd{stroke:light-dark(#aaa49b,#6f6a63)}.cell .sr{stroke:var(--red)}.cell .sf{stroke:var(--ink);stroke-width:4.5}
+.cell text{font:700 9px system-ui,sans-serif}.cell .nd{fill:light-dark(#8f897f,#8a847a)}.cell .nr{fill:var(--red)}
+.kanw{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}.kanbox .cell{width:150px;height:150px}
+.kanb{font:800 16px "M PLUS Rounded 1c",sans-serif;padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:#264653;color:#fff;cursor:pointer}
+.cell .sw{stroke:transparent}.cell .nw{fill:transparent}
+.qz .ops{display:grid;gap:8px;margin-top:10px}.qz .op{font:700 17px "Zen Maru Gothic",sans-serif;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.op.ok{background:#264653;color:#fff}.op.no{background:#b84a62;color:#fff}.qs{font:800 22px "M PLUS Rounded 1c",sans-serif}
+textarea,#lEdit{width:100%;font:500 18px "M PLUS Rounded 1c",sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:10px}.kt{font:800 16px "M PLUS Rounded 1c",sans-serif;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}.kt:disabled{opacity:.35}
+.lj{font:700 26px/2.3 "M PLUS Rounded 1c",sans-serif;margin:12px 0 0}.lj rt{font-size:.45em;color:var(--mute)}.lk{font:inherit;color:var(--red);background:none;border:0;border-bottom:2px dotted var(--red);padding:0;cursor:pointer}
+.lro{margin:0 0 6px}.lbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.led{margin-top:14px}.led summary{cursor:pointer;font-weight:700;color:var(--mute)}
+.cta{font:800 17px "M PLUS Rounded 1c",sans-serif;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:#264653;color:#fff;cursor:pointer;margin-top:10px}
+
+.sbox{position:sticky;top:0;z-index:5;background:var(--bg,#faf6ee);padding:8px 0}
+#q{width:100%;box-sizing:border-box;font:700 20px "Zen Maru Gothic",sans-serif;padding:12px 14px;border:2px solid #264653;border-radius:12px;background:var(--card,#fff);color:inherit}
+.res{list-style:none;padding:0;margin:8px 0}.res li{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px}.res .bd{flex:1}
+.dk{font:800 26px "M PLUS Rounded 1c",sans-serif;margin-right:10px}.dr{font:700 17px "M PLUS Rounded 1c",sans-serif}.dro{opacity:.75;margin-left:6px;font-size:15px}
+.des{margin:4px 0;font-size:17px}.dt{font-size:13px;opacity:.8;margin:2px 0}.dt a{font-weight:700}.dex{background:var(--card);border-left:4px solid #b84a62;padding:8px 12px;border-radius:8px;margin-top:6px}
+.dex .j{font:700 18px/2 "M PLUS Rounded 1c",sans-serif}.cnt{font-size:14px;opacity:.8}.exb{margin-top:4px}
+</style></head><body><div class="wrap">
+<a class="back" href="../">‹ Main menu</a>
+<h1>🔎 Dictionary · <span lang="ja"><ruby>辞<rt>じ</rt></ruby><ruby>書<rt>しょ</rt></ruby></span><small class="trom">jisho · Spanish → Japanese</small></h1>
+<p class="sub">Type a word in Spanish (Japanese or rōmaji also work). It searches all the site's vocabulary: 13.640 words.</p>
+<div class="sbox"><input id="q" type="search" placeholder="E.g.: agua, estación, corazón" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search for a word"></div>
+<p class="cnt" id="cnt">Loading the dictionary…</p>
+<ul class="res" id="res"></ul><p><button class="kt" id="mas" hidden>Show more</button></p>
+<p class="note">Words taken from the site's lessons, kanji, specialized areas, Travel, readings and songs. It's updated as content is added.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);let I=[],N=[],R=[],shown=0;const EXC={};
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rb=s=>E(s).replace(/([一-鿿々]+)\{([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';const v=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+fetch('d/idx.json').then(r=>r.json()).then(d=>{I=d;N=d.map(e=>[nz(e[3]),nz(e[3]).split(/\s*[,;/()]\s*|\s+o\s+/).filter(Boolean),nz(e[2]).replace(/ /g,'')]);$('cnt').textContent='Done: '+d.length.toLocaleString('es-CL')+' palabras.';const q=new URLSearchParams(location.search).get('q');if(q){$('q').value=q;run()}}).catch(()=>{$('cnt').textContent='The dictionary couldn\'t be loaded. Check your connection and reload the page.'});
+function score(i,q,qw){const [all,seg,ro]=N[i],e=I[i];if(/[぀-ヿ一-鿿]/.test(q)){if(e[0]===q||e[1]===q)return 0;if(e[0].startsWith(q)||e[1].startsWith(q))return 2;if(e[0].includes(q)||e[1].includes(q))return 4;return -1}
+ const qr=q.replace(/ /g,'');if(ro===qr)return 0.5;let b=-1;
+ for(let si=0;si<seg.length;si++){const s=seg[si];if(s===q)return si===0?0:0.6;const st=s.replace(/^(el|la|los|las|un|una|lo|al|de)\s+/,'');if(st===q)return 0.2;if(st.startsWith(q+' '))b=b<0?1:Math.min(b,1);else if((' '+s).includes(' '+q))b=b<0?2:Math.min(b,2)}
+ if(b>=0)return b;if(q.length>=3&&all.includes(q))return 3;if(qr.length>=3&&ro.startsWith(qr))return 3.5;return -1}
+function run(){const q=nz($('q').value.trim()).replace(/^(el|la|los|las|un|una|unos|unas)\s+/,'');$('res').innerHTML='';shown=0;R=[];if(!q){$('cnt').textContent=I.length?'Type a word.':$('cnt').textContent;$('mas').hidden=true;return}
+ for(let i=0;i<I.length;i++){const s=score(i,q);if(s>=0)R.push([s,I[i][3].length,i])}R.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ $('cnt').textContent=R.length?R.length+(R.length===1?' result':' results'):'No results. Try another word or without the article (agua instead of el agua).';more()}
+function more(){const ul=$('res');let h='';for(const [,,i] of R.slice(shown,shown+30)){const e=I[i];
+ h+=`<li><div class="bd"><div>${e[0]?`<span class="dk" lang="ja">${E(e[0])}</span>`:''}<span class="dr" lang="ja">${E(e[1])}</span><span class="dro">${E(e[2])}</span></div><p class="des">${E(e[3])}</p><p class="dt">${E(e[4].split(' | ').join(' · '))} · <a href="../${e[5]}">ver ›</a></p>${e[6]?`<button class="kt exb" data-i="${i}">Ver ejemplo</button><div class="dexw" id="x${i}"></div>`:''}</div><button class="say" data-say="${E(e[0]||e[1])}" aria-label="Listen">🔊</button></li>`}
+ ul.insertAdjacentHTML('beforeend',h);shown+=30;$('mas').hidden=shown>=R.length}
+async function ej(i){const s=Math.floor(i/500);try{if(!EXC[s])EXC[s]=await (await fetch('d/ex'+s+'.json')).json();const x=EXC[s][i];if(!x)return;
+ $('x'+i).innerHTML=`<div class="dex"><div class="j" lang="ja">${rb(x[0])} <button class="say" data-say="${E(x[0].replace(/\{[^}]*\}/g,''))}" aria-label="Listen to example">🔊</button></div>${x[2]?`<div class="r">${E(x[2])}</div>`:''}<div>${E(x[1])}</div></div>`}catch(e){$('x'+i).textContent='The example couldn\'t be loaded.'}}
+let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,150)});$('mas').onclick=more;
+document.addEventListener('click',e=>{const s=e.target.closest('.say');if(s){say(s.dataset.say);return}const b=e.target.closest('.exb');if(b){b.remove();ej(+b.dataset.i)}});
+</script><script src="../site.js" defer></script></body></html>

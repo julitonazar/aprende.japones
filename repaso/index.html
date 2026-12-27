@@ -137,11 +137,11 @@ const IV=[0,1,3,7,14,30];
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';const v=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 /* grupos a partir de las etiquetas del diccionario */
 function groups(){const g={lv:{},les:{},kw:{},area:{},song:{},lect:{}};
- I.forEach((e,i)=>e[4].split(' | ').forEach(t=>{let m;const add=(o,k)=>{(o[k]=o[k]||[]).push(i)};
-  if(m=t.match(/^N(\d) · lección (\d+)$/)){add(g.lv,'N'+m[1]);add(g.les,'N'+m[1]+' · lección '+m[2])}
-  else if(m=t.match(/^N(\d) · kanji semana (\d+)$/)){add(g.lv,'N'+m[1]);add(g.kw,'Kanji semana '+m[2])}
-  else if(m=t.match(/^Lectura (N\d)$/))add(g.lect,'Lecturas '+m[1]);
-  else if(m=t.match(/^Canción · (.+)$/))add(g.song,m[1]);
+ I.forEach((e,i)=>e[4].split(' | ').forEach(t=>{t=t.trim();let m;const add=(o,k)=>{(o[k]=o[k]||[]).push(i)};
+  if(m=t.match(/^N(\d) · (?:lección|lesson) (\d+)$/)){add(g.lv,'N'+m[1]);add(g.les,'N'+m[1]+' · lección '+m[2])}
+  else if(m=t.match(/^N(\d) · (?:kanji semana|kanji week) (\d+)$/)){add(g.lv,'N'+m[1]);add(g.kw,'Kanji semana '+m[2])}
+  else if(m=t.match(/^(?:Lectura (N\d)|(N\d) reading)$/))add(g.lect,'Lecturas '+(m[1]||m[2]));
+  else if(m=t.match(/^(?:Canción|Song) · (.+)$/))add(g.song,m[1]);
   else{const a=t.split(' · ')[0];if(a)add(g.area,a)}}));
  for(const o of Object.values(g))for(const k in o)o[k]=[...new Set(o[k])];return g}
 const srt=(a,b)=>{const la=(a.match(/N(\d)/)||[0,9])[1],lb=(b.match(/N(\d)/)||[0,9])[1];return lb-la||num(a)-num(b)||a.localeCompare(b,'es')};

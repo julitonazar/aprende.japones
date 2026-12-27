@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="home" href="./">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Japanese with Julito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: menú de estudio entre amigos, eléctrico y simple
+   IDEA: un tocadiscos de tarjetas: cada canción es una tarjeta grande que abre su página
+   PICTURE: las tarjetas de canción con su título en japonés
+   COLOUR: amarillo eléctrico, tinta casi negra, rojo de acento; noche azul profundo
+   TYPE: M PLUS Rounded 1c para títulos, Zen Maru Gothic para texto; LAYOUT: una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffd60a,#101426);--card:light-dark(#fffdf3,#1b2140);--ink:light-dark(#1a1a1a,#f4f1e6);--mute:light-dark(#5b5646,#a9adc4);--red:light-dark(#d7263d,#ff5a6e);--line:light-dark(#1a1a1a,#3a4270)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Zen Maru Gothic",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,14px) 60px}
+h1{font:800 clamp(34px,8vw,52px)/1.05 "M PLUS Rounded 1c",sans-serif;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 24px}
+.song{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 6px 0 var(--line);color:inherit;text-decoration:none}
+.song:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.ico{width:56px;height:56px;border-radius:14px;background:var(--ink);color:#ffd60a;display:grid;place-items:center;font-size:30px}
+.song h2{font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;margin:0}
+.song p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.go{font-size:28px;font-weight:800;color:var(--red)}
+.soon{opacity:.55;box-shadow:none;pointer-events:none}
+.sec{font:800 15px/1.2 "M PLUS Rounded 1c",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:26px 0 10px}
+.new{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.lvl{font:500 15px/1.2 "Zen Maru Gothic",sans-serif;color:var(--mute);margin:18px 0 10px;display:flex;gap:10px;align-items:center}
+.lvl b{font:800 18px/1 "M PLUS Rounded 1c",sans-serif;background:var(--ink);color:var(--card);border-radius:10px;padding:6px 10px}
+.trom{display:block;font:700 16px/1.3 "Zen Maru Gothic",sans-serif;color:var(--mute);margin-top:6px}
+.av{font-size:14px;color:var(--ink);margin-top:4px}.pb{display:inline-block;vertical-align:middle;width:90px;height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-left:6px}.pb i{display:block;height:100%;background:var(--red)}
+.snd{margin:26px 0 0;padding:14px;border:2px dashed var(--line);border-radius:16px;background:var(--card)}.snd button{font:800 17px "M PLUS Rounded 1c",sans-serif;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:var(--ink);color:var(--card);cursor:pointer}.snd p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* paleta Japón 2027: washi, índigo, sakura y bermellón */
+:root{--bg:light-dark(#f6f0e2,#121b24);--card:light-dark(#fffcf5,#1b2733);--ink:light-dark(#1a1a1a,#f6f1e4);--mute:light-dark(#545e68,#b3bcc6);--red:light-dark(#b84a62,#f0a6b5);--line:light-dark(#264653,#3b5466)}
+.ico{background:#264653!important;color:#f6d6db!important}
+.song{box-shadow:0 6px 0 var(--red)}.song:active{box-shadow:0 2px 0 var(--red)}
+.sec{color:light-dark(#264653,#f0a6b5)!important}.lvl b{background:#b84a62!important;color:#fff!important}
+h1{color:light-dark(#b84a62,#f0a6b5)}.snd button{background:#264653!important;color:#fff!important}
+body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#264653;background:linear-gradient(90deg,#b84a62,#264653 50%,#b84a62);}
+
+/* menú desplegable */
+details.menu{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:0 0 16px;box-shadow:0 6px 0 var(--red)}
+details.menu>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;-webkit-tap-highlight-color:transparent;min-height:64px}
+details>summary::-webkit-details-marker{display:none}
+.burger{width:44px;height:44px;flex:none;border-radius:12px;background:#264653;color:#f6d6db;display:grid;place-items:center;font-size:24px}
+.mt{flex:1}.mt small{display:block;font:500 15px/1.3 "Zen Maru Gothic",sans-serif;color:var(--mute);margin-top:2px}
+.chev{font-style:normal;font-size:28px;font-weight:800;color:var(--red);transition:transform .2s}
+details[open]>summary .chev{transform:rotate(90deg)}
+details.menu>.panel{padding:4px 14px 14px}
+details.nivel,div.nivel{border:2px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}
+details.nivel>summary,.sumx{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font:500 16px/1.2 "Zen Maru Gothic",sans-serif;color:var(--mute);min-height:56px}
+details.nivel>summary b,.sumx b{font:800 20px/1 "M PLUS Rounded 1c",sans-serif;background:#b84a62;color:#fff;border-radius:10px;padding:8px 12px}
+details.nivel>summary span{flex:1}
+details.nivel>.panel{padding:0 10px 4px}
+.soonlv{opacity:.55}.soonlv .sumx{cursor:default}.soonlv .sumx b{background:var(--mute)}
+details.nivel .song{margin-bottom:10px}
+details.anio{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
+details.anio>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;color:var(--mute);min-height:50px}
+details.anio>summary b{font:800 20px/1 "M PLUS Rounded 1c",sans-serif;color:var(--red)}details.anio>summary span{flex:1}
+details.anio>.panel{padding:0 8px 6px}
+details.rel{border-top:1px dashed var(--line)}details.rel>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 6px;cursor:pointer;flex-wrap:wrap}
+details.rel .rt{font:800 17px/1.2 "M PLUS Rounded 1c",sans-serif;flex:1}details.rel small{color:var(--mute);font-size:14px}
+details.rel>.panel{padding:0 4px 8px}
+.song.sm{padding:10px 14px;margin-bottom:8px;box-shadow:0 3px 0 var(--red)}.song.sm h2{font-size:18px}.song.sm p{font-size:13px}.song.sm.soon{box-shadow:none}
+.rnote{font-size:14px;color:var(--mute);margin:4px 2px 8px}
+
+/* japón 2027 */
+h1,.hero h1,.hero .kj{color:light-dark(#264653,#9cc3d8)!important}
+.chev,.go{color:light-dark(#b84a62,#f0a6b5)!important}
+body::before{content:""!important;height:6px!important;line-height:0!important;letter-spacing:0!important;background:linear-gradient(90deg,#264653 0 72%,#f4c2c9 72% 100%)!important}
+.cell .sr{stroke:light-dark(#d9411e,#ff7a5c)!important}.cell .nr{fill:light-dark(#d9411e,#ff7a5c)!important}
+
+/* portada: presentación y pétalos */
+.petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.petalos i{position:absolute;top:-6vh;width:calc(14px*var(--s));height:calc(10px*var(--s));background:radial-gradient(circle at 30% 30%,#fde4ea,#f4b6c6 70%);border-radius:80% 0 80% 0;opacity:.75;animation:caer linear infinite}
+@keyframes caer{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(4vw,28vh) rotate(90deg)}50%{transform:translate(-3vw,56vh) rotate(180deg)}75%{transform:translate(5vw,84vh) rotate(270deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petalos{display:none}}
+.hola{margin:4px 0 18px}.hola .sub{font-size:18px;line-height:1.6}.gbr{font:800 24px "M PLUS Rounded 1c",sans-serif;color:#264653;margin:6px 0 0}.gbr small{display:block;font:600 14px "Zen Maru Gothic",sans-serif;color:#b84a62;margin-top:2px}.gbr rt{font-size:11px}
+</style></head><body><div class="wrap">
+<h1>日本語 ⚡ Learn Japanese with Julito<small class="trom">nihongo · Japanese</small></h1>
+<div class="petalos" aria-hidden="true"><i style="left:4%;animation-delay:0s;animation-duration:13s;--s:1"></i><i style="left:14%;animation-delay:5s;animation-duration:16s;--s:0.8"></i><i style="left:24%;animation-delay:2s;animation-duration:12s;--s:1.1"></i><i style="left:36%;animation-delay:8s;animation-duration:17s;--s:0.7"></i><i style="left:47%;animation-delay:1s;animation-duration:14s;--s:0.9"></i><i style="left:58%;animation-delay:6s;animation-duration:15s;--s:1.2"></i><i style="left:68%;animation-delay:3s;animation-duration:13s;--s:0.8"></i><i style="left:79%;animation-delay:9s;animation-duration:18s;--s:1"></i><i style="left:88%;animation-delay:4s;animation-duration:14s;--s:0.9"></i><i style="left:95%;animation-delay:11s;animation-duration:16s;--s:0.7"></i></div>
+<section class="hola"><p class="sub">Hi, my name is Julio Nazar and I made this guide so that everyone can access any kind of knowledge in Japanese, from the most basic to the most advanced.</p>
+<p class="gbr"><span lang="ja"><ruby>一<rt>いっ</rt></ruby><ruby>緒<rt>しょ</rt></ruby>に<ruby>頑<rt>がん</rt></ruby><ruby>張<rt>ば</rt></ruby>ろう</span> <small>isshoni ganbarō · let's do our best together 🌸</small></p></section>
+
+<details class="menu" data-k="jlpt"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">📘 JLPT study<small>N5 · N4 · N3 · N2 · N1</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<details class="nivel" data-k="N5"><summary><b>N5</b><span>the first level</span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<a class="song" href="n5/">
+ <span class="ico">文</span>
+ <span><h2>Vocabulary and grammar N5<span class="new">🌸 new</span></h2><p>N5 · lessons 1 to 25 (all of N5) · with audio, pictures to describe and a quiz per lesson</p><p id="avance" class="av"></p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="kanji/?n5">
+ <span class="ico">漢</span>
+ <span><h2>Kanji</h2><p>漢字 · kanji week by week · 18 weeks · all of N5: 90 kanji, complete hiragana and katakana · 505 questions</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n5/#tarjetas">
+ <span class="ico">🃏</span>
+ <span><h2>Review cards</h2><p>ふくしゅうカード · fukushū kādo · built from what you miss in dictations and quizzes</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n5/#examen">
+ <span class="ico">📝</span>
+ <span><h2>JLPT-style N5 exam</h2><p>もぎしけん · mogi shiken · 50 versions, with simulation mode · vocabulary, grammar and reading, and listening comprehension</p></span>
+ <span class="go">›</span>
+</a>
+</div></details>
+<details class="nivel" data-k="N4"><summary><b>N4</b><span>the second level</span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<a class="song" href="n4/">
+ <span class="ico">語</span>
+ <span><h2>Vocabulary and grammar N4<span class="new">✨ new</span></h2><p>N4 · lessons 26 to 50 (all of N4) · with audio, pictures to describe and a quiz per lesson</p><p id="avance4" class="av"></p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="kanji/?n4">
+ <span class="ico">漢</span>
+ <span><h2>Kanji N4<span class="new">✨ new</span></h2><p>漢字 · weeks 19 to 36 · 180 more kanji, 10 per week · readings, meanings, writing, radicals and stroke order · 612 questions</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n4/#tarjetas">
+ <span class="ico">🃏</span>
+ <span><h2>Review cards N4</h2><p>ふくしゅうカード · built from what you miss in dictations and quizzes</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n4/#examen">
+ <span class="ico">📝</span>
+ <span><h2>JLPT-style N4 exam</h2><p>もぎしけん · mogi shiken · 50 versions, with simulation mode · lessons 26 to 50 and kanji from weeks 19 to 36</p></span>
+ <span class="go">›</span>
+</a>
+</div></details>
+<details class="nivel" data-k="N3"><summary><b>N3</b><span>the intermediate level</span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<a class="song" href="n3/">
+ <span class="ico">読</span>
+ <span><h2>Vocabulary and grammar N3<span class="new">✨ new</span></h2><p>N3 · lessons 51 to 74, all of N3 · with audio, pictures to describe and a quiz per lesson</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="kanji/?n3">
+ <span class="ico">漢</span>
+ <span><h2>Kanji N3<span class="new">✨ new</span></h2><p id="k3d">漢字 · weeks 37 to 71 · 350 kanji, all of N3, 10 per week · readings, meanings, writing, radicals and stroke order</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n3/#tarjetas">
+ <span class="ico">🃏</span>
+ <span><h2>Review cards N3</h2><p>ふくしゅうカード · built from what you miss in dictations and quizzes</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n3/#examen">
+ <span class="ico">📝</span>
+ <span><h2>JLPT-style N3 exam</h2><p>もぎしけん · mogi shiken · 50 versions, with simulation mode · lessons 51 to 74 and kanji from weeks 37 to 71</p></span>
+ <span class="go">›</span>
+</a>
+
+</div></details>
+<details class="nivel" data-k="N2"><summary><b>N2</b><span>the advanced level</span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<a class="song" href="n2/">
+ <span class="ico">進</span>
+ <span><h2>Vocabulary and grammar N2<span class="new">✨ new</span></h2><p>N2 · lessons 75 to 99, all of N2 · with audio, pictures to describe and a quiz per lesson</p><p id="avance2" class="av"></p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="kanji/?n2">
+ <span class="ico">漢</span>
+ <span><h2>Kanji N2<span class="new">✨ new</span></h2><p>漢字 · weeks 72 to 107 · 360 kanji, all of N2 · readings, meanings, writing, radicals and stroke order</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n2/#tarjetas">
+ <span class="ico">🃏</span>
+ <span><h2>Review cards N2</h2><p>ふくしゅうカード · built from what you miss in dictations and quizzes</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n2/#examen">
+ <span class="ico">📝</span>
+ <span><h2>JLPT-style N2 exam</h2><p>もぎしけん · mogi shiken · 50 versions, with simulation mode · lessons 75 to 99 and kanji from weeks 72 to 107</p></span>
+ <span class="go">›</span>
+</a>
+</div></details>
+<details class="nivel" data-k="N1"><summary><b>N1</b><span>the highest level</span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<a class="song" href="n1/">
+ <span class="ico">極</span>
+ <span><h2>Vocabulary and grammar N1<span class="new">✨ new</span></h2><p>N1 · lessons 100 to 124, all of N1 · with audio, pictures to describe and a quiz per lesson</p><p id="avance1" class="av"></p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="kanji/?n1">
+ <span class="ico">漢</span>
+ <span><h2>Kanji N1<span class="new">✨ new</span></h2><p>漢字 · weeks 108 to 230 · 1.230 kanji, all of N1 · readings, meanings, writing, radicals and stroke order</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n1/#tarjetas">
+ <span class="ico">🃏</span>
+ <span><h2>Review cards N1</h2><p>ふくしゅうカード · built from what you miss in dictations and quizzes</p></span>
+ <span class="go">›</span>
+</a>
+<a class="song" href="n1/#examen">
+ <span class="ico">📝</span>
+ <span><h2>JLPT-style N1 exam</h2><p>もぎしけん · mogi shiken · 50 versions, with simulation mode · lessons 100 to 124 and kanji from weeks 108 to 230</p></span>
+ <span class="go">›</span>
+</a>
+</div></details>
+</div></details>
+<details class="menu" data-k="estudio"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">🧠 Review and my progress<small>復習 · fukushū · <span id="ajDue">cards that come back before you forget them</span></small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel"><a class="song sm" href="repaso/"><span><h2>Spaced review ✦</h2><p>cards for all the site's vocabulary and kanji, plus your mistakes from quizzes and exams</p></span><span class="go">›</span></a>
+<a class="song sm" href="avance/"><span><h2>My progress ✦</h2><p>lessons, kanji and topics completed by level and section, day streak, and export to another phone</p></span><span class="go">›</span></a></div></details>
+<script>try{const S=JSON.parse(localStorage.getItem('aj:srs')||'{}'),J=JSON.parse(localStorage.getItem('jcards')||'{}'),t=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),n=Object.values(S).filter(x=>x[3]<=t).length+Object.values(J).filter(x=>x.due<=Date.now()).length;if(n)document.getElementById('ajDue').textContent=n+(n===1?' card due today':' cards due today')}catch(e){}</script>
+<details class="menu" data-k="especial"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">🎓 Specialized Japanese<small>専門の日本語 · senmon no nihongo · 98 de 98 areas ready</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<p class="rnote">The technical vocabulary of each field, grouped by branch. It isn't a JLPT level: goes separately and is learned building on N3 or more. ✦ = already has a page.</p>
+<details class="nivel" data-k="esp-arte, diseno"><summary><b>🎨</b><span>Art, design and entertainment · 10 de 10</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/animacion/"><span><h2>Animation and manga (production) ✦</h2><p>9 topics · 115 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/artesvisuales/"><span><h2>Visual arts ✦</h2><p>9 topics · 114 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/cine/"><span><h2>Film ✦</h2><p>9 topics · 113 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/danza/"><span><h2>Danza ✦</h2><p>9 topics · 113 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/disenografico/"><span><h2>Graphic design ✦</h2><p>9 topics · 120 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/fotografia/"><span><h2>Photography ✦</h2><p>9 topics · 116 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/moda/"><span><h2>Moda ✦</h2><p>9 topics · 122 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/musica/"><span><h2>Music ✦</h2><p>10 topics · 139 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/teatro/"><span><h2>Theater ✦</h2><p>9 topics · 121 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/videojuegos/"><span><h2>Video games ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="esp-ciencias de "><summary><b>🩺</b><span>Health sciences · 13 de 13</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/enfermeria/"><span><h2>Nursing ✦</h2><p>9 topics · 119 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/farmacia/"><span><h2>Pharmacy ✦</h2><p>9 topics · 118 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/fisioterapia/"><span><h2>Physical therapy and kinesiology ✦</h2><p>9 topics · 115 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/fonoaudiologia/"><span><h2>Speech therapy ✦</h2><p>8 topics · 99 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/medicina/"><span><h2>Medicine ✦</h2><p>10 topics · 136 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/nutricion/"><span><h2>Nutrition and dietetics ✦</h2><p>8 topics · 105 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/obstetricia/"><span><h2>Obstetrics ✦</h2><p>8 topics · 105 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/odontologia/"><span><h2>Dentistry ✦</h2><p>8 topics · 105 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/psicologia/"><span><h2>Psychology ✦</h2><p>9 topics · 114 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/saludpublica/"><span><h2>Public health ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/tecnologiamedica/"><span><h2>Medical technology ✦</h2><p>9 topics · 115 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/terapiaocupacional/"><span><h2>Occupational therapy ✦</h2><p>8 topics · 103 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/veterinaria/"><span><h2>Veterinary medicine ✦</h2><p>9 topics · 126 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="esp-ciencias exa"><summary><b>🔭</b><span>Exact and natural sciences · 10 de 10</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/astronomia/"><span><h2>Astronomy ✦</h2><p>9 topics · 124 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/biologia/"><span><h2>Biology ✦</h2><p>9 topics · 124 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/bioquimica/"><span><h2>Biochemistry ✦</h2><p>8 topics · 104 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/fisica/"><span><h2>Physics ✦</h2><p>9 topics · 122 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/genetica/"><span><h2>Genetics ✦</h2><p>9 topics · 110 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/geologia/"><span><h2>Geology ✦</h2><p>9 topics · 115 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/matematicas/"><span><h2>Mathematics ✦</h2><p>9 topics · 122 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/meteorologia/"><span><h2>Meteorology ✦</h2><p>9 topics · 120 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/oceanografia/"><span><h2>Oceanography ✦</h2><p>9 topics · 117 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/quimica/"><span><h2>Chemistry ✦</h2><p>9 topics · 117 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="esp-ciencias soc"><summary><b>📜</b><span>Social sciences and humanities · 11 de 11</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/antropologia/"><span><h2>Anthropology ✦</h2><p>9 topics · 116 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/arqueologia/"><span><h2>Archaeology ✦</h2><p>9 topics · 116 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/filosofia/"><span><h2>Philosophy ✦</h2><p>9 topics · 118 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/geografia/"><span><h2>Geography ✦</h2><p>9 topics · 121 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/historia/"><span><h2>Historia ✦</h2><p>9 topics · 122 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/linguistica/"><span><h2>Linguistics ✦</h2><p>9 topics · 119 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/politica/"><span><h2>Politics ✦</h2><p>9 topics · 117 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/relaciones/"><span><h2>International relations ✦</h2><p>9 topics · 117 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/religion/"><span><h2>Religion ✦</h2><p>9 topics · 115 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/sociologia/"><span><h2>Sociology ✦</h2><p>9 topics · 117 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/traduccion/"><span><h2>Translation and interpreting ✦</h2><p>9 topics · 118 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="esp-deportes y b"><summary><b>🥋</b><span>Sports and wellness · 5 de 5</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/artesmarciales/"><span><h2>Martial arts ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/deportes/"><span><h2>Sports ✦</h2><p>9 topics · 124 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/invierno/"><span><h2>Winter sports ✦</h2><p>9 topics · 116 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/entrenamiento/"><span><h2>Training and fitness ✦</h2><p>9 topics · 121 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/montanismo/"><span><h2>Mountaineering ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="esp-derecho y ad"><summary><b>⚖️</b><span>Law and public administration · 5 de 5</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/adminpublica/"><span><h2>Public administration ✦</h2><p>9 topics · 117 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/aduanas/"><span><h2>Customs and immigration ✦</h2><p>9 topics · 113 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/derecho/"><span><h2>Derecho ✦</h2><p>9 topics · 126 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/policia/"><span><h2>Police and security ✦</h2><p>9 topics · 112 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/tramites/"><span><h2>Paperwork and city hall ✦</h2><p>9 topics · 116 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="esp-economia y n"><summary><b>💼</b><span>Economics and business · 10 de 10</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/bienesraices/"><span><h2>Real estate ✦</h2><p>9 topics · 121 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/comercio/"><span><h2>Foreign trade ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/contabilidad/"><span><h2>Accounting ✦</h2><p>9 topics · 124 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/economia/"><span><h2>Economics ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/finanzas/"><span><h2>Finance ✦</h2><p>9 topics · 122 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/logistica/"><span><h2>Logistics ✦</h2><p>9 topics · 111 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/marketing/"><span><h2>Marketing ✦</h2><p>9 topics · 111 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/negocios/"><span><h2>Business ✦</h2><p>10 topics · 140 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/recursoshumanos/"><span><h2>Human resources ✦</h2><p>9 topics · 114 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/seguros/"><span><h2>Insurance ✦</h2><p>9 topics · 114 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="esp-educacion y "><summary><b>📰</b><span>Education and communication · 5 de 5</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/edicion/"><span><h2>Publishing and literature ✦</h2><p>9 topics · 116 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/educacion/"><span><h2>Education ✦</h2><p>9 topics · 122 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/periodismo/"><span><h2>Periodismo ✦</h2><p>9 topics · 113 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/publicidad/"><span><h2>Advertising ✦</h2><p>9 topics · 111 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/redessociales/"><span><h2>Social media ✦</h2><p>9 topics · 112 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="esp-ingenieria y"><summary><b>⚙️</b><span>Engineering and technology · 15 de 15</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/aeronautica/"><span><h2>Aeronautics ✦</h2><p>9 topics · 117 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/arquitectura/"><span><h2>Architecture ✦</h2><p>9 topics · 112 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/automotriz/"><span><h2>Automotive ✦</h2><p>9 topics · 119 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/ciberseguridad/"><span><h2>Cybersecurity ✦</h2><p>9 topics · 115 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/cienciadatos/"><span><h2>Data science ✦</h2><p>9 topics · 126 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/construccion/"><span><h2>Construction and civil engineering ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/electricidad/"><span><h2>Electricity and electronics ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/energia/"><span><h2>Energy ✦</h2><p>9 topics · 118 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/informatica/"><span><h2>Computer science ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/ingenieria/"><span><h2>Engineering ✦</h2><p>10 topics · 135 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/industrial/"><span><h2>Industrial engineering ✦</h2><p>9 topics · 119 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/ia/"><span><h2>Artificial intelligence ✦</h2><p>9 topics · 114 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/mineria/"><span><h2>Mining ✦</h2><p>9 topics · 119 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/robotica/"><span><h2>Robotics ✦</h2><p>9 topics · 115 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/telecomunicaciones/"><span><h2>Telecommunications ✦</h2><p>9 topics · 114 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="esp-medio ambien"><summary><b>🌱</b><span>Environment · 4 de 4</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/renovables/"><span><h2>Renewable energy ✦</h2><p>9 topics · 126 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/desastres/"><span><h2>Disaster management ✦</h2><p>9 topics · 126 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/medioambiente/"><span><h2>Medio ambiente ✦</h2><p>10 topics · 137 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/silvicultura/"><span><h2>Forestry ✦</h2><p>9 topics · 126 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="esp-oficios y vi"><summary><b>🛠️</b><span>Trades and daily life · 10 de 10</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="especializado/agricultura/"><span><h2>Agriculture ✦</h2><p>9 topics · 113 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/belleza/"><span><h2>Beauty and hairdressing ✦</h2><p>9 topics · 122 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/carpinteria/"><span><h2>Carpentry ✦</h2><p>9 topics · 126 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/cocina/"><span><h2>Cooking ✦</h2><p>9 topics · 124 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/ganaderia/"><span><h2>Livestock farming ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/hoteleria/"><span><h2>Hospitality ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/jardineria/"><span><h2>Gardening ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/mecanica/"><span><h2>Mechanics ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/pesca/"><span><h2>Fishing ✦</h2><p>9 topics · 123 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+<a class="song sm" href="especializado/turismo/"><span><h2>Turismo ✦</h2><p>9 topics · 126 words · kanji with strokes · examples and quiz</p></span><span class="go">›</span></a>
+</div></details>
+</div></details>
+<details class="menu" data-k="viajar"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">✈️ Japanese for travel<small>旅行の日本語 · ryokō no nihongo</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel"><a class="song sm" href="viajar/"><span><h2>Phrases by situation ✦</h2><p>airport, hotel, train and subway, restaurant, shopping, directions and emergencies · 140 words and phrases with audio and quiz</p></span><span class="go">›</span></a></div></details>
+<details class="menu" data-k="conversacion"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">💬 Conversation<small>会話 · kaiwa</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel"><a class="song sm" href="conversacion/"><span><h2>Topics ✦</h2><p>Greetings and introductions, At university and work, With friends: casual Japanese, On the phone and by message, Asking, inviting and declining, Thanking and apologizing, Giving opinions and reacting, Health and feeling unwell, Expressing feelings · 126 expressions with audio, examples and quiz</p></span><span class="go">›</span></a><a class="song sm" href="personajes/"><span><h2>Characters 👥</h2><p>The 10 friends from the examples and dialogues: who they are, what they do and where they live</p></span><span class="go">›</span></a></div></details>
+<details class="menu" data-k="laboral"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">💼 Japanese for work<small>仕事の日本語 · shigoto no nihongo</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel"><a class="song sm" href="laboral/"><span><h2>Topics ✦</h2><p>Keigo: sonkeigo, kenjōgo and teineigo, Introducing yourself at work, Work emails, Meetings, Phone, Talking with clients, Job interviews, Résumé (rirekisho), Cultura de oficina (hōrensō, hierarchy, nomikai) · 126 expressions with audio, examples and quiz</p></span><span class="go">›</span></a></div></details>
+<details class="menu" data-k="cultura"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">⛩️ Culture<small>文化 · bunka</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel"><a class="song sm" href="cultura/"><span><h2>Topics ✦</h2><p>Yearly festivals, Manners and etiquette, Food and the table, Religion and temples, Daily life in Japan, Traditional arts, Seasons and nature, Relationships and values, Rites of passage · 125 expressions with audio, examples and quiz</p></span><span class="go">›</span></a></div></details>
+<details class="menu" data-k="anime"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">🎬 Japanese from anime and series<small>アニメの日本語 · anime no nihongo</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel"><a class="song sm" href="anime/"><span><h2>Topics ✦</h2><p>Ways to say &quot;I&quot; and &quot;you&quot;, Japonés casual y de amigos, Expresiones de emoción, Habla de personajes (keigo, dialects), Palabras de fantasía y acción, Vida escolar, Interjecciones y muletillas, Formas de llamar a alguien, Onomatopeyas · 125 expressions with audio, examples and quiz</p></span><span class="go">›</span></a></div></details>
+<details class="menu" data-k="biblioteca"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">📚 Library<small>図書館 · toshokan · readings by level and literature</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<details class="nivel" data-k="bib-niv"><summary><b>📖</b><span>Readings by level · N5 a N1</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="biblioteca/lecturas/n5/"><span><h2>Readings N5 ✦</h2><p>7 readings: マティアスの一日 · 日曜日のこうえん · コニの十二月 · ベンハのかぞく · ラーメンやで · フランのプレゼント · 雨の日</p></span><span class="go">›</span></a>
+<a class="song sm" href="biblioteca/lecturas/n4/"><span><h2>Readings N4 ✦</h2><p>7 readings: 初めての温泉 · ベンハのエンパナーダ · コニの忘れ物 · 富士山にのぼった · コンビニのアルバイト · お花見 · 地震のれんしゅう</p></span><span class="go">›</span></a>
+<a class="song sm" href="biblioteca/lecturas/n3/"><span><h2>Readings N3 ✦</h2><p>7 readings: 初めての温泉 · 東京のエンパナーダ · なくした財布 · 夏祭りと浴衣 · ゴミの分別 · パタゴニアの旅 · スピーチコンテスト</p></span><span class="go">›</span></a>
+<a class="song sm" href="biblioteca/lecturas/n2/"><span><h2>Readings N2 ✦</h2><p>7 readings: 地震と共に生きる国 · 「検討します」の本当の意味 · 回転寿司のサーモン · ゴミの分別に悩む · 初めての温泉 · 東京で包むエンパナーダ · お花見の場所取り</p></span><span class="go">›</span></a>
+<a class="song sm" href="biblioteca/lecturas/n1/"><span><h2>Readings N1 ✦</h2><p>7 readings: 揺れと共に生きる · 和紙を守る手 · 機械が訳せないもの · 空き家が語るもの · 砂漠の空を見上げて · 定時に帰る勇気 · 「もったいない」の行方</p></span><span class="go">›</span></a>
+</div></details>
+<details class="nivel" data-k="bib-lit"><summary><b>🏯</b><span>Japanese literature · public domain</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<p class="rnote">Solo obras de dominio público, con su fuente. Ordenadas por género y autor.</p>
+<a class="song sm" href="biblioteca/literatura/#g-cuento"><span><h2>🦊 Tales ✦</h2><p>蜘蛛の糸 · 杜子春 · 手袋を買いに · ごん狐 · 注文の多い料理店 · 銀河鉄道の夜 · 一房の葡萄 · 赤い蝋燭と人魚</p></span><span class="go">›</span></a>
+<a class="song sm" href="biblioteca/literatura/#g-novela"><span><h2>📖 Novels and stories ✦</h2><p>羅生門 · 夢十夜 · 文鳥 · 高瀬舟 · 走れメロス · 人間失格 · 山月記 · 檸檬 · 高野聖 · 桜の森の満開の下</p></span><span class="go">›</span></a>
+<a class="song sm" href="biblioteca/literatura/#g-misterio"><span><h2>🔍 Misterio ✦</h2><p>二銭銅貨 · Ｄ坂の殺人事件 · 半七捕物帳 お文の魂</p></span><span class="go">›</span></a>
+<a class="song sm" href="biblioteca/literatura/#g-poesia"><span><h2>🌸 Poetry ✦</h2><p>雨ニモマケズ · 一握の砂 · 若菜集</p></span><span class="go">›</span></a>
+<a class="song sm" href="biblioteca/literatura/#g-ensayo"><span><h2>💭 Ensayo ✦</h2><p>天災と国防</p></span><span class="go">›</span></a>
+<a class="song sm" href="biblioteca/literatura/#g-clasico"><span><h2>🏯 Classics ✦</h2><p>竹取物語 · 方丈記 · おくのほそ道</p></span><span class="go">›</span></a>
+<a class="song sm" href="biblioteca/literatura/#autores"><span><h2>👤 By author ✦</h2><p>20 authors, from Bashō to Dazai</p></span><span class="go">›</span></a>
+</div></details>
+</div></details>
+<details class="menu" data-k="diccionario"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">🔎 Dictionary<small>辞書 · jisho · Spanish → Japanese</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel"><a class="song sm" href="diccionario/"><span><h2>Look up a word ✦</h2><p>type in Spanish and get it in Japanese, with kana, rōmaji, audio and an example · 13.640 words from across the site</p></span><span class="go">›</span></a></div></details>
+<details class="menu" data-k="canciones"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">🎧 Songs<small>YOASOBI · Minami, by year and album</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<div class="panel">
+<details class="nivel" data-k="yoasobi"><summary><b>YOASOBI</b><span>ヨアソビ</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="anio" data-k="yoasobi-2019"><summary><b>2019</b><span>1 launch</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="yoasobi-2019-0"><summary><span class="rt">夜に駆ける</span><small>Digital single · 15 Dec 2019</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>夜に駆ける</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="yoasobi-2020"><summary><b>2020</b><span>5 releases</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="yoasobi-2020-0"><summary><span class="rt">あの夢をなぞって</span><small>Digital single · 18 ene 2020</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>あの夢をなぞって</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2020-1"><summary><span class="rt">ハルジオン</span><small>Digital single · 11 May 2020</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>ハルジオン</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2020-2"><summary><span class="rt">たぶん</span><small>Digital single · 20 Jul 2020</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>たぶん</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2020-3"><summary><span class="rt">群青</span><small>Digital single · 1 Sep 2020</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>群青</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2020-4"><summary><span class="rt">ハルカ</span><small>Digital single · 18 Dec 2020</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>ハルカ</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="yoasobi-2021"><summary><b>2021</b><span>11 releases</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="yoasobi-2021-0"><summary><span class="rt">怪物</span><small>Digital single · 6 ene 2021</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>怪物</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2021-1"><summary><span class="rt">THE BOOK</span><small>EP</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<p class="rnote">Collects the singles of 2019 and 2020</p>
+</div></details>
+<details class="rel" data-k="yoasobi-2021-2"><summary><span class="rt">優しい彗星</span><small>Digital single · 20 ene 2021</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>優しい彗星</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2021-3"><summary><span class="rt">もう少しだけ</span><small>Digital single · 10 May 2021</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>もう少しだけ</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2021-4"><summary><span class="rt">アンコール</span><small>Digital single · 2 Jul 2021</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>アンコール</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2021-5"><summary><span class="rt">三原色</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>三原色</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2021-6"><summary><span class="rt">ラブレター</span><small>Digital single · 9 ago 2021</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>ラブレター</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2021-7"><summary><span class="rt">大正浪漫</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>大正浪漫</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2021-8"><summary><span class="rt">ツバメ</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>ツバメ</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2021-9"><summary><span class="rt">E-SIDE</span><small>EP</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<p class="rnote">English versions</p>
+</div></details>
+<details class="rel" data-k="yoasobi-2021-10"><summary><span class="rt">THE BOOK 2</span><small>EP</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<p class="rnote">Collects the singles of 2021</p>
+</div></details>
+</div></details>
+<details class="anio" data-k="yoasobi-2022"><summary><b>2022</b><span>5 releases</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="yoasobi-2022-0"><summary><span class="rt">ミスター</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>ミスター</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2022-1"><summary><span class="rt">好きだ</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>好きだ</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2022-2"><summary><span class="rt">祝福</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>祝福</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2022-3"><summary><span class="rt">海のまにまに</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>海のまにまに</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2022-4"><summary><span class="rt">E-SIDE 2</span><small>EP</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<p class="rnote">English versions</p>
+</div></details>
+</div></details>
+<details class="anio" data-k="yoasobi-2023"><summary><b>2023</b><span>8 releases</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="yoasobi-2023-0"><summary><span class="rt">アドベンチャー</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>アドベンチャー</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2023-1"><summary><span class="rt">はじめての - EP</span><small>EP</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>ミスター</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>好きだ</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>海のまにまに</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>セブンティーン</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2023-2"><summary><span class="rt">セブンティーン</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>セブンティーン</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2023-3"><summary><span class="rt">アイドル</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>アイドル</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2023-4"><summary><span class="rt">THE BOOK 3</span><small>EP</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<p class="rnote">Collects the singles of 2022 and 2023</p>
+</div></details>
+<details class="rel" data-k="yoasobi-2023-5"><summary><span class="rt">勇者</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>勇者</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2023-6"><summary><span class="rt">Biri-Biri ✦</span><small>Digital single · 18 Nov 2023</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song" href="https://julitonazar.github.io/aprende.japones/biribiri/#d=ydVVbTxtXEP4r2_N8kHwH8hK1felDf0BbxENUucQKBERxqjaq5DlrjO01xF6Xu11jMMbYYUGkAWNz-THj3fX-i2pm7SCS9mX27M6358zlm-_MzASlwFQB4RxhBxUg3CNsIzQxtc6LmrN9jGCgyolZOROSAmEP4QihZd-v8qKJkEaokTtM7jKCRT8p09E_fI6ISIHqDPXTkYUqguXuWwgd23pgNOOiUtirOVTmsGkg1FCVEQ7IEZPC7ukIBVSGf5bdOLErF3Tc2Skf1CTcpBTO1gX9Cm17rTe43WNfZ3jSRFXgmNb9PAg9JQUf1EAo2Ws9hH1UBjmmKaN1hAeEA4QSgoWqi_oxqhbqHUIEAwShNIb9wvC6jspE1Uf9FvUt9gcplZant3yrfZdcXv5dSy6xMyTF8GPDq5rudWmYu0RoocojnKLKsz8shW1VnY1DhG2Ns7mnUp2nUeU9KDMmIoWTM-xiFtU7hH2vvoOQ0SgmSnQHlT7optxrE8EPOOq3nBpQQ-hQftT4GqbW2R-TYtDPcwuVfbOJUPC2DE6eWxOclAL1HP_PlnqhEDLsnJLCOTukMFUOoY2QplcF9Erh0BcGTkvhHrUQ1t2rvcfNQwEpBt2UY-pUR72MentkoTXoc01CQSlcYxchbVt7HHlTexWPL2mJFTleaMmlrxgbovrVuKYKleH-_d7bKqMyvZMMHUocshgYlmJYLzCjMtrrRW0-sUD78UNDlWUQsfdpTNqgnx8ThJkUouoSRdpja2pziTdxbSEuHxcLi8txRsdoR5N3ZAuWNp94k3g9Jz89F18ykqquLN7Rt4o_U72P72hUVWqcy7QU3lrJy6dQnTP0BtXDiK7hgBTO-0ue7TTRmSa_yvPVZkt88dv0OHThIE_ToNd7rnGst6inUL99zk7icPsC4QSVck4MZqH_P3c6TKU1b-3GKYI16Boaz06dpl_vEIXAcj5eD69WEbjKYeIzE54ncdf9Z5X4q27YGZXC2z_yw7c333n1AuolypBViyExKbzqobt7xxkW3MoBKmNY30bosn9SCnf3zuubg_6OTwL-PCWFWzseCZYyUC-inqUQwdJeLv6mrSxqXCMWwvC0FF9PfDPxra-NP0z8OPET61vgUTA6LDrZsfKR0qr0SDtJJ_JP_aHPx2p7FIjf1Uj4085K2UWebDAQ2uyMSOFRwgX72kLYdSrVEUEiUSmcShahwAKXRWXYjcrYGZPCPaU9B908gjmWxRoPtH8s8Q6uRtJYzCLkadTlWxEWz8QL8SdhqHSVmp07so3q8JIpE2HlPEXI-NfIuK4kFGOBKD_KQTQghd04JIFmwedvwfF1Qv3VM0Q71UU4YSdNNt1A9cH9DsIHPoKvnl1F0gGbCJxjNDyq6_nI-nMaJZala8x3w7st28Ym3SWrWQphLAQMjH4pVPKtCIhnYiEx90JIERLPxMqvyT-SXIwojTQRr-FPxP-JSZQH-gZVxy-QV_-Lx3HUYYZMSTHo9YZNg4hJGtZ-6p8msTTsYsm_92gX2LA3-qTqehFVY2SVyVcnjX6l7VSP-Y66RF1HnWOJBaX4Pr6iLcT52oCMNu-__RKPzzOAL34qqbaU-PmVtphckf-xErOz_wI">
+ <span class="ico">⚡</span>
+ <span><h2>ビリビリ · Biri-Biri</h2><p>YOASOBI · 73 lines · 74 quizzes</p></span>
+ <span class="go">›</span>
+</a>
+</div></details>
+<details class="rel" data-k="yoasobi-2023-7"><summary><span class="rt">HEART BEAT</span><small>Digital single · 26 Dec 2023</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>HEART BEAT</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="yoasobi-2024"><summary><b>2024</b><span>5 releases</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="yoasobi-2024-0"><summary><span class="rt">E-SIDE 3</span><small>EP · 12 Apr 2024</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<p class="rnote">English versions</p>
+</div></details>
+<details class="rel" data-k="yoasobi-2024-1"><summary><span class="rt">UNDEAD</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>UNDEAD</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2024-2"><summary><span class="rt">舞台に立って</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>舞台に立って</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2024-3"><summary><span class="rt">モノトーン</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>モノトーン</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2024-4"><summary><span class="rt">New me</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>New me</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="yoasobi-2025"><summary><b>2025</b><span>3 releases</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="yoasobi-2025-0"><summary><span class="rt">PLAYERS</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>PLAYERS</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2025-1"><summary><span class="rt">Watch me!</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>Watch me!</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2025-2"><summary><span class="rt">劇上</span><small>Digital single · 2 Oct 2025</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>劇上</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="yoasobi-2026"><summary><b>2026</b><span>5 releases</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="yoasobi-2026-0"><summary><span class="rt">アドレナ</span><small>Digital single · 4 ene 2026</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>アドレナ</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2026-1"><summary><span class="rt">BABY</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>BABY</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2026-2"><summary><span class="rt">E-SIDE 4</span><small>EP</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<p class="rnote">English versions</p>
+</div></details>
+<details class="rel" data-k="yoasobi-2026-3"><summary><span class="rt">オリオン</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>オリオン</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="yoasobi-2026-4"><summary><span class="rt">THE BOOK for,</span><small>EP</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<p class="rnote">Collects recent singles</p>
+</div></details>
+</div></details>
+</div></details>
+<details class="nivel" data-k="minami"><summary><b>Minami</b><span>美波</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="anio" data-k="minami-2017"><summary><b>2017</b><span>2 releases</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="minami-2017-0"><summary><span class="rt">Emotional Water</span><small>Mini album</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>水中リフレクション</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>先生、あのね</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>海と夏と君と</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>正直日記</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="minami-2017-1"><summary><span class="rt">main actor ✦</span><small>Single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="mainactor/"><span><h2>main actor</h2><p>kanji · vocabulary · line by line</p></span><span class="go">›</span></a>
+<div class="song sm soon" aria-disabled="true"><span><h2>プロローグ</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="minami-2018"><summary><b>2018</b><span>1 launch</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="minami-2018-0"><summary><span class="rt">ETERNAL BLUE</span><small>Single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>Monologue</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="minami-2019"><summary><b>2019</b><span>1 launch</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="minami-2019-0"><summary><span class="rt">カワキヲアメク ✦</span><small>Single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>カワキヲアメク</h2><p>coming soon</p></span></div>
+<a class="song sm" href="mainactor/"><span><h2>main actor</h2><p>kanji · vocabulary · line by line</p></span><span class="go">›</span></a>
+<div class="song sm soon" aria-disabled="true"><span><h2>ライラック</h2><p>coming soon</p></span></div>
+<a class="song sm" href="holoness/"><span><h2>ホロネス</h2><p>kanji · vocabulary · line by line</p></span><span class="go">›</span></a>
+<div class="song sm soon" aria-disabled="true"><span><h2>Prologue</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="minami-2020"><summary><b>2020</b><span>1 launch</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="minami-2020-0"><summary><span class="rt">アメヲマツ、 ✦</span><small>Digital single · 1 Jul 2020</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="amewomatsu/"><span><h2>アメヲマツ、</h2><p>kanji · vocabulary · line by line</p></span><span class="go">›</span></a>
+</div></details>
+</div></details>
+<details class="anio" data-k="minami-2021"><summary><b>2021</b><span>1 launch</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="minami-2021-0"><summary><span class="rt">DROP ✦</span><small>EP · 21 Jul 2021</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<a class="song sm" href="amewomatsu/"><span><h2>アメヲマツ、</h2><p>kanji · vocabulary · line by line</p></span><span class="go">›</span></a>
+<div class="song sm soon" aria-disabled="true"><span><h2>フライハイト</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>DROP</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>この街に晴れはこない</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>君と僕の154小節戦争</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="minami-2022"><summary><b>2022</b><span>1 launch</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="minami-2022-0"><summary><span class="rt">グッドラッカー</span><small>Digital single · 11 Nov 2022</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>グッドラッカー</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="minami-2023"><summary><b>2023</b><span>2 releases</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="minami-2023-0"><summary><span class="rt">ルードルーズダンス</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>ルードルーズダンス</h2><p>coming soon</p></span></div>
+</div></details>
+<details class="rel" data-k="minami-2023-1"><summary><span class="rt">LOSE LOOSE Day</span><small>Album · 22 Mar 2023</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>ルードルーズダンス</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>グッドラッカー</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>ブルーグラス</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>BLANK POST</h2><p>coming soon</p></span></div>
+<div class="song sm soon" aria-disabled="true"><span><h2>タイムグラム</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="minami-2024"><summary><b>2024</b><span>1 launch</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="minami-2024-0"><summary><span class="rt">Good Morning</span><small>Digital single · 14 jun 2024</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>Good Morning</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="minami-2025"><summary><b>2025</b><span>1 launch</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="minami-2025-0"><summary><span class="rt">Kissing the machine</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>Kissing the machine</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+<details class="anio" data-k="minami-2026"><summary><b>2026</b><span>1 launch</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<details class="rel" data-k="minami-2026-0"><summary><span class="rt">The Lost Seasons</span><small>Digital single</small><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
+<div class="song sm soon" aria-disabled="true"><span><h2>The Lost Seasons</h2><p>coming soon</p></span></div>
+</div></details>
+</div></details>
+</div></details>
+<p class="rnote">✦ = already has a page. Exact dates are given only where I confirmed them; the rest keep just their year.</p>
+</div></details>
+
+<div class="snd"><button id="shareHome" type="button">🔗 Share this page</button><p id="shOut" aria-live="polite">Manda al grupo el enlace del menú principal, con canciones, kanji y lecciones.</p></div>
+<div class="snd"><button id="sndTest" type="button">🔊 Test sound</button><p id="sndOut" aria-live="polite">Tócalo para revisar si tu celular puede leer japonés en voz alta.</p></div>
+<p class="note">If you were sent a link on WhatsApp, open it directly: already comes with the lines loaded.</p>
+</div><script>
+function shareHome(out){const url=new URL(document.querySelector('link[rel=home]')?.href||"./",location.href).href.split("#")[0];
+ const msg=t=>{if(out)out.innerHTML=t};
+ if(navigator.share){navigator.share({title:"Learn Japanese with Julito",url}).then(()=>msg("Done!")).catch(()=>{});return}
+ (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>msg("Menu link copied! Paste it in WhatsApp: "+url)).catch(()=>msg('Copy this link: <input readonly style="width:100%" value="'+url+'">'))}
+document.getElementById("shareHome").onclick=()=>shareHome(document.getElementById("shOut"));
+/* --- voz japonesa: pensado para iPhone (Safari) y Android (Chrome) --- */
+const JV={v:null,list:[],
+  best(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices();if(vs.length)this.list=vs;const ja=this.list.filter(v=>/^ja/i.test(v.lang)||/japan|日本/i.test(v.name)),sc=v=>(/natural|neural|online|premium|enhanced|mejorad|siri|google/i.test(v.name)?10:0)+(/nanami|keita|kyoko|otoya|o-ren|hattori/i.test(v.name)?3:0);this.v=ja.sort((a,b)=>sc(b)-sc(a))[0]||null;return this.v},
+  toast(m){let t=document.getElementById("jvToast");if(!t){t=document.createElement("div");t.id="jvToast";t.setAttribute("role","status");t.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:99;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:12px;background:#1d1b18;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.3)";document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(this._tt);this._tt=setTimeout(()=>t.hidden=true,7000)},
+  help:"Nothing was heard. Check: 1) that your phone isn't on silent and has the volume up; 2) that you open the page in Safari or Chrome, not inside WhatsApp or Instagram; 3) that you have a Japanese voice installed (on iPhone: Settings › Accessibility › Spoken Content › Voices › Japanese).",
+  say(texts,rate,onfail){
+    if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance){this.toast("This browser can't read aloud. Open the page in Safari or Chrome.");onfail&&onfail("not supported");return}
+    const s=speechSynthesis;texts=[].concat(texts).map(x=>String(x).replace(/[＿～]/g,"").trim()).filter(Boolean);if(!texts.length)return;
+    try{if(s.speaking||s.pending)s.cancel();s.resume()}catch(e){}
+    const v=this.best();let started=false;this._q=[];
+    texts.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(v)u.voice=v;u.rate=rate||.9;u.volume=1;u.pitch=1;
+      u.onstart=()=>{started=true};u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled"){this.toast("No sound ("+e.error+"). "+this.help);onfail&&onfail(e.error)}};
+      this._q.push(u);s.speak(u)});
+    clearTimeout(this._ck);this._ck=setTimeout(()=>{if(!started&&!s.speaking){this.toast(this.help);onfail&&onfail("didn't start")}},2500);
+  }};
+if("speechSynthesis" in window){JV.best();try{speechSynthesis.addEventListener("voiceschanged",()=>JV.best())}catch(e){speechSynthesis.onvoiceschanged=()=>JV.best()}}
+
+document.getElementById("sndTest").onclick=()=>{const o=document.getElementById("sndOut");
+  if(!("speechSynthesis" in window)){o.textContent="❌ This browser has no voice. Open the page in Safari (iPhone) or Chrome (Android), not inside WhatsApp or Instagram.";return}
+  const vs=speechSynthesis.getVoices(),v=JV.best();
+  o.textContent="⏳ Testing… "+(vs.length?`${vs.length} voices on the device, ${vs.filter(x=>/^ja/i.test(x.lang)).length} in Japanese`+(v?` (uso: ${v.name}).`:"."):"The device hasn't provided the list of voices yet (normal on iPhone at first).");
+  JV.say("こんにちは。にほんごを べんきょう しましょう。",.9,err=>{o.textContent="❌ No sound ("+err+"). "+JV.help});
+  setTimeout(()=>{if(!o.textContent.startsWith("❌"))o.textContent=o.textContent.replace("⏳ Testing…","✅ If you heard “konnichiwa”, the audio works.")+" If you didn't hear anything, check silent mode and the volume.";},2600);
+};
+try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const NL=25,t=Array.from({length:NL},(_,i)=>c(i+1)),s=t.reduce((a,b)=>a+b,0);
+const t4=Array.from({length:25},(_,i)=>c(i+26)),s4=t4.reduce((a,b)=>a+b,0);if(s4)document.getElementById("avance4").innerHTML="Your progress: "+t4.map((x,i)=>x?"L"+(i+26)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s4/150*100)+'%"></i></span>';
+if(s)document.getElementById("avance").innerHTML="Your progress: "+t.map((x,i)=>x?"L"+(i+1)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s/(NL*6)*100)+'%"></i></span>';}catch(e){}
+
+/* recuerda qué menús dejaste abiertos */
+try{const K="menu:open",st=JSON.parse(localStorage.getItem(K)||"{}");document.querySelectorAll("details[data-k]").forEach(d=>{if(st[d.dataset.k])d.open=true;d.addEventListener("toggle",()=>{st[d.dataset.k]=d.open;localStorage.setItem(K,JSON.stringify(st))})});
+if(location.hash){const d=document.querySelector('details[data-k="'+decodeURIComponent(location.hash.slice(1))+'"]');if(d){d.open=true;let p=d.parentElement.closest("details");if(p)p.open=true;}}}catch(e){}
+try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const t3=Array.from({length:24},(_,i)=>c(i+51)),s3=t3.reduce((a,b)=>a+b,0);if(s3)document.getElementById("avance3").innerHTML="Your progress: "+t3.map((x,i)=>x?"L"+(i+51)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s3/144*100)+'%"></i></span>';}catch(e){}
+try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const t2=Array.from({length:25},(_,i)=>c(i+75)),s2=t2.reduce((a,b)=>a+b,0);if(s2)document.getElementById("avance2").innerHTML="Your progress: "+t2.map((x,i)=>x?"L"+(i+75)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s2/150*100)+'%"></i></span>';}catch(e){}
+try{const g=n=>JSON.parse(localStorage.getItem("mnn:prog"+n)||"{}"),c=n=>Object.keys(g(n)).length;const t1=Array.from({length:25},(_,i)=>c(i+100)),s1=t1.reduce((a,b)=>a+b,0);if(s1)document.getElementById("avance1").innerHTML="Your progress: "+t1.map((x,i)=>x?"L"+(i+100)+" "+x+"/6":"").filter(Boolean).join(" · ")+' <span class="pb"><i style="width:'+(s1/150*100)+'%"></i></span>';}catch(e){}
+</script><script src="site.js" defer></script></body></html>
