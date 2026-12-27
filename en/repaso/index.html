@@ -172,7 +172,7 @@ function home(){const c=counts(),g=G;sv(CK,cfg);
  <section class="box"><label>What to review<select id="deck">${Object.entries(DECKS).map(([k,v])=>`<option value="${k}"${k===cfg.deck?' selected':''}>${v}</option>`).join('')}</select></label>
  ${subs.length?`<label>Which<select id="sub">${subs.map(s=>`<option${s===cfg.sub?' selected':''}>${E(s)}</option>`).join('')}</select></label>`:''}
  ${cfg.deck==='err'?'':`<label>How<select id="mode">${Object.entries(MODES).map(([k,v])=>`<option value="${k}"${k===cfg.mode?' selected':''}>${v}</option>`).join('')}</select></label>`}
- <label>New words per day<input id="lim" type="number" min="0" max="200" value="${cfg.lim}"></label>
+ <label>Palabras nuevas por día<input id="lim" type="number" min="0" max="200" value="${cfg.lim}"></label>
  <p class="cnt">${q.length?`${q.length} cards for this session${nn?` (${nn} nuevas)`:''}.`:'No pending cards here. Choose something else to review or come back tomorrow.'}</p>
  <button class="cta" id="go"${q.length?'':' disabled'}>Empezar ›</button></section>
  <p class="note">Cards you answer correctly come back at longer and longer intervals; the ones you miss come back soon. Mistakes from the lesson quizzes and exams also end up here.</p>`;
@@ -182,7 +182,7 @@ function front(it){if(it.j){const x=jc()[it.j];return{f:`<p class="qq">${E(x.f)}
  const e=I[it.i],kj=e[0]?`<div class="dk" lang="ja">${E(e[0])}</div>`:'';
  const full=`${kj}<div class="dr" lang="ja">${E(e[1])} <span class="dro">${E(e[2])}</span></div><p class="des">${E(e[3])}</p><p class="dt">${E(e[4].split(' | ').join(' · '))}</p>`;
  if(it.m==='ej')return{f:`<p class="mn">How do you say it in Japanese?</p><p class="big">${E(e[3])}</p>`,b:full,say:e[0]||e[1],sayBack:1};
- if(it.m==='kr')return{f:`<p class="mn">¿How do you read?</p><div class="dk xl" lang="ja">${E(e[0])}</div>`,b:full,say:e[1],sayBack:1};
+ if(it.m==='kr')return{f:`<p class="mn">How do you read?</p><div class="dk xl" lang="ja">${E(e[0])}</div>`,b:full,say:e[1],sayBack:1};
  return{f:`<p class="mn">What does it mean?</p>${e[0]?`<div class="dk xl" lang="ja">${E(e[0])}</div>`:`<div class="dk xl" lang="ja">${E(e[1])}</div>`}`,b:full,say:e[0]||e[1]}}
 function ivl(it,g){if(it.j){const x=jc()[it.j];const b=g===0?0:g===1?x.box:g===2?Math.min(5,x.box+1):Math.min(5,x.box+2);return g===0?'now':g===1?Math.max(1,Math.round(IV[b]/2||1))+' d':IV[b]+' d'}
  const x=srs()[keyOf(it.i,it.m)]||[2.5,0,0,0,0];const n=sm2(x,g);return g===0?'now':n[1]+' d'}

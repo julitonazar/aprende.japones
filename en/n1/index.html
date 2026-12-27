@@ -138,7 +138,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 </div></header>
 <div class="wrap">
   <p class="xmas">🌸 メリー クリスマス！ A gift from Julito for the group: lessons 100 to 124 of level N1, with quizzes.</p>
-  <nav class="tabs" id="vtabs" aria-label="Part of the lesson"><button data-v="voc">📖 Vocabulary</button><button data-v="gram">✏️ Grammar</button><button data-v="dlg">💬 Dialogue</button><button data-v="dict">🎧 Dictation</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
+  <nav class="tabs" id="vtabs" aria-label="Part of the lesson"><button data-v="voc">📖 Vocabulary</button><button data-v="gram">✏️ Grammar</button><button data-v="dlg">💬 Dialogue</button><button data-v="dict">🎧 Dictation</button><button data-v="draw">🖼️ Drawing</button><button data-v="quiz">✅ Quiz</button></nav>
   <main id="main"></main>
 </div>
 <script src="../prog.js"></script>
@@ -309,9 +309,9 @@ function cardsView(){
   h+=`<div class="stats"><span><b>${due.length}</b> for today</span><span><b>${ids.length}</b> in the deck</span><span><b>${ids.filter(i=>d[i].box>=3).length}</b> already mastered</span></div>`;
   if(due.length){const c=d[due[0]];
     h+=`<div class="qc fc"><p class="src">${esc(c.src)}${c.miss?` · failed ${c.miss} ${c.miss===1?"time (occurrence)":"veces"}`:""}</p><p class="qs">${RI(c.f)}</p>${c.say?`<button class="cta" data-say="${esc(c.say)}">🔊 Escuchar</button>`:""}
-    <div id="fcBack" hidden><div class="fb g">${RI(c.b)}</div><p class="cnt">¿Did you know it?</p><div class="spk"><button class="cta no" data-fc="0" data-id="${esc(due[0])}">✗ I didn't know it</button><button class="cta" data-fc="1" data-id="${esc(due[0])}">✓ I knew it</button></div></div>
+    <div id="fcBack" hidden><div class="fb g">${RI(c.b)}</div><p class="cnt">Did you know it?</p><div class="spk"><button class="cta no" data-fc="0" data-id="${esc(due[0])}">✗ I didn't know it</button><button class="cta" data-fc="1" data-id="${esc(due[0])}">✓ I knew it</button></div></div>
     <div class="next" id="fcShowW"><button class="cta" id="fcShow">See the answer</button></div></div>`;
-  }else{const nx=Math.min(...ids.map(i=>d[i].due));h+=`<div class="qc"><p class="qs">🎉 ¡Done for today!</p><p>The next card comes back ${new Date(nx).toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})}.</p></div>`}
+  }else{const nx=Math.min(...ids.map(i=>d[i].due));h+=`<div class="qc"><p class="qs">🎉 Done for today!</p><p>The next card comes back ${new Date(nx).toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})}.</p></div>`}
   if(top.length)h+=`<h2 class="mh">The ones you miss most</h2><ul class="miss">`+top.map(i=>`<li>${d[i].say?`<button class="kt" data-say="${esc(d[i].say)}">🔊</button>`:""}<p class="qs">${RI(d[i].f)}</p><p class="ans">${RI(d[i].b)}</p><p class="es">${esc(d[i].src)} · failed ${d[i].miss} ${d[i].miss===1?"time (occurrence)":"veces"}</p></li>`).join("")+`</ul>`;
   h+=`<div class="next"><button class="kt" id="fcReset">Delete all cards</button></div>`;
   z.innerHTML=h;
@@ -321,14 +321,14 @@ function fcAnswer(id,good){const d=DECK.all(),c=d[id];if(!c)return;const now=Dat
   DECK.save(d);FC.n++;cardsView();window.scrollTo({top:0})}
 
 function warmup(l){const d=DECK.all(),now=Date.now(),n=Object.keys(d).filter(i=>d[i].due<=now).length;if(!n)return "";
-  return `<div class="warm"><b>🔥 Warm-up</b> · you have ${n} ${n===1?"pending card":"pending cards"} from what you missed before. <button class="cta" data-warm="${l}">Repasar ${Math.min(3,n)} before starting</button></div>`}
+  return `<div class="warm"><b>🔥 Warm-up</b> · you have ${n} ${n===1?"pending card":"pending cards"} de lo que fallaste antes. <button class="cta" data-warm="${l}">Repasar ${Math.min(3,n)} before starting</button></div>`}
 /* --- avance por lección (en este equipo) --- */
-const PARTS=[["voc","Vocabulario"],["gram","Gramática"],["dlg","Diálogo"],["dict","Dictado"],["draw","Dibujos"],["quiz","Quiz"]];
+const PARTS=[["voc","Vocabulary"],["gram","Grammar"],["dlg","Dialogue"],["dict","Dictation"],["draw","Drawings"],["quiz","Quiz"]];
 function getProg(n){return store.get("prog"+n,{})}
 function progN(n){const p=getProg(n);return PARTS.filter(([k])=>p[k]!=null).length}
 function markProg(n,k,v){if(typeof n!=="number")return;const p=getProg(n);p[k]=Math.max(p[k]??-1,v);store.set("prog"+n,p);renderTabs()}
 function progBar(n){const p=getProg(n),c=progN(n);
-  return `<div class="pg"><div class="prog"><span>Your progress: ${c} de ${PARTS.length}</span><span class="bar"><i style="width:${c/PARTS.length*100}%"></i></span></div><div class="pgp">${PARTS.map(([k,t])=>`<span class="${p[k]!=null?"on":""}">${p[k]!=null?"✓":"○"} ${t}${(k==="quiz"||k==="dict")&&p[k]!=null?` ${p[k]}%`:""}</span>`).join("")}</div></div>`}
+  return `<div class="pg"><div class="prog"><span>Your progress: ${c} of ${PARTS.length}</span><span class="bar"><i style="width:${c/PARTS.length*100}%"></i></span></div><div class="pgp">${PARTS.map(([k,t])=>`<span class="${p[k]!=null?"on":""}">${p[k]!=null?"✓":"○"} ${t}${(k==="quiz"||k==="dict")&&p[k]!=null?` ${p[k]}%`:""}</span>`).join("")}</div></div>`}
 const XQ=[
 // 100 を皮切りに / を機に / にあって / を限りに
 {s:"Complete: “Starting with the show in Santiago, the tour across all of Chile begins.”",j:"サンティアゴ こうえん＿、チリ ぜんこく ツアーが はじまる。",o:["を かわきりに","を かぎりに","に あって","を きに"],jo:1,e:"を皮切りに（をかわきりに）: the first point in a series."},
@@ -659,7 +659,7 @@ function examQs(v){
 const SECN={moji:["文字・語彙","もじ・ごい · moji goi","Vocabulary and writing"],bunpo:["文法・読解","ぶんぽう・どっかい · bunpō dokkai","Grammar and reading"],chokai:["聴解","ちょうかい · chōkai","Listening comprehension"]};
 function examHome(){
   const res=store.get(LV==="N5"?"exam":"exam"+LV,{});
-  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 JLPT-style exam ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · practice exam</small></h1><p>A practice exam with what we have seen: lessons 100 a 124 and ${/^\d/.test(KWS)?"kanji of the weeks "+KWS:KWS}. It has the three parts of the JLPT, with our own questions (not from the real exam). Whatever you miss goes into your review cards.</p></div>
+  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 JLPT-style exam ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · practice exam</small></h1><p>A practice exam with what we have seen: lessons 100 a 124 y ${/^\d/.test(KWS)?"kanji of the weeks "+KWS:KWS}. It has the three parts of the JLPT, with our own questions (not from the real exam). Whatever you miss goes into your review cards.</p></div>
   <div class="secs">${Object.values(SECN).map(([j,r,e])=>`<div><b lang="ja">${j}</b><small>${r}</small><span>${e}</span></div>`).join("")}</div>
   <h2 class="mh">Choose a version</h2><div class="simsw"><button class="kt" id="simBtn" aria-pressed="${store.get("sim",false)?"true":"false"}">⏱️ Modo simulacro: ${store.get("sim",false)?"activado":"desactivado"}</button><p class="cnt">${SIMTXT()}</p></div><div class="vers">${Array.from({length:NVER},(_,i)=>i+1).map(v=>`<button class="vbtn" data-exam="${v}"><b>Version ${v}</b><span>${res[v]!=null?`Your best score: ${res[v]}%`:"Not done yet"}</span></button>`).join("")}</div>
   <p class="cnt">For this practice, a pass means getting 60% or more overall and at least 40% in each part. The real JLPT has its own minimum scores.</p>${NOVOICE}`;
@@ -677,7 +677,7 @@ function examDone(){if(window.AJ)AJ.act();
 }
 
 /* --- modo simulacro: reloj por sección, sin ver respuestas hasta el final --- */
-const REALT={N5:"20, 40 and 30 minutes",N4:"25, 55 and 35 minutes",N3:"30, 70 and 40 minutes",N2:"105 minutes for vocabulary, grammar and reading together, and 50 for listening",N1:"110 minutes for vocabulary, grammar and reading together, and 55 for listening"};
+const REALT={N5:"20, 40 y 30 minutes",N4:"25, 55 y 35 minutes",N3:"30, 70 y 40 minutes",N2:"105 minutes for vocabulary, grammar and reading together, and 50 for listening",N1:"110 minutes for vocabulary, grammar and reading together, and 55 for listening"};
 const PACE={N5:{moji:45,bunpo:75,read:90,chokai:60},N4:{moji:45,bunpo:75,read:90,chokai:60},N3:{moji:40,bunpo:80,read:100,chokai:60},N2:{moji:35,bunpo:85,read:110,chokai:60},N1:{moji:35,bunpo:90,read:120,chokai:60}};
 function SIMTXT(){return store.get("sim",false)?`Timed by section, at a pace similar to the real JLPT (approx.). You don't see whether you got it right until the end. On the JLPT ${LV} , the parts last ${REALT[LV]}.`:"Turn it on to take the exam with a timer, like on JLPT day."}
 function secTime(sec){const P=PACE[LV]||PACE.N5;return Q.qs.filter(q=>q.sec===sec).reduce((a,q)=>a+(q.read?P.read:P[sec]),0)}
@@ -702,7 +702,7 @@ function simNextSec(){clearInterval(SIMT);const sec=Q.secs[Q.si];Q.qs.forEach(q=
 function simEnd(){clearInterval(SIMT);examDone();
  const W={};Q.miss.forEach(q=>{let t=q.read?"Reading a dialogue":q.say?"Listening comprehension":q.s.replace(/[“"].*$/,"").replace(/:.*$/,"").trim();if(/^¿/.test(t)&&!/\?$/.test(t))t+="?";W[t]=(W[t]||0)+1});
  const top=Object.entries(W).sort((a,b)=>b[1]-a[1]).slice(0,3),sk=Q.qs.filter(q=>q.skip).length;
- const box=document.createElement("div");box.className="qc";box.innerHTML=`<h2 class="mh">⏱️ Where you missed the most</h2>${top.length?`<ol>${top.map(([t,n])=>`<li>${esc(t)}: ${n} ${n===1?"error":"errores"}</li>`).join("")}</ol>`:"<p>¡No mistakes!</p>"}${sk?`<p>You ran out of time on ${sk} ${sk===1?"question":"questions"}.</p>`:""}<p class="cnt">Your mistakes are already in the review cards.</p>`;
+ const box=document.createElement("div");box.className="qc";box.innerHTML=`<h2 class="mh">⏱️ Where you missed the most</h2>${top.length?`<ol>${top.map(([t,n])=>`<li>${esc(t)}: ${n} ${n===1?"error":"errores"}</li>`).join("")}</ol>`:"<p>No mistakes!</p>"}${sk?`<p>You ran out of time on ${sk} ${sk===1?"question":"questions"}.</p>`:""}<p class="cnt">Your mistakes are already in the review cards.</p>`;
  const res=$("quiz").querySelector(".secs");if(res)res.after(box);if(window.AJ)AJ.act()}
 document.addEventListener("click",e=>{if(e.target.id==="simBtn"){const on=!store.get("sim",false);store.set("sim",on);e.target.setAttribute("aria-pressed",String(on));e.target.textContent="⏱️ Mock exam mode: "+(on?"activado":"desactivado");e.target.nextElementSibling.textContent=SIMTXT()}});
 /* --- Describe el dibujo: escenas propias en SVG; cada uno escribe la frase --- */
@@ -710,49 +710,49 @@ const DRAW={
 1:[
  {s:[["bld",222,40,"だいがく"],["e",96,120,64,"🧑‍🎓"],["tag",96,150,"ケン"]],ans:["ケンさんは がくせいです。","ケンさんは だいがくの がくせいです。"],es:"Ken is a student.",h:"What is Ken?"},
  {s:[["bld",222,40,"びょういん"],["e",96,120,64,"🧑‍⚕️"],["tag",96,150,"あのひと"]],ans:["あの ひとは いしゃです。","あの ひとは びょういんの いしゃです。","あの かたは いしゃです。","あの かたは びょういんの いしゃです。"],es:"That person is a doctor.",h:"What is that person?"},
- {s:[["e",100,112,64,"🙋‍♀️"],["tag",100,150,"パウラ"],["flag",225,90]],ans:["パウラさんは チリじんです。","パウラさんは チリから きました。"],es:"Paula is Chilean.",h:"¿Where is Paula from?"},
- {s:[["e",80,112,58,"🧑‍🎓"],["tag",80,150,"カタ"],["e",240,112,58,"🧑‍🎓"],["tag",240,150,"わたし"],["t",160,95,"＋",28]],ans:["わたしも がくせいです。","カタさんは がくせいです。わたしも がくせいです。"],es:"I am a student too.",h:"She is a student. ¿And you?"},
- {s:[["e",90,112,64,"🧑‍🏫"],["tag",90,150,"フラン"],["e",232,92,46,"🧑‍⚕️"],["x",232,80]],ans:["フランさんは いしゃじゃ ありません。","フランさんは いしゃでは ありません。","フランさんは いしゃじゃ ありません。せんせいです。","フランさんは いしゃでは ありません。せんせいです。"],es:"Fran is not a doctor.",h:"¿Fran is a doctor?"},
+ {s:[["e",100,112,64,"🙋‍♀️"],["tag",100,150,"パウラ"],["flag",225,90]],ans:["パウラさんは チリじんです。","パウラさんは チリから きました。"],es:"Paula is Chilean.",h:"Where is Paula from?"},
+ {s:[["e",80,112,58,"🧑‍🎓"],["tag",80,150,"カタ"],["e",240,112,58,"🧑‍🎓"],["tag",240,150,"わたし"],["t",160,95,"＋",28]],ans:["わたしも がくせいです。","カタさんは がくせいです。わたしも がくせいです。"],es:"I am a student too.",h:"She is a student. And you?"},
+ {s:[["e",90,112,64,"🧑‍🏫"],["tag",90,150,"フラン"],["e",232,92,46,"🧑‍⚕️"],["x",232,80]],ans:["フランさんは いしゃじゃ ありません。","フランさんは いしゃでは ありません。","フランさんは いしゃじゃ ありません。せんせいです。","フランさんは いしゃでは ありません。せんせいです。"],es:"Fran is not a doctor.",h:"Is Fran a doctor?"},
  {s:[["e",110,118,64,"🧒"],["tag",110,152,"ベンハ"],["t",235,108,"9さい",34]],ans:["ベンハくんは きゅうさいです。","ベンハくんは 9さいです。"],es:"Benja is nine years old.",h:"How old is Benja?"}],
 2:[
  {s:[["p",70,"わたし"],["e",130,108,48,"📖"],["near",130]],ans:["これは ほんです。"],es:"This is a book.",h:"You have it in your hand."},
  {s:[["p",70,"わたし"],["p",250,"あなた"],["e",200,108,44,"☂️"],["near",200]],ans:["それは かさです。"],es:"That is an umbrella.",h:"The other person has it."},
  {s:[["p",50,"わたし"],["p",130,"あなた"],["e",270,70,40,"🚗"],["far",270]],ans:["あれは くるまです。"],es:"That is a car.",h:"It is far from both of you."},
  {s:[["p",70,"わたし"],["e",140,108,48,"🎒"],["tag",175,150,"カタ"]],ans:["これは カタさんの かばんです。","カタさんの かばんです。"],es:"This is Cata's backpack.",h:"Whose backpack is it?"},
- {s:[["p",70,"わたし"],["book",150,72,"にほんご"],["near",150]],ans:["これは にほんごの ほんです。"],es:"This is a Japanese book.",h:"¿A book about what?"},
+ {s:[["p",70,"わたし"],["book",150,72,"にほんご"],["near",150]],ans:["これは にほんごの ほんです。"],es:"This is a Japanese book.",h:"A book about what?"},
  {s:[["p",70,"わたし"],["e",140,108,44,"⌚"],["tag",185,150,"わたし"]],ans:["この とけいは わたしのです。","これは わたしの とけいです。"],es:"This watch is mine.",h:"Say that it is yours."}],
 3:[
  {s:[["p",60,"わたし"],["sign",250,40,"🚻","トイレ"],["far",250]],ans:["トイレは あそこです。","おてあらいは あそこです。"],es:"The bathroom is over there.",h:"Where is the bathroom?"},
- {s:[["p",70,"わたし"],["sign",190,30,"🏫","きょうしつ"],["herebox"]],ans:["ここは きょうしつです。"],es:"This is the classroom.",h:"¿What is this place?"},
+ {s:[["p",70,"わたし"],["sign",190,30,"🏫","きょうしつ"],["herebox"]],ans:["ここは きょうしつです。"],es:"This is the classroom.",h:"What is this place?"},
  {s:[["e",120,110,64,"🍷"],["flag",225,90]],ans:["これは チリの ワインです。","チリの ワインです。"],es:"This is Chilean wine.",h:"Where is the wine from?"},
- {s:[["e",120,110,64,"👔"],["price",235,96,"3,000えん"]],ans:["この ネクタイは さんぜんえんです。","この ネクタイは 3000えんです。","この ネクタイは さんぜん えんです。","ネクタイは さんぜんえんです。"],es:"This tie costs 3.000 yen.",h:"¿How much does the tie cost?"},
- {s:[["floors"],["e",232,62,36,"👟"]],ans:["くつ うりばは さんがいです。","くつうりばは さんがいです。","くつは さんがいです。"],es:"The shoe department is on the third floor.",h:"¿What floor are the shoes on?"},
- {s:[["p",60,"てんいん"],["e",250,90,54,"🛗"],["t",250,140,"エレベーター",13],["far",250]],ans:["エレベーターは あちらです。","エレベーターは あそこです。"],es:"The elevator is over there.",h:"Answer politely: ¿where is the elevator?"}]
+ {s:[["e",120,110,64,"👔"],["price",235,96,"3,000えん"]],ans:["この ネクタイは さんぜんえんです。","この ネクタイは 3000えんです。","この ネクタイは さんぜん えんです。","ネクタイは さんぜんえんです。"],es:"This tie costs 3,000 yen.",h:"How much is the tie?"},
+ {s:[["floors"],["e",232,62,36,"👟"]],ans:["くつ うりばは さんがいです。","くつうりばは さんがいです。","くつは さんがいです。"],es:"The shoe department is on the third floor.",h:"Which floor are the shoes on?"},
+ {s:[["p",60,"てんいん"],["e",250,90,54,"🛗"],["t",250,140,"エレベーター",13],["far",250]],ans:["エレベーターは あちらです。","エレベーターは あそこです。"],es:"The elevator is over there.",h:"Answer politely: where is the elevator?"}]
 };
 const KRUN=/[\u3040-\u30ff][\u3040-\u30ffー～・ 　、。？]*/g;
-function svgRo(x,y,txt,fill){txt=String(txt);if(!/[\u3040-\u30ff]/.test(txt))return "";const r=txt.replace(KRUN,m=>ro(m.replace(/？/g,"").trim())+(/？/.test(m)?"?":"")+" ").replace(/\s+/g," ").trim();return `<text class="ri" x="${x}" and="${y}" font-size="11" text-anchor="middle" font-style="italic" fill="${fill||"currentColor"}" opacity=".8">${esc(r)}</text>`}
+function svgRo(x,y,txt,fill){txt=String(txt);if(!/[\u3040-\u30ff]/.test(txt))return "";const r=txt.replace(KRUN,m=>ro(m.replace(/？/g,"").trim())+(/？/.test(m)?"?":"")+" ").replace(/\s+/g," ").trim();return `<text class="ri" x="${x}" y="${y}" font-size="11" text-anchor="middle" font-style="italic" fill="${fill||"currentColor"}" opacity=".8">${esc(r)}</text>`}
 function drawSVG(parts){
   const E=[];
   parts.forEach(p=>{const [k]=p;
-    if(k==="e")E.push(`<text x="${p[1]}" and="${p[2]}" font-size="${p[3]}" text-anchor="middle">${p[4]}</text>`);
-    else if(k==="t")E.push(`<text x="${p[1]}" and="${p[2]}" font-size="${p[4]||16}" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>${svgRo(p[1],p[2]+Math.round((p[4]||16)*.55)+9,p[3])}`);
-    else if(k==="tag")E.push(`<g><rect x="${p[1]-34}" and="${p[2]}" width="68" height="22" rx="11" fill="#c8102e"/><text x="${p[1]}" and="${p[2]+16}" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text>${svgRo(p[1],p[2]+35,p[3])}</g>`);
-    else if(k==="bld")E.push(`<g><rect x="${p[1]-52}" and="${p[2]}" width="104" height="110" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${p[1]-60} ${p[2]} L${p[1]} ${p[2]-24} L${p[1]+60} ${p[2]}Z" fill="none" stroke="currentColor" stroke-width="2"/>${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${p[1]-38+c*46}" and="${p[2]+14+r*30}" width="30" height="18" rx="3" fill="currentColor" opacity=".18"/>`).join("")).join("")}<text x="${p[1]}" and="${p[2]+130}" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>${svgRo(p[1],p[2]+145,p[3])}</g>`);
+    if(k==="e")E.push(`<text x="${p[1]}" y="${p[2]}" font-size="${p[3]}" text-anchor="middle">${p[4]}</text>`);
+    else if(k==="t")E.push(`<text x="${p[1]}" y="${p[2]}" font-size="${p[4]||16}" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>${svgRo(p[1],p[2]+Math.round((p[4]||16)*.55)+9,p[3])}`);
+    else if(k==="tag")E.push(`<g><rect x="${p[1]-34}" y="${p[2]}" width="68" height="22" rx="11" fill="#c8102e"/><text x="${p[1]}" y="${p[2]+16}" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text>${svgRo(p[1],p[2]+35,p[3])}</g>`);
+    else if(k==="bld")E.push(`<g><rect x="${p[1]-52}" y="${p[2]}" width="104" height="110" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${p[1]-60} ${p[2]} L${p[1]} ${p[2]-24} L${p[1]+60} ${p[2]}Z" fill="none" stroke="currentColor" stroke-width="2"/>${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${p[1]-38+c*46}" y="${p[2]+14+r*30}" width="30" height="18" rx="3" fill="currentColor" opacity=".18"/>`).join("")).join("")}<text x="${p[1]}" y="${p[2]+130}" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>${svgRo(p[1],p[2]+145,p[3])}</g>`);
     else if(k==="flag")E.push(`<g transform="translate(${p[1]-45},${p[2]-40})"><rect width="90" height="60" fill="#fff" stroke="currentColor"/><rect y="30" width="90" height="30" fill="#d52b1e"/><rect width="30" height="30" fill="#0039a6"/><text x="15" y="22" font-size="18" text-anchor="middle" fill="#fff">★</text><text x="45" y="82" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">チリ</text><text class="ri" x="45" y="96" font-size="11" text-anchor="middle" font-style="italic" fill="currentColor" opacity=".8">chiri</text></g>`);
-    else if(k==="x")E.push(`<g stroke="#c8102e" stroke-width="6" stroke-linecap="round"><line x1="${p[1]-26}" and1="${p[2]-26}" x2="${p[1]+26}" and2="${p[2]+26}"/><line x1="${p[1]+26}" and1="${p[2]-26}" x2="${p[1]-26}" and2="${p[2]+26}"/></g>`);
-    else if(k==="p")E.push(`<text x="${p[1]}" and="128" font-size="58" text-anchor="middle">🧍</text><text x="${p[1]}" and="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[2]}</text>${svgRo(p[1],173,p[2])}`);
+    else if(k==="x")E.push(`<g stroke="#c8102e" stroke-width="6" stroke-linecap="round"><line x1="${p[1]-26}" y1="${p[2]-26}" x2="${p[1]+26}" y2="${p[2]+26}"/><line x1="${p[1]+26}" y1="${p[2]-26}" x2="${p[1]-26}" y2="${p[2]+26}"/></g>`);
+    else if(k==="p")E.push(`<text x="${p[1]}" y="128" font-size="58" text-anchor="middle">🧍</text><text x="${p[1]}" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[2]}</text>${svgRo(p[1],173,p[2])}`);
     else if(k==="near")E.push(`<circle cx="${p[1]}" cy="94" r="36" fill="none" stroke="#1f7a4d" stroke-width="2.5" stroke-dasharray="5 4"/>`);
-    else if(k==="far")E.push(`<path d="M95 150 Q ${(95+p[1])/2} 175 ${p[1]} 150" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><text x="${(95+p[1])/2}" and="176" font-size="12" text-anchor="middle" fill="currentColor">far</text>`);
-    else if(k==="book")E.push(`<g><rect x="${p[1]-30}" and="${p[2]}" width="60" height="44" rx="4" fill="#c8102e"/><text x="${p[1]}" and="${p[2]+27}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text>${svgRo(p[1],p[2]+58,p[3])}</g>`);
-    else if(k==="sign")E.push(`<g><rect x="${p[1]-50}" and="${p[2]}" width="100" height="74" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${p[1]}" and="${p[2]+44}" font-size="34" text-anchor="middle">${p[3]}</text><text x="${p[1]}" and="${p[2]+66}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[4]}</text>${svgRo(p[1],p[2]+86,p[4])}</g>`);
+    else if(k==="far")E.push(`<path d="M95 150 Q ${(95+p[1])/2} 175 ${p[1]} 150" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><text x="${(95+p[1])/2}" y="176" font-size="12" text-anchor="middle" fill="currentColor">far</text>`);
+    else if(k==="book")E.push(`<g><rect x="${p[1]-30}" y="${p[2]}" width="60" height="44" rx="4" fill="#c8102e"/><text x="${p[1]}" y="${p[2]+27}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text>${svgRo(p[1],p[2]+58,p[3])}</g>`);
+    else if(k==="sign")E.push(`<g><rect x="${p[1]-50}" y="${p[2]}" width="100" height="74" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${p[1]}" y="${p[2]+44}" font-size="34" text-anchor="middle">${p[3]}</text><text x="${p[1]}" y="${p[2]+66}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[4]}</text>${svgRo(p[1],p[2]+86,p[4])}</g>`);
     else if(k==="herebox")E.push(`<rect x="20" y="20" width="280" height="150" rx="14" fill="none" stroke="#1f7a4d" stroke-width="2.5" stroke-dasharray="6 5"/>`);
-    else if(k==="price")E.push(`<g><rect x="${p[1]-58}" and="${p[2]-26}" width="116" height="40" rx="8" fill="#ffd60a" stroke="currentColor"/><text x="${p[1]}" and="${p[2]+1}" font-size="18" text-anchor="middle" font-weight="900" fill="#1a1a1a">${p[3]}</text>${svgRo(p[1],p[2]+28,p[3])}</g>`);
-    else if(k==="clock"){const [,cx,cy,hh,mm]=p,r=46,ang=(d)=>(d-90)*Math.PI/180,ha=ang((hh%12)*30+mm*.5),ma=ang(mm*6);E.push(`<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fffdf8" stroke="currentColor" stroke-width="3"/>${[...Array(12)].map((_,i)=>{const a=ang(i*30);return `<line x1="${cx+Math.cos(a)*(r-8)}" and1="${cy+Math.sin(a)*(r-8)}" x2="${cx+Math.cos(a)*(r-3)}" and2="${cy+Math.sin(a)*(r-3)}" stroke="#1a1a1a" stroke-width="${i%3?1.5:3}"/>`}).join("")}<line x1="${cx}" and1="${cy}" x2="${cx+Math.cos(ha)*24}" and2="${cy+Math.sin(ha)*24}" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/><line x1="${cx}" and1="${cy}" x2="${cx+Math.cos(ma)*36}" and2="${cy+Math.sin(ma)*36}" stroke="#b3122e" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="#1a1a1a"/></g>`)}
-    else if(k==="box")E.push(`<g><rect x="${p[1]-50}" and="${p[2]}" width="100" height="70" rx="4" fill="#d9a066" stroke="currentColor" stroke-width="2"/><line x1="${p[1]-50}" and1="${p[2]+18}" x2="${p[1]+50}" and2="${p[2]+18}" stroke="currentColor"/><text x="${p[1]}" and="${p[2]+52}" font-size="13" text-anchor="middle" font-weight="700" fill="#1a1a1a">はこ</text><text class="ri" x="${p[1]}" and="${p[2]+65}" font-size="11" text-anchor="middle" font-style="italic" fill="#1a1a1a">hako</text></g>`);
-    else if(k==="table")E.push(`<g><rect x="${p[1]-80}" and="${p[2]}" width="160" height="12" rx="3" fill="#8a5a2b"/><rect x="${p[1]-72}" and="${p[2]+12}" width="8" height="70" fill="#8a5a2b"/><rect x="${p[1]+64}" and="${p[2]+12}" width="8" height="70" fill="#8a5a2b"/><text x="${p[1]}" and="${p[2]-6}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">テーブル</text><text class="ri" x="${p[1]}" and="${p[2]-22}" font-size="11" text-anchor="middle" font-style="italic" fill="currentColor" opacity=".8">tēburu</text></g>`);
-    else if(k==="floors")E.push(`<g>${[3,2,1].map((f,i)=>`<rect x="150" y="${14+i*46}" width="150" height="44" rx="4" fill="${f===3?"#fdecee":"none"}" stroke="currentColor" stroke-width="2"/><text x="170" and="${42+i*46}" font-size="15" font-weight="700" fill="currentColor">${f}F</text>`).join("")}</g><text x="75" y="120" font-size="56" text-anchor="middle">🏬</text>`);
+    else if(k==="price")E.push(`<g><rect x="${p[1]-58}" y="${p[2]-26}" width="116" height="40" rx="8" fill="#ffd60a" stroke="currentColor"/><text x="${p[1]}" y="${p[2]+1}" font-size="18" text-anchor="middle" font-weight="900" fill="#1a1a1a">${p[3]}</text>${svgRo(p[1],p[2]+28,p[3])}</g>`);
+    else if(k==="clock"){const [,cx,cy,hh,mm]=p,r=46,ang=(d)=>(d-90)*Math.PI/180,ha=ang((hh%12)*30+mm*.5),ma=ang(mm*6);E.push(`<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fffdf8" stroke="currentColor" stroke-width="3"/>${[...Array(12)].map((_,i)=>{const a=ang(i*30);return `<line x1="${cx+Math.cos(a)*(r-8)}" y1="${cy+Math.sin(a)*(r-8)}" x2="${cx+Math.cos(a)*(r-3)}" y2="${cy+Math.sin(a)*(r-3)}" stroke="#1a1a1a" stroke-width="${i%3?1.5:3}"/>`}).join("")}<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ha)*24}" y2="${cy+Math.sin(ha)*24}" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ma)*36}" y2="${cy+Math.sin(ma)*36}" stroke="#b3122e" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="#1a1a1a"/></g>`)}
+    else if(k==="box")E.push(`<g><rect x="${p[1]-50}" y="${p[2]}" width="100" height="70" rx="4" fill="#d9a066" stroke="currentColor" stroke-width="2"/><line x1="${p[1]-50}" y1="${p[2]+18}" x2="${p[1]+50}" y2="${p[2]+18}" stroke="currentColor"/><text x="${p[1]}" y="${p[2]+52}" font-size="13" text-anchor="middle" font-weight="700" fill="#1a1a1a">はこ</text><text class="ri" x="${p[1]}" y="${p[2]+65}" font-size="11" text-anchor="middle" font-style="italic" fill="#1a1a1a">hako</text></g>`);
+    else if(k==="table")E.push(`<g><rect x="${p[1]-80}" y="${p[2]}" width="160" height="12" rx="3" fill="#8a5a2b"/><rect x="${p[1]-72}" y="${p[2]+12}" width="8" height="70" fill="#8a5a2b"/><rect x="${p[1]+64}" y="${p[2]+12}" width="8" height="70" fill="#8a5a2b"/><text x="${p[1]}" y="${p[2]-6}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">テーブル</text><text class="ri" x="${p[1]}" y="${p[2]-22}" font-size="11" text-anchor="middle" font-style="italic" fill="currentColor" opacity=".8">tēburu</text></g>`);
+    else if(k==="floors")E.push(`<g>${[3,2,1].map((f,i)=>`<rect x="150" y="${14+i*46}" width="150" height="44" rx="4" fill="${f===3?"#fdecee":"none"}" stroke="currentColor" stroke-width="2"/><text x="170" y="${42+i*46}" font-size="15" font-weight="700" fill="currentColor">${f}F</text>`).join("")}</g><text x="75" y="120" font-size="56" text-anchor="middle">🏬</text>`);
   });
-  return `<svg class="scene" viewBox="0 0 320 194" role="img" aria-label="Dibujo para describir">${E.join("")}</svg>`;
+  return `<svg class="scene" viewBox="0 0 320 194" role="img" aria-label="Drawing to describe">${E.join("")}</svg>`;
 }
 function drawOk(it,inp){return it.ans.some(a=>dictOk(a,inp)||(!/^わたし/.test(a)&&dictOk("わたしは "+a,inp)))}
 function drawView(n){
@@ -760,8 +760,8 @@ function drawView(n){
   let h=`<h2 class="mh">🖼️ Describe the drawing · <span lang="ja">えを みて かきましょう</span><small class="trom">e o mite kakimashō</small></h2>
   <p class="cnt">Look at each picture and write the sentence in Japanese, in hiragana, katakana or rōmaji. Use what we saw in this lesson. First comes a solved example.</p>
   <div class="qc dr ex"><p class="src">Example</p>${drawSVG(ex.s)}<p class="hint">${RI(ex.h)}</p><div class="fb g"><div class="bh">${JP(ex.ans[0])}<button class="say" data-say="${esc(ex.ans[0])}" aria-label="Listen">🔊</button></div><span class="es">${esc(ex.es)}</span></div></div>`;
-  D.slice(1).forEach((it,i)=>{h+=`<div class="qc dr" data-i="${i+1}"><p class="src">Dibujo ${i+1}</p>${drawSVG(it.s)}<p class="hint">${RI(it.h)}</p>
-    <form class="drf" autocomplete="off"><input lang="ja" placeholder="Escribe la frase…" aria-label="Tu frase para el dibujo ${i+1}" autocapitalize="off" spellcheck="false"><button class="cta">Check</button></form><div class="fb" hidden></div></div>`});
+  D.slice(1).forEach((it,i)=>{h+=`<div class="qc dr" data-i="${i+1}"><p class="src">Drawing ${i+1}</p>${drawSVG(it.s)}<p class="hint">${RI(it.h)}</p>
+    <form class="drf" autocomplete="off"><input lang="ja" placeholder="Write the sentence…" aria-label="Your sentence for drawing ${i+1}" autocapitalize="off" spellcheck="false"><button class="cta">Check</button></form><div class="fb" hidden></div></div>`});
   return h+`<div class="next"><button class="cta" data-go="quiz">To the quiz ›</button></div>`;
 }
 document.addEventListener("submit",e=>{const f=e.target.closest(".drf");if(!f)return;e.preventDefault();
@@ -2172,8 +2172,8 @@ function vocabQs(Ls,n){
     const pool=shuf(all.filter(x=>x[0]!==w[0]&&x[2]!==w[2]));
     const same=pool.filter(x=>x[3]===w[3]),other=pool.filter(x=>x[3]!==w[3]);
     const d=[...same,...other].slice(0,3);
-    if(i%2===0)return{s:"¿What does this word mean?",j:w[0],o:[w[2],...d.map(x=>x[2])],e:`${w[0]}${w[1]?" ("+w[1]+")":""} = ${w[2]}.`,vk:1};
-    return{s:`¿How do you say “${w[2]}”?`,o:[w[0],...d.map(x=>x[0])],jo:1,e:`${w[2]} = ${w[0]}${w[1]?" ("+w[1]+")":""}.`,vk:1};
+    if(i%2===0)return{s:"What does this word mean?",j:w[0],o:[w[2],...d.map(x=>x[2])],e:`${w[0]}${w[1]?" ("+w[1]+")":""} = ${w[2]}.`,vk:1};
+    return{s:`How do you say “${w[2]}”?`,o:[w[0],...d.map(x=>x[0])],jo:1,e:`${w[2]} = ${w[0]}${w[1]?" ("+w[1]+")":""}.`,vk:1};
   });
 }
 let Q=null;
@@ -2229,7 +2229,7 @@ document.addEventListener("click",e=>{
   if(t.id==="fcAll"){FC={f:"",lim:0,n:0,back:null};cardsView();return}
   if(t.dataset.fc!==undefined){fcAnswer(t.dataset.id,t.dataset.fc==="1");return}
   if(t.id==="fcShow"){$("fcBack").hidden=false;$("fcShowW").hidden=true;return}
-  if(t.id==="fcReset"){if(confirm("¿Delete all cards on this device?")){DECK.save({});cardsView()}return}
+  if(t.id==="fcReset"){if(confirm("Delete all cards on this device?")){DECK.save({});cardsView()}return}
   if(t.dataset.v2){FC={f:"",lim:0,n:0,back:null};go(+t.dataset.l,t.dataset.v2);return}
   if(t.dataset.l)go(/^[rcx]$/.test(t.dataset.l)?t.dataset.l:+t.dataset.l,/^[rcx]$/.test(String(cur.l))?"voc":cur.v);
   else if(t.dataset.v)go(cur.l,t.dataset.v);
