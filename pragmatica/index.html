@@ -255,9 +255,9 @@ function done(){try{window.AJ&&AJ.act()}catch(e){}}
 
 const rub=s=>esc(s).replace(/([\u3005\u4e00-\u9fff]+)\{([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
 const kana=s=>s.replace(/([\u3005\u4e00-\u9fff]+)\{([^}]+)\}/g,"$2").replace(/\s+/g,"");
-const plain=s=>s.replace(/\{[^}]*\}/g,"").replace(/\s+/g,"");
+const kanaS=s=>s.replace(/([\u3005\u4e00-\u9fff]+)\{([^}]+)\}/g,"$2").replace(/\s+/g," ").trim();const plain=s=>s.replace(/\{[^}]*\}/g,"").replace(/\s+/g,"");
 $("whol").innerHTML=Q.map((q,i)=>`<button data-w="${i}">${esc(q.m)}</button>`).join("");
-const who=i=>{$("whol").querySelectorAll("[data-w]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w==i));$("whot").innerHTML=`<div class="wq">${Q[i].f.map((f,j)=>`<div><b>${esc(QC[j])}</b><span lang="ja">${rub(f)}</span> <button class="kt say" data-say="${esc(kana(f))}" aria-label="${esc(T.play)}">🔊</button><br><span class="hint" style="font:14px system-ui">${esc(ro(kana(f)))}</span></div>`).join("")}</div>`};
+const who=i=>{$("whol").querySelectorAll("[data-w]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w==i));$("whot").innerHTML=`<div class="wq">${Q[i].f.map((f,j)=>`<div><b>${esc(QC[j])}</b><span lang="ja">${rub(f)}</span> <button class="kt say" data-say="${esc(kana(f))}" aria-label="${esc(T.play)}">🔊</button><br><span class="hint" style="font:14px system-ui">${esc(ro(kanaS(f)))}</span></div>`).join("")}</div>`};
 $("whol").onclick=e=>{const b=e.target.closest("[data-w]");if(b)who(+b.dataset.w)};who(0);
 let CX="";const cf=()=>{$("ctxf").innerHTML=[["",T.all],...Object.entries(T.CTX)].map(([k,l])=>`<button data-cx="${k}" aria-pressed="${k===CX}">${esc(l)}</button>`).join("");$("ctxf").querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{CX=b.dataset.cx;cf()})};cf();
 function quiz(){const z=$("m-q"),pool=SIT.filter(s=>!CX||s.c===CX),N=Math.min(10,pool.length),items=shuf(pool).slice(0,N);let i=0,ok=0,miss=[];
