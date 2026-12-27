@@ -168,7 +168,7 @@ let IX={},RUN=null;
 function home(){const c=counts(),g=G;sv(CK,cfg);
  const subs=cfg.deck in g?Object.keys(g[cfg.deck]).sort(srt):[];if(subs.length&&!subs.includes(cfg.sub))cfg.sub=subs[0];
  const q=buildQueue(),nn=q.filter(x=>x.nw).length;
- $('app').innerHTML=`<section class="box"><div class="stats"><div><b>${c.dueS+c.dueJ}</b><span>due today</span></div><div><b>${newToday()}</b><span>new today (de ${cfg.lim})</span></div><div><b>${c.dom}</b><span>pull-ups</span></div></div></section>
+ $('app').innerHTML=`<section class="box"><div class="stats"><div><b>${c.dueS+c.dueJ}</b><span>due today</span></div><div><b>${newToday()}</b><span>new today (of ${cfg.lim})</span></div><div><b>${c.dom}</b><span>pull-ups</span></div></div></section>
  <section class="box"><label>What to review<select id="deck">${Object.entries(DECKS).map(([k,v])=>`<option value="${k}"${k===cfg.deck?' selected':''}>${v}</option>`).join('')}</select></label>
  ${subs.length?`<label>Which<select id="sub">${subs.map(s=>`<option${s===cfg.sub?' selected':''}>${E(s)}</option>`).join('')}</select></label>`:''}
  ${cfg.deck==='err'?'':`<label>How<select id="mode">${Object.entries(MODES).map(([k,v])=>`<option value="${k}"${k===cfg.mode?' selected':''}>${v}</option>`).join('')}</select></label>`}

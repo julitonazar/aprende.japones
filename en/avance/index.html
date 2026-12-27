@@ -136,7 +136,7 @@ const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const P=ld('aj:prog',{d:{},days:{}}),D=P.d||{};
 const pct=(a,b)=>b?Math.round(a/b*100):0;
-const bar=(a,b,lbl,sub)=>`<div class="pr"><div class="prh"><b>${lbl}</b><span>${a} de ${b} · ${pct(a,b)}%</span></div><div class="bar"><i style="width:${pct(a,b)}%"></i></div>${sub?`<p class="dt">${sub}</p>`:''}</div>`;
+const bar=(a,b,lbl,sub)=>`<div class="pr"><div class="prh"><b>${lbl}</b><span>${a} of ${b} · ${pct(a,b)}%</span></div><div class="bar"><i style="width:${pct(a,b)}%"></i></div>${sub?`<p class="dt">${sub}</p>`:''}</div>`;
 function lesson(n){const p=ld('mnn:prog'+n,{});const parts=Object.keys(p).length;return {seen:parts>0||!!D['l:'+n],done:!!D['l:'+n]||(p.quiz!=null&&p.quiz>=60)||parts>=6}}
 function streak(){const days=new Set(Object.keys(P.days||{}));let n=0;const d=new Date();const f=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
  if(!days.has(f(d)))d.setDate(d.getDate()-1);while(days.has(f(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -156,7 +156,7 @@ function render(){const S=ld('aj:srs',{}),J=ld('jcards',{}),t=Math.floor((Date.n
  h+=`<h2>By section</h2>`;
  const grp={};MAN.areas.forEach(a=>{(grp[a.g]=grp[a.g]||[]).push(a)});
  for(const g of Object.keys(grp)){const as=grp[g],tt=as.reduce((x,a)=>x+a.t.length,0),dd=as.reduce((x,a)=>x+a.t.filter(k=>D['a:'+a.s+'/'+k]).length,0),st=as.filter(a=>a.t.some(k=>D['a:'+a.s+'/'+k])).length;
-  h+=`<details class="box tema"><summary><h2>${E(g)}<small class="trom">${dd} de ${tt} topics · ${pct(dd,tt)}%</small></h2><i class="chev" aria-hidden="true">›</i></summary>${as.length>1?`<p class="dt">${st} de ${as.length} áreas empezadas.</p>`:''}
+  h+=`<details class="box tema"><summary><h2>${E(g)}<small class="trom">${dd} of ${tt} topics · ${pct(dd,tt)}%</small></h2><i class="chev" aria-hidden="true">›</i></summary>${as.length>1?`<p class="dt">${st} of ${as.length} áreas empezadas.</p>`:''}
   ${as.filter(a=>as.length===1||a.t.some(k=>D['a:'+a.s+'/'+k])).map(a=>bar(a.t.filter(k=>D['a:'+a.s+'/'+k]).length,a.t.length,E(a.n))).join('')}</details>`}
  const sd=MAN.songs.filter(s=>D['s:'+s[0]]).length;h+=`<section class="box">${bar(sd,MAN.songs.length,'Songs studied')}</section>`;
  $('app').innerHTML=h}

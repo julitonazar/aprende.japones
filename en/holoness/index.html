@@ -154,8 +154,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b)say(
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let Q=[],qi=0,pts=0;
 function qnew(){Q=shuf(D.V).slice(0,10).map(v=>{const o=shuf([v.m,...shuf(D.V.filter(x=>x.m!==v.m)).slice(0,3).map(x=>x.m)]);return{v,o,a:o.indexOf(v.m)}});qi=0;pts=0;qdraw()}
-function qdraw(){if(qi>=Q.length){if(window.AJ)AJ.quiz('s:holoness',pts,Q.length);$('qz').innerHTML=`<p class="qs">${pts} de ${Q.length}</p><button class="cta" id="qstart">Again</button>`;return}const q=Q[qi];
- $('qz').innerHTML=`<p class="mn">Question ${qi+1} de ${Q.length}</p><p class="qs" lang="ja">${q.v.rb}</p><p class="r">${q.v.ro}</p><div class="ops">${q.o.map((o,k)=>`<button class="op" data-k="${k}">${o}</button>`).join('')}</div>`}
+function qdraw(){if(qi>=Q.length){if(window.AJ)AJ.quiz('s:holoness',pts,Q.length);$('qz').innerHTML=`<p class="qs">${pts} of ${Q.length}</p><button class="cta" id="qstart">Again</button>`;return}const q=Q[qi];
+ $('qz').innerHTML=`<p class="mn">Question ${qi+1} of ${Q.length}</p><p class="qs" lang="ja">${q.v.rb}</p><p class="r">${q.v.ro}</p><div class="ops">${q.o.map((o,k)=>`<button class="op" data-k="${k}">${o}</button>`).join('')}</div>`}
 $('qz').addEventListener('click',e=>{if(e.target.id==='qstart'){qnew();return}const b=e.target.closest('.op');if(!b||b.disabled)return;const q=Q[qi],k=+b.dataset.k;
  $('qz').querySelectorAll('.op').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok')});if(k===q.a)pts++;else b.classList.add('no');setTimeout(()=>{qi++;qdraw()},k===q.a?700:1600)});
 /* ---- línea por línea: las líneas las pega cada persona; se guardan en este equipo o viajan en el enlace #d= ---- */
@@ -180,7 +180,7 @@ function drawL(){const n=LINES.length,box=$('lin');
  if(!n){box.innerHTML=`<p class="mn">Todavía no hay líneas en este equipo. Pega la letra aquí, una línea por renglón, y toca Guardar. Quedan solo en este teléfono o computador.</p><textarea id="lPaste" rows="8" lang="ja" placeholder="Una línea por renglón"></textarea><button class="cta" id="lSave">Save lines</button><p class="mn" id="lMsg"></p>`;return}
  li=Math.max(0,Math.min(li,n-1));const t=LINES[li],L=lineHTML(t),ws=lineWords(t);
  const ks=[...new Set(Array.from(t).filter(c=>KI[c]!==undefined))];
- box.innerHTML=`<div class="lnav"><button class="kt" id="lPrev" ${li?'':'disabled'} aria-label="Previous line">‹</button><b>Line ${li+1} de ${n}</b><button class="kt" id="lNext" ${li<n-1?'':'disabled'} aria-label="Next line">›</button></div>
+ box.innerHTML=`<div class="lnav"><button class="kt" id="lPrev" ${li?'':'disabled'} aria-label="Previous line">‹</button><b>Line ${li+1} of ${n}</b><button class="kt" id="lNext" ${li<n-1?'':'disabled'} aria-label="Next line">›</button></div>
  <p class="lj" lang="ja">${L.h}</p><p class="r lro">${esc(L.ro)}</p><p class="mn">Tap a kanji to open its card with animated strokes. The reading and rōmaji come from the song's words: check them with the audio.</p>
  <button class="say kt" data-say="${esc(t)}">🔊 Listen to the line</button>
  ${ws.length?`<h4>Words in this line</h4><div class="ws">${ws.map(v=>`<div>・ <span class="jw" lang="ja">${v.rb}</span> <span class="r">${v.ro}</span> → ${esc(v.m)}</div>`).join('')}</div>`:''}
@@ -192,7 +192,7 @@ const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.c
 async function pack(a){const raw=new TextEncoder().encode(JSON.stringify(a));if(window.CompressionStream){const b=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return 'y'+b64u(b)}return 'x'+b64u(raw)}
 async function unpack(t){const by=ub64(t.slice(1));const raw=t[0]==='y'?new Uint8Array(await new Response(new Blob([by]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()):by;return JSON.parse(new TextDecoder().decode(raw))}
 function lq(){const t=LINES[li],ks=[...new Set(Array.from(t).filter(c=>KI[c]!==undefined))];const Q=shuf(ks).slice(0,5).map(c=>{const k=D.K[KI[c]];const o=shuf([k.m,...shuf(D.K.filter(x=>x.m!==k.m)).slice(0,3).map(x=>x.m)]);return{c,o,a:o.indexOf(k.m)}});let i=0,p=0;
- const dr=()=>{if(i>=Q.length){$('lqz').innerHTML=`<p class="qs">${p} de ${Q.length}</p>`;return}const q=Q[i];$('lqz').innerHTML=`<p class="mn">¿What does this kanji mean? ${i+1} de ${Q.length}</p><p class="qs" lang="ja" style="font-size:44px">${q.c}</p><div class="ops">${q.o.map((o,k)=>`<button class="op" data-k="${k}">${o}</button>`).join('')}</div>`;
+ const dr=()=>{if(i>=Q.length){$('lqz').innerHTML=`<p class="qs">${p} of ${Q.length}</p>`;return}const q=Q[i];$('lqz').innerHTML=`<p class="mn">¿What does this kanji mean? ${i+1} of ${Q.length}</p><p class="qs" lang="ja" style="font-size:44px">${q.c}</p><div class="ops">${q.o.map((o,k)=>`<button class="op" data-k="${k}">${o}</button>`).join('')}</div>`;
   $('lqz').querySelectorAll('.op').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$('lqz').querySelectorAll('.op').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok')});if(k===q.a)p++;else b.classList.add('no');setTimeout(()=>{i++;dr()},k===q.a?700:1500)})};dr()}
 $('lin').addEventListener('click',async e=>{const id=e.target.id,msg=t=>{const m=$('lMsg');if(m)m.innerHTML=t};
  const lk=e.target.closest('.lk');if(lk){ficha(+lk.dataset.i);$('kf').scrollIntoView({behavior:'smooth',block:'start'});return}
