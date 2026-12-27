@@ -244,7 +244,7 @@ function done(){try{window.AJ&&AJ.act()}catch(e){}}
 const strip=s=>s.replace(/\{[^}]*\}/g,"").replace(/^[、。「」？！：,.!?…・（）()]+|[、。「」？！：,.!?…・（）()]+$/g,"");
 const rub=s=>esc(s).replace(/([\u3005\u4e00-\u9fff\u30f6]+)\{([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
 const kana=s=>s.replace(/([\u3005\u4e00-\u9fff\u30f6]+)\{([^}]+)\}/g,"$2").replace(/\s+/g,"");
-const plain=s=>s.replace(/\{[^}]*\}/g,"").replace(/\s+/g,"");
+const kanaS=s=>s.replace(/([\u3005\u4e00-\u9fff\u30f6]+)\{([^}]+)\}/g,"$2").replace(/\s+/g," ").trim();const plain=s=>s.replace(/\{[^}]*\}/g,"").replace(/\s+/g,"");
 const nch=d=>d.l.map(plain).join("").replace(/[、。「」？！：,.!?…・（）()\s]/g,"").length;
 const ST=()=>{try{return JSON.parse(localStorage.getItem("aj:lect"))||{}}catch(e){return {}}};
 let LV=localStorage.getItem("aj:lectlv")||"N5",GNF="",FU=localStorage.getItem("aj:fu")||"on",cur=null,t0=0;
@@ -265,7 +265,7 @@ function open_(s){const d=TX.find(x=>x.s===s);cur=d;t0=0;const app=$("app");
   <div class="rt" lang="ja">${d.l.map((line,i)=>{const m=line.match(/^([^：\s]{1,16})：\s*/);const sp=m?`<span class="sp">${rub(m[1])}：</span> `:"";const rest=m?line.slice(m[0].length):line;
     return `<p data-i="${i}">${sp}${rest.split(/\s+/).map(tk=>`<span class="tk" data-t="${esc(strip(tk))}">${rub(tk)}</span>`).join("")}</p><details class="tr"><summary>${esc(T.trans)}</summary><p>${esc(d.te[i]||"")}</p></details>`}).join("")}</div>
   <div id="pop" class="pop" hidden></div>
-  <details class="mod" open><summary><h2>${esc(T.vocab)}</h2></summary><div><ul class="exl">${d.v.map(([w,m],i)=>`<li><div class="bt"><span class="j" lang="ja">${rub(w)}</span><span class="r">${esc(kana(w))} · ${esc(ro(kana(w)))}</span><span class="m">${esc(m)}</span></div><button class="kt" data-av="${i}">${esc(T.add)}</button></li>`).join("")}</ul><p><button class="kt" id="addall">${esc(T.addall)}</button></p></div></details>
+  <details class="mod" open><summary><h2>${esc(T.vocab)}</h2></summary><div><ul class="exl">${d.v.map(([w,m],i)=>`<li><div class="bt"><span class="j" lang="ja">${rub(w)}</span><span class="r">${esc(kana(w))} · ${esc(ro(kanaS(w)))}</span><span class="m">${esc(m)}</span></div><button class="kt" data-av="${i}">${esc(T.add)}</button></li>`).join("")}</ul><p><button class="kt" id="addall">${esc(T.addall)}</button></p></div></details>
   ${d.g.length?`<details class="mod"><summary><h2>${esc(T.gram)}</h2></summary><div>${d.g.map(([p,m,x])=>`<p><b lang="ja">${rub(p)}</b> · ${esc(m)}${x?`<br><span class="hint">${esc(x)}</span>`:""}</p>`).join("")}</div></details>`:""}
   <details class="mod"><summary><h2>${esc(T.quiz)}</h2></summary><div id="qz">${d.q.map(([q,o,a],i)=>`<fieldset class="qf"><legend>${i+1}. ${esc(q)}</legend>${o.map((x,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(x)}</label><br>`).join("")}</fieldset>`).join("")}<p><button class="cta" id="qc">${esc(T.check)}</button></p><p id="qr"></p></div></details>
   ${d.src?`<p><a href="${d.src}">${esc(T.orig)}</a></p>`:""}`;
