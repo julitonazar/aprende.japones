@@ -207,7 +207,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.kbtn');if(b){fi
  const m=e.target.closest('.dmb');if(m){setDM(m.dataset.dm);return}
  const q=e.target.closest('.qgo');if(q){quiz(q.dataset.t);return}
  const pk=e.target.closest('.dm-kanji .ex .bt');if(pk)pk.closest('li').classList.toggle('peek')});
-const DMH={kana:"All in kana, with rōmaji.",kanji:"Como se escribe en Japón, sin ayuda. Toca una frase para ver su lectura.",furi:"With kanji and the small reading on top (furigana)."};
+const DMH={kana:"All in kana, with rōmaji.",kanji:"As it is written in Japan, without help. Tap a sentence to see its reading.",furi:"With kanji and the small reading on top (furigana)."};
 function setDM(v){try{localStorage.setItem('dlgMode',v)}catch(e){}const a=$('all');a.classList.remove('dm-kana','dm-kanji','dm-furi');a.classList.add('dm-'+v);document.querySelectorAll('.dmb').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dm===v)));$('dmh').textContent=DMH[v];document.querySelectorAll('li.peek').forEach(x=>x.classList.remove('peek'))}
 setDM((()=>{try{const v=localStorage.getItem('dlgMode');return v==='kana'||v==='kanji'||v==='furi'?v:'furi'}catch(e){return 'furi'}})());
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';const v=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}

@@ -240,7 +240,7 @@ const TTS={ok:"speechSynthesis" in window,
   say(t,slow){JV.say(t,slow?.6:.9)},
   seq(ts){JV.say(ts,.9)}};
 if(TTS.ok){try{speechSynthesis.addEventListener("voiceschanged",()=>TTS.pick())}catch(e){}}
-const NOVOICE=`<p class="cnt">🔊 Use the most natural Japanese voice your device has. If it sounds very robotic: on iPhone, Settings › Accessibility › Spoken Content › Voices › Japanese, and download Kyoko or Otoya (enhanced or premium); on Android, Settings › Text-to-speech › Google, and download Japanese; in Edge, the voices “Online (Natural)” sound very good.</p><p class="novoice" hidden>🔇 This device has no Japanese voice installed, so it may sound strange or not sound at all. On a phone: Settings › Accessibility › Spoken Content (iPhone) or Settings › Text-to-speech (Android), y agrega japonés.</p>`;
+const NOVOICE=`<p class="cnt">🔊 Use the most natural Japanese voice your device has. If it sounds very robotic: on iPhone, Settings › Accessibility › Spoken Content › Voices › Japanese, and download Kyoko or Otoya (enhanced or premium); on Android, Settings › Text-to-speech › Google, and download Japanese; in Edge, the voices “Online (Natural)” sound very good.</p><p class="novoice" hidden>🔇 This device has no Japanese voice installed, so it may sound odd or not play at all. On a phone: Settings › Accessibility › Spoken Content (iPhone) or Settings › Text-to-speech (Android), and add Japanese.</p>`;
 
 /* --- dictado --- */
 const toH=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
@@ -270,7 +270,7 @@ function startDict(){const Ls=LN(cur.l);DQ={items:dictItems(Ls),i:0,ok:0,miss:[]
 function drawDict(){
   const z=$("dict"),it=DQ.items[DQ.i],N=DQ.items.length;
   z.innerHTML=`<div class="prog"><span>${DQ.i+1} / ${N}</span><span class="bar"><i style="width:${DQ.i/N*100}%"></i></span><span>✔ ${DQ.ok}</span></div>
-  <div class="qc"><p class="qs">Listen and write what you hear${it.s||it.ex?" (it's a sentence)":" (it's a word)"}. Vale en hiragana, katakana o rōmaji.</p>
+  <div class="qc"><p class="qs">Listen and write what you hear${it.s||it.ex?" (it's a sentence)":" (it's a word)"}. Hiragana, katakana or rōmaji all count.</p>
   <div class="spk"><button class="cta" id="dPlay">🔊 Listen</button><button class="kt" id="dSlow">🐢 Slower</button></div>
   <form id="dForm" autocomplete="off"><input id="dIn" lang="ja" placeholder="かなで かいて ください" aria-label="Lo que escuchaste" autocapitalize="off" spellcheck="false"><button class="cta" id="dChk">Check</button></form>
   <p class="hint">Pista: ${esc(it.es)}</p><div id="dFb" class="fb" hidden></div></div>${NOVOICE}`;
@@ -300,12 +300,12 @@ const IV=[0,1,3,7,14,30];
 let FC={f:"",lim:0,n:0,back:null};
 function cardsView(){
   const d=DECK.all(),now=Date.now(),ids=Object.keys(d);
-  if(FC.lim&&FC.n>=FC.lim){$("main").innerHTML=`<div class="hero"><h1>🔥 Warm-up done<small class="trom">junbi undō</small></h1><p>Repasaste ${FC.n} tarjetas. Ahora sí, a la lección.</p></div><div class="next"><button class="cta" data-v2="voc" data-l="${FC.back}">Go to the lesson ${FC.back} ›</button></div>`;return}
+  if(FC.lim&&FC.n>=FC.lim){$("main").innerHTML=`<div class="hero"><h1>🔥 Warm-up done<small class="trom">junbi undō</small></h1><p>Repasaste ${FC.n} cards. Now, on to the lesson.</p></div><div class="next"><button class="cta" data-v2="voc" data-l="${FC.back}">Go to the lesson ${FC.back} ›</button></div>`;return}
   const due=ids.filter(i=>d[i].due<=now&&(!FC.f||d[i].src===FC.f)).sort((a,b)=>d[b].miss-d[a].miss||d[a].due-d[b].due);
   const top=ids.filter(i=>d[i].miss>0).sort((a,b)=>d[b].miss-d[a].miss).slice(0,5);
   const z=$("main");
   let h=`<div class="hero"><h1>🃏 Review cards <span class="kj" lang="ja">ふくしゅうカード</span><small class="trom">fukushū kādo</small></h1>${FC.f?`<p class="xmas">Reviewing your mistakes from: <b>${esc(FC.f)}</b> · <button class="kt" id="fcAll">See the whole deck</button></p>`:""}${FC.lim?`<p class="xmas">🔥 Warm-up: card ${FC.n+1} of ${FC.lim}</p>`:""}<p>They build themselves from what you miss in the dictation, the lesson quizzes and the kanji quizzes. What you miss most comes back more often; what you already know gets spaced out. They are saved on this phone or computer.</p></div>`;
-  if(!ids.length){z.innerHTML=h+`<div class="qc"><p class="qs">Todavía no hay tarjetas.</p><p>Do a <button class="kt" data-l="1" data-v2="dict">🎧 dictado</button> o un quiz, y lo que falles aparecerá aquí.</p></div>`;return}
+  if(!ids.length){z.innerHTML=h+`<div class="qc"><p class="qs">Todavía no hay tarjetas.</p><p>Do a <button class="kt" data-l="1" data-v2="dict">🎧 dictado</button> or a quiz, and whatever you miss will show up here.</p></div>`;return}
   h+=`<div class="stats"><span><b>${due.length}</b> for today</span><span><b>${ids.length}</b> in the deck</span><span><b>${ids.filter(i=>d[i].box>=3).length}</b> already mastered</span></div>`;
   if(due.length){const c=d[due[0]];
     h+=`<div class="qc fc"><p class="src">${esc(c.src)}${c.miss?` · failed ${c.miss} ${c.miss===1?"vez":"veces"}`:""}</p><p class="qs">${RI(c.f)}</p>${c.say?`<button class="cta" data-say="${esc(c.say)}">🔊 Escuchar</button>`:""}
@@ -397,7 +397,7 @@ const XQ=[
 {s:"Complete: “Could you tell ケン that the meeting is tomorrow?”",j:"ケンさんに「ミーティングは あしたです」＿ つたえて いただけませんか。",o:["と","を","に","が"],jo:1,e:"The message takes と."},
 /* L34 とおりに, あとで, ないで */
 {s:"Complete: “I put together the shelf just as the manual says”.",j:"せつめいしょ＿ とおりに くみたてました。",o:["の","な","が","に"],jo:1,e:"Noun + の とおりに."},
-{s:"What does “せんせいが かいた とおりに かいて ください” mean?",o:["Writes just as the teacher wrote it.","Writes after the teacher.","Writes for the teacher.","Writes instead of the teacher."],e:"V た とおりに = tal como..."},
+{s:"What does “せんせいが かいた とおりに かいて ください” mean?",o:["Writes just as the teacher wrote it.","Writes after the teacher.","Writes for the teacher.","Writes instead of the teacher."],e:"V た とおりに = just as..."},
 {s:"Complete: “After class, I'm going to the gym”.",j:"じゅぎょう＿ あとで、スポーツクラブへ いきます。",o:["の","が","な","で"],jo:1,e:"Noun + の あとで."},
 {s:"Complete: “After brushing my teeth, I go to bed”.",j:"はを ＿ あとで、ねます。",o:["みがいた","みがく","みがいて","みがき"],jo:1,e:"V た + あとで."},
 {s:"Complete: “I eat it without soy sauce”.",j:"しょうゆを ＿ たべます。",o:["つけないで","つけなくて","つけずで","つけなかった"],jo:1,e:"V ないで, V = hacer algo sin..."},
@@ -459,7 +459,7 @@ const XQ=[
 {s:"Complete: “I read a book to my younger brother”.",j:"おとうとに ほんを ＿。",o:["よんで やりました","よんで くださいました","よんで いただきました","よんで さしあげました"],jo:1,e:"A favor to a younger person: ～て やります."},
 {s:"The teacher gave you a ride. How do you thank her?",o:["くるまで おくって いただいて、ありがとう ございました。","くるまで おくって やって、ありがとう。","くるまで おくって やりました。","くるまで おくって くださって、どういたしまして。"],jo:1,e:"～て いただいて、ありがとう ございました."},
 {s:"Complete: “Could you exchange this size for me?”",j:"この サイズを ＿ くださいませんか。",o:["とりかえて","とりかえ","とりかえる","とりかえた"],jo:1,e:"V て くださいませんか = very polite request."},
-{s:"Complete: “I'm going to take my son to the zoo”.",j:"こどもを どうぶつえんへ ＿。",o:["つれて いきます","もって いきます","おくって きます","とりかえます"],jo:1,e:"To a person: つれて いきます."},
+{s:"Complete: “I am going to take my son to the zoo”.",j:"こどもを どうぶつえんへ ＿。",o:["つれて いきます","もって いきます","おくって きます","とりかえます"],jo:1,e:"To a person: つれて いきます."},
 /* L42 ために, のに */
 {s:"Complete: “I'm saving to buy a house”.",j:"いえを ＿ ために、ちょきんして います。",o:["かう","かって","かった","かえる"],jo:1,e:"ために goes with volitional verbs (dictionary form)."},
 {s:"Complete: “I work for my family”.",j:"かぞく＿ ために はたらきます。",o:["の","な","に","が"],jo:1,e:"Noun + の ために."},
@@ -516,7 +516,7 @@ const XQ=[
 {s:"What is the causative form of “くる”?",o:["こさせる","きさせる","くらせる","こられる"],jo:1,e:"くる → こさせる."},
 {s:"What is the causative form of “よむ”?",o:["よませる","よまれる","よめさせる","よみさせる"],jo:1,e:"Group 1: u → aseru."},
 {s:"Complete: “I made the students run”.",j:"せいと＿ はしらせました。",o:["を","が","で","へ"],jo:1,e:"Verb without object: person + を."},
-{s:"Complete: “I had my son tidy his room”.",j:"むすこ＿ へやを かたづけさせました。",o:["に","を","が","で"],jo:1,e:"Verb with object: person + に, object + を."},
+{s:"Complete: “I made my son tidy his room”.",j:"むすこ＿ へやを かたづけさせました。",o:["に","を","が","で"],jo:1,e:"Verb with object: person + に, object + を."},
 {s:"Complete: “Would you allow me to leave early today?”",j:"きょうは はやく ＿ いただけませんか。",o:["かえらせて","かえって","かえられて","かえさせて"],jo:1,e:"Causativa て + いただけませんか = pedir permiso."},
 {s:"What does “こどもに すきな ことを させます” mean?",o:["I let the child do what he likes.","The child makes me do what I like.","They do things the child likes for him.","The child does what I want."],e:"The causative can also mean “letting someone do”."},
 /* L49 そんけいご */
@@ -657,7 +657,7 @@ function examQs(v){
 const SECN={moji:["文字・語彙","もじ・ごい · moji goi","Vocabulary and writing"],bunpo:["文法・読解","ぶんぽう・どっかい · bunpō dokkai","Grammar and reading"],chokai:["聴解","ちょうかい · chōkai","Listening comprehension"]};
 function examHome(){
   const res=store.get(LV==="N5"?"exam":"exam"+LV,{});
-  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 JLPT-style exam ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · practice exam</small></h1><p>A practice exam with what we have seen: lessons 26 a 50 and ${/^\d/.test(KWS)?"kanji of the weeks "+KWS:KWS}. Tiene las tres partes del JLPT, con preguntas nuestras (no son del examen real). Lo que falles entra a tus tarjetas de repaso.</p></div>
+  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 JLPT-style exam ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · practice exam</small></h1><p>A practice exam with what we have seen: lessons 26 a 50 and ${/^\d/.test(KWS)?"kanji of the weeks "+KWS:KWS}. It has the three parts of the JLPT, with our own questions (not from the real exam). Whatever you miss goes into your review cards.</p></div>
   <div class="secs">${Object.values(SECN).map(([j,r,e])=>`<div><b lang="ja">${j}</b><small>${r}</small><span>${e}</span></div>`).join("")}</div>
   <h2 class="mh">Choose a version</h2><div class="simsw"><button class="kt" id="simBtn" aria-pressed="${store.get("sim",false)?"true":"false"}">⏱️ Modo simulacro: ${store.get("sim",false)?"activado":"desactivado"}</button><p class="cnt">${SIMTXT()}</p></div><div class="vers">${Array.from({length:NVER},(_,i)=>i+1).map(v=>`<button class="vbtn" data-exam="${v}"><b>Version ${v}</b><span>${res[v]!=null?`Your best score: ${res[v]}%`:"Not done yet"}</span></button>`).join("")}</div>
   <p class="cnt">For this practice, a pass means getting 60% or more overall and at least 40% in each part. The real JLPT has its own minimum scores.</p>${NOVOICE}`;
@@ -677,12 +677,12 @@ function examDone(){if(window.AJ)AJ.act();
 /* --- modo simulacro: reloj por sección, sin ver respuestas hasta el final --- */
 const REALT={N5:"20, 40 and 30 minutes",N4:"25, 55 and 35 minutes",N3:"30, 70 and 40 minutes",N2:"105 minutes for vocabulary, grammar and reading together, and 50 for listening",N1:"110 minutes for vocabulary, grammar and reading together, and 55 for listening"};
 const PACE={N5:{moji:45,bunpo:75,read:90,chokai:60},N4:{moji:45,bunpo:75,read:90,chokai:60},N3:{moji:40,bunpo:80,read:100,chokai:60},N2:{moji:35,bunpo:85,read:110,chokai:60},N1:{moji:35,bunpo:90,read:120,chokai:60}};
-function SIMTXT(){return store.get("sim",false)?`With a timer per section, at a pace similar to the real JLPT (approx.). No ves si acertaste hasta el final. En el JLPT ${LV} , the parts last ${REALT[LV]}.`:"Actívalo para hacer el examen con reloj, como el día del JLPT."}
+function SIMTXT(){return store.get("sim",false)?`Timed by section, at a pace similar to the real JLPT (approx.). You don't see whether you got it right until the end. On the JLPT ${LV} , the parts last ${REALT[LV]}.`:"Turn it on to take the exam with a timer, like on JLPT day."}
 function secTime(sec){const P=PACE[LV]||PACE.N5;return Q.qs.filter(q=>q.sec===sec).reduce((a,q)=>a+(q.read?P.read:P[sec]),0)}
 let SIMT=null;
 function startSim(v){clearInterval(SIMT);const qs=examQs(v).map(q=>({...q,ord:shuf(q.o.map((t,i)=>({t,ok:i===0})))}));const order=["moji","bunpo","chokai"];qs.sort((a,b)=>order.indexOf(a.sec)-order.indexOf(b.sec));
  Q={l:"x",v,sim:1,qs,i:0,ok:0,miss:[],sec:{}};Q.secs=order.filter(s=>qs.some(q=>q.sec===s));Q.si=0;
- $("main").innerHTML=`<div class="hero"><p class="num">${LV} · Version ${v} · ⏱️ mock exam</p><h1>📝 JLPT mock exam ${LV}<small class="trom">mogi shiken</small></h1><p>Tres partes, cada una con su reloj. Si se acaba el tiempo, pasas a la siguiente parte y lo que no respondiste cuenta como error.</p></div><div id="quiz"></div>`;simSec();window.scrollTo({top:0})}
+ $("main").innerHTML=`<div class="hero"><p class="num">${LV} · Version ${v} · ⏱️ mock exam</p><h1>📝 JLPT mock exam ${LV}<small class="trom">mogi shiken</small></h1><p>Three parts, each with its own timer. If time runs out, you move on to the next part and whatever you didn't answer counts as wrong.</p></div><div id="quiz"></div>`;simSec();window.scrollTo({top:0})}
 function simSec(){clearInterval(SIMT);const sec=Q.secs[Q.si];if(!sec){simEnd();return}Q.left=secTime(sec);Q.i=Q.qs.findIndex(q=>q.sec===sec);
  const n=Q.qs.filter(q=>q.sec===sec).length;$("quiz").innerHTML=`<div class="qc"><p class="src" lang="ja">${SECN[sec][0]} · ${SECN[sec][1]}</p><h2>${SECN[sec][2]}</h2><p>${n} questions · ${Math.round(Q.left/60)} minutes</p><div class="next"><button class="cta" id="simGo">Start this part ›</button></div></div>`;
  $("simGo").onclick=()=>{SIMT=setInterval(()=>{if(!Q||!Q.sim||!$("quiz")){clearInterval(SIMT);return}Q.left--;const t=$("simClock");if(t)t.textContent=clk(Q.left);if(Q.left<=0){simNextSec()}},1000);simDraw()}}
@@ -700,32 +700,32 @@ function simNextSec(){clearInterval(SIMT);const sec=Q.secs[Q.si];Q.qs.forEach(q=
 function simEnd(){clearInterval(SIMT);examDone();
  const W={};Q.miss.forEach(q=>{let t=q.read?"Reading a dialogue":q.say?"Listening comprehension":q.s.replace(/[“"].*$/,"").replace(/:.*$/,"").trim();if(/^¿/.test(t)&&!/\?$/.test(t))t+="?";W[t]=(W[t]||0)+1});
  const top=Object.entries(W).sort((a,b)=>b[1]-a[1]).slice(0,3),sk=Q.qs.filter(q=>q.skip).length;
- const box=document.createElement("div");box.className="qc";box.innerHTML=`<h2 class="mh">⏱️ Where you missed the most</h2>${top.length?`<ol>${top.map(([t,n])=>`<li>${esc(t)}: ${n} ${n===1?"error":"errores"}</li>`).join("")}</ol>`:"<p>¡No mistakes!</p>"}${sk?`<p>You ran out of time on ${sk} ${sk===1?"question":"questions"}.</p>`:""}<p class="cnt">Tus errores ya están en las tarjetas de repaso.</p>`;
+ const box=document.createElement("div");box.className="qc";box.innerHTML=`<h2 class="mh">⏱️ Where you missed the most</h2>${top.length?`<ol>${top.map(([t,n])=>`<li>${esc(t)}: ${n} ${n===1?"error":"errores"}</li>`).join("")}</ol>`:"<p>¡No mistakes!</p>"}${sk?`<p>You ran out of time on ${sk} ${sk===1?"question":"questions"}.</p>`:""}<p class="cnt">Your mistakes are already in the review cards.</p>`;
  const res=$("quiz").querySelector(".secs");if(res)res.after(box);if(window.AJ)AJ.act()}
 document.addEventListener("click",e=>{if(e.target.id==="simBtn"){const on=!store.get("sim",false);store.set("sim",on);e.target.setAttribute("aria-pressed",String(on));e.target.textContent="⏱️ Mock exam mode: "+(on?"activado":"desactivado");e.target.nextElementSibling.textContent=SIMTXT()}});
 /* --- Describe el dibujo: escenas propias en SVG; cada uno escribe la frase --- */
 const DRAW={
 1:[
  {s:[["bld",222,40,"だいがく"],["e",96,120,64,"🧑‍🎓"],["tag",96,150,"ケン"]],ans:["ケンさんは がくせいです。","ケンさんは だいがくの がくせいです。"],es:"Ken is a student.",h:"What is Ken?"},
- {s:[["bld",222,40,"びょういん"],["e",96,120,64,"🧑‍⚕️"],["tag",96,150,"あのひと"]],ans:["あの ひとは いしゃです。","あの ひとは びょういんの いしゃです。","あの かたは いしゃです。","あの かたは びょういんの いしゃです。"],es:"That person is a doctor.",h:"¿Qué es esa persona?"},
- {s:[["e",100,112,64,"🙋‍♀️"],["tag",100,150,"パウラ"],["flag",225,90]],ans:["パウラさんは チリじんです。","パウラさんは チリから きました。"],es:"Paula es chilena.",h:"¿Where is Paula from?"},
+ {s:[["bld",222,40,"びょういん"],["e",96,120,64,"🧑‍⚕️"],["tag",96,150,"あのひと"]],ans:["あの ひとは いしゃです。","あの ひとは びょういんの いしゃです。","あの かたは いしゃです。","あの かたは びょういんの いしゃです。"],es:"That person is a doctor.",h:"What is that person?"},
+ {s:[["e",100,112,64,"🙋‍♀️"],["tag",100,150,"パウラ"],["flag",225,90]],ans:["パウラさんは チリじんです。","パウラさんは チリから きました。"],es:"Paula is Chilean.",h:"¿Where is Paula from?"},
  {s:[["e",80,112,58,"🧑‍🎓"],["tag",80,150,"カタ"],["e",240,112,58,"🧑‍🎓"],["tag",240,150,"わたし"],["t",160,95,"＋",28]],ans:["わたしも がくせいです。","カタさんは がくせいです。わたしも がくせいです。"],es:"I am a student too.",h:"She is a student. ¿And you?"},
- {s:[["e",90,112,64,"🧑‍🏫"],["tag",90,150,"フラン"],["e",232,92,46,"🧑‍⚕️"],["x",232,80]],ans:["フランさんは いしゃじゃ ありません。","フランさんは いしゃでは ありません。","フランさんは いしゃじゃ ありません。せんせいです。","フランさんは いしゃでは ありません。せんせいです。"],es:"Fran no es médica.",h:"¿Fran is a doctor?"},
- {s:[["e",110,118,64,"🧒"],["tag",110,152,"ベンハ"],["t",235,108,"9さい",34]],ans:["ベンハくんは きゅうさいです。","ベンハくんは 9さいです。"],es:"Benja tiene nueve años.",h:"How old is Benja?"}],
+ {s:[["e",90,112,64,"🧑‍🏫"],["tag",90,150,"フラン"],["e",232,92,46,"🧑‍⚕️"],["x",232,80]],ans:["フランさんは いしゃじゃ ありません。","フランさんは いしゃでは ありません。","フランさんは いしゃじゃ ありません。せんせいです。","フランさんは いしゃでは ありません。せんせいです。"],es:"Fran is not a doctor.",h:"¿Fran is a doctor?"},
+ {s:[["e",110,118,64,"🧒"],["tag",110,152,"ベンハ"],["t",235,108,"9さい",34]],ans:["ベンハくんは きゅうさいです。","ベンハくんは 9さいです。"],es:"Benja is nine years old.",h:"How old is Benja?"}],
 2:[
- {s:[["p",70,"わたし"],["e",130,108,48,"📖"],["near",130]],ans:["これは ほんです。"],es:"Esto es un libro.",h:"Lo tienes tú en la mano."},
- {s:[["p",70,"わたし"],["p",250,"あなた"],["e",200,108,44,"☂️"],["near",200]],ans:["それは かさです。"],es:"Eso es un paraguas.",h:"Lo tiene la otra persona."},
- {s:[["p",50,"わたし"],["p",130,"あなた"],["e",270,70,40,"🚗"],["far",270]],ans:["あれは くるまです。"],es:"That is a car.",h:"Está lejos de los dos."},
- {s:[["p",70,"わたし"],["e",140,108,48,"🎒"],["tag",175,150,"カタ"]],ans:["これは カタさんの かばんです。","カタさんの かばんです。"],es:"Esta es la mochila de Cata.",h:"Whose backpack is it?"},
- {s:[["p",70,"わたし"],["book",150,72,"にほんご"],["near",150]],ans:["これは にほんごの ほんです。"],es:"Este es un libro de japonés.",h:"¿A book about what?"},
- {s:[["p",70,"わたし"],["e",140,108,44,"⌚"],["tag",185,150,"わたし"]],ans:["この とけいは わたしのです。","これは わたしの とけいです。"],es:"Este reloj es mío.",h:"Di que es tuyo."}],
+ {s:[["p",70,"わたし"],["e",130,108,48,"📖"],["near",130]],ans:["これは ほんです。"],es:"This is a book.",h:"You have it in your hand."},
+ {s:[["p",70,"わたし"],["p",250,"あなた"],["e",200,108,44,"☂️"],["near",200]],ans:["それは かさです。"],es:"That is an umbrella.",h:"The other person has it."},
+ {s:[["p",50,"わたし"],["p",130,"あなた"],["e",270,70,40,"🚗"],["far",270]],ans:["あれは くるまです。"],es:"That is a car.",h:"It is far from both of you."},
+ {s:[["p",70,"わたし"],["e",140,108,48,"🎒"],["tag",175,150,"カタ"]],ans:["これは カタさんの かばんです。","カタさんの かばんです。"],es:"This is Cata's backpack.",h:"Whose backpack is it?"},
+ {s:[["p",70,"わたし"],["book",150,72,"にほんご"],["near",150]],ans:["これは にほんごの ほんです。"],es:"This is a Japanese book.",h:"¿A book about what?"},
+ {s:[["p",70,"わたし"],["e",140,108,44,"⌚"],["tag",185,150,"わたし"]],ans:["この とけいは わたしのです。","これは わたしの とけいです。"],es:"This watch is mine.",h:"Say that it is yours."}],
 3:[
- {s:[["p",60,"わたし"],["sign",250,40,"🚻","トイレ"],["far",250]],ans:["トイレは あそこです。","おてあらいは あそこです。"],es:"El baño está allá.",h:"Where is the bathroom?"},
+ {s:[["p",60,"わたし"],["sign",250,40,"🚻","トイレ"],["far",250]],ans:["トイレは あそこです。","おてあらいは あそこです。"],es:"The bathroom is over there.",h:"Where is the bathroom?"},
  {s:[["p",70,"わたし"],["sign",190,30,"🏫","きょうしつ"],["herebox"]],ans:["ここは きょうしつです。"],es:"This is the classroom.",h:"¿What is this place?"},
- {s:[["e",120,110,64,"🍷"],["flag",225,90]],ans:["これは チリの ワインです。","チリの ワインです。"],es:"Este es vino chileno.",h:"Where is the wine from?"},
+ {s:[["e",120,110,64,"🍷"],["flag",225,90]],ans:["これは チリの ワインです。","チリの ワインです。"],es:"This is Chilean wine.",h:"Where is the wine from?"},
  {s:[["e",120,110,64,"👔"],["price",235,96,"3,000えん"]],ans:["この ネクタイは さんぜんえんです。","この ネクタイは 3000えんです。","この ネクタイは さんぜん えんです。","ネクタイは さんぜんえんです。"],es:"This tie costs 3.000 yen.",h:"¿How much does the tie cost?"},
- {s:[["floors"],["e",232,62,36,"👟"]],ans:["くつ うりばは さんがいです。","くつうりばは さんがいです。","くつは さんがいです。"],es:"La sección de zapatos está en el tercer piso.",h:"¿What floor are the shoes on?"},
- {s:[["p",60,"てんいん"],["e",250,90,54,"🛗"],["t",250,140,"エレベーター",13],["far",250]],ans:["エレベーターは あちらです。","エレベーターは あそこです。"],es:"El ascensor está por allá.",h:"Answer politely: ¿where is the elevator?"}]
+ {s:[["floors"],["e",232,62,36,"👟"]],ans:["くつ うりばは さんがいです。","くつうりばは さんがいです。","くつは さんがいです。"],es:"The shoe department is on the third floor.",h:"¿What floor are the shoes on?"},
+ {s:[["p",60,"てんいん"],["e",250,90,54,"🛗"],["t",250,140,"エレベーター",13],["far",250]],ans:["エレベーターは あちらです。","エレベーターは あそこです。"],es:"The elevator is over there.",h:"Answer politely: ¿where is the elevator?"}]
 };
 const KRUN=/[\u3040-\u30ff][\u3040-\u30ffー～・ 　、。？]*/g;
 function svgRo(x,y,txt,fill){txt=String(txt);if(!/[\u3040-\u30ff]/.test(txt))return "";const r=txt.replace(KRUN,m=>ro(m.replace(/？/g,"").trim())+(/？/.test(m)?"?":"")+" ").replace(/\s+/g," ").trim();return `<text class="ri" x="${x}" and="${y}" font-size="11" text-anchor="middle" font-style="italic" fill="${fill||"currentColor"}" opacity=".8">${esc(r)}</text>`}
@@ -756,7 +756,7 @@ function drawOk(it,inp){return it.ans.some(a=>dictOk(a,inp)||(!/^わたし/.test
 function drawView(n){
   const D=DRAW[n],ex=D[0];
   let h=`<h2 class="mh">🖼️ Describe the drawing · <span lang="ja">えを みて かきましょう</span><small class="trom">e o mite kakimashō</small></h2>
-  <p class="cnt">Mira cada dibujo y escribe la frase en japonés, en hiragana, katakana o rōmaji. Usa lo que vimos en esta lección. Primero va un ejemplo resuelto.</p>
+  <p class="cnt">Look at each picture and write the sentence in Japanese, in hiragana, katakana or rōmaji. Use what we saw in this lesson. First comes a solved example.</p>
   <div class="qc dr ex"><p class="src">Example</p>${drawSVG(ex.s)}<p class="hint">${RI(ex.h)}</p><div class="fb g"><div class="bh">${JP(ex.ans[0])}<button class="say" data-say="${esc(ex.ans[0])}" aria-label="Listen">🔊</button></div><span class="es">${esc(ex.es)}</span></div></div>`;
   D.slice(1).forEach((it,i)=>{h+=`<div class="qc dr" data-i="${i+1}"><p class="src">Dibujo ${i+1}</p>${drawSVG(it.s)}<p class="hint">${RI(it.h)}</p>
     <form class="drf" autocomplete="off"><input lang="ja" placeholder="Escribe la frase…" aria-label="Tu frase para el dibujo ${i+1}" autocapitalize="off" spellcheck="false"><button class="cta">Check</button></form><div class="fb" hidden></div></div>`});
@@ -1694,7 +1694,7 @@ ex:[["こどもに やさいを たべさせます。","I make my son eat vegeta
 {p:"(person) を V (causative, no object)",t:"With verbs without an object",d:"If the verb has no object (いく, くる, まつ), the person takes を.",
 ex:[["むすめを じゅくに かよわせて います。","I send my daughter to a cram school."],["ともだちを ３０ぷんも またせました。","I kept my friend waiting 30 minutes."]]},
 {p:"(person) に N を V (causative)",t:"With verbs that take an object",d:"If the verb already has an object with を, the person takes に.",
-ex:[["せいとに ほんを よませます。","I make the students read a book."],["こどもに へやを そうじさせました。","I had my son clean his room."]]},
+ex:[["せいとに ほんを よませます。","I make the students read a book."],["こどもに へやを そうじさせました。","I made my son clean his room."]]},
 {p:"V (causative) て いただけませんか",t:"Would you allow me to...?",d:"To ask permission very politely.",
 ex:[["きょうは はやく かえらせて いただけませんか。","Would you allow me to leave early today?"],["この しりょうを コピーさせて いただけませんか。","Would you allow me to photocopy this document?"]]},
 {p:"V (causative) ます (let)",t:"Let someone do",d:"The causative can also mean allowing what the other person wants.",
@@ -1707,7 +1707,7 @@ quiz:[
 {s:"Complete: “I kept my friend waiting”.",j:"ともだち＿ またせました。",o:["を","に","が","で"],e:"Verb without object: person with を."},
 {s:"Complete: “I have the students read a book”.",j:"せいと＿ ほんを よませます。",o:["に","を","が","で"],e:"There's already a を (ほんを): person with に."},
 {s:"How do you ask “may I leave early?”",o:["はやく かえらせて いただけませんか。","はやく かえって いただけませんか。","はやく かえられて いただけませんか。","はやく かえさせて くださいました。"],jo:1,e:"Causative + て いただけませんか."},
-{s:"What does “こどもに やさいを たべさせます” mean?",o:["I make my son eat vegetables.","My son makes me eat vegetables.","I eat vegetables with my son.","My son doesn't eat vegetables."],e:"Causative = making someone do something."},
+{s:"What does “こどもに やさいを たべさせます” mean?",o:["I make my son eat vegetables.","My son makes me eat vegetables.","I eat vegetables with my son.","My son does not eat vegetables."],e:"Causative = making someone do something."},
 {s:"What does “しょうらい” mean?",o:["futuro","pasado","presente","experience"],e:"しょうらい = futuro."},
 {s:"What does “かまいません” mean?",o:["no problem","no se puede","I don't care at all","no entiendo"],e:"かまいません = it's fine."},
 {s:"What does “せわを します” mean?",o:["to take care of","molestar","to teach","felicitar"],e:"せわ = cuidado."}
@@ -1799,7 +1799,7 @@ Object.assign(DRAW,{
  {s:[["e",90,112,56,"👩"],["t",210,108,"🧒 🥦",22]],ans:["こどもに やさいを たべさせます。"],es:"I make my son eat vegetables.",h:"What do you make your child eat? (causative)"},
  {s:[["e",100,112,60,"⌚"],["t",220,108,"ともだち ３０ぷん",14]],ans:["ともだちを ３０ぷんも またせました。","ともだちを またせました。"],es:"I kept my friend waiting 30 minutes.",h:"Who did you make wait? (を)"},
  {s:[["e",100,112,60,"📚"],["t",220,108,"せいと",18]],ans:["せいとに ほんを よませます。"],es:"I make the students read a book.",h:"What do you make the students read? (に)"},
- {s:[["e",100,112,60,"🧹"],["t",220,108,"こども",18]],ans:["こどもに へやを そうじさせました。"],es:"I had my son clean his room.",h:"What did you make your child do?"},
+ {s:[["e",100,112,60,"🧹"],["t",220,108,"こども",18]],ans:["こどもに へやを そうじさせました。"],es:"I made my son clean his room.",h:"What did you make your child do?"},
  {s:[["e",100,112,60,"🏠"],["t",220,108,"はやく？",18]],ans:["きょうは はやく かえらせて いただけませんか。","はやく かえらせて いただけませんか。"],es:"Would you allow me to leave early today?",h:"Ask permission to leave early."},
  {s:[["e",100,112,60,"📄"],["t",220,108,"コピー？",18]],ans:["この しりょうを コピーさせて いただけませんか。"],es:"Would you allow me to photocopy this document?",h:"Ask permission to photocopy."}],
 49:[
@@ -1819,6 +1819,266 @@ Object.assign(DRAW,{
 });
 const DLGK={"26":{"t":"どうしたんですか","l":["ベンハさん、どうしたんですか。","すみません。財布{さいふ}をなくしてしまったんです。","えっ、どこでなくしたんですか。","多分{たぶん}バスの中{なか}です。どうしたらいいですか。","バスの会社{かいしゃ}に連絡{れんらく}した方{ほう}がいいですよ。","電話番号{でんわばんごう}が分{わ}からないんですが、調{しら}べていただけませんか。"]},"27":{"t":"窓{まど}から海{うみ}が見{み}えます","l":["素敵{すてき}な部屋{へや}ですね。","ありがとう。ここから海{うみ}が見{み}えるんですよ。","本当{ほんとう}だ。夜{よる}、花火{はなび}も見{み}えますか。","ええ。でも、ちょっとうるさいです。車{くるま}の音{おと}がよく聞{き}こえます。","ペットは飼{か}えますか。","いいえ、鳥{とり}しか飼{か}えません。"]},"28":{"t":"習慣{しゅうかん}","l":["パウラさんは朝何{あさなに}をしていますか。","毎朝公園{まいあさこうえん}を走{はし}っています。","偉{えら}いですね。","音楽{おんがく}を聞{き}きながら走{はし}るので、楽{たの}しいですよ。","僕{ぼく}も走{はし}りたいけど、朝{あさ}は眠{ねむ}いし、寒{さむ}いし…","じゃ、今度一緒{こんどいっしょ}に走{はし}りましょう。"]},"29":{"t":"忘{わす}れ物{もの}","l":["すみません。電車{でんしゃ}にかばんを忘{わす}れてしまったんですが…","どんなかばんですか。","黒{くろ}くて、このくらいの大{おお}きさです。ポケットに本{ほん}が入{はい}っています。","何時{なんじ}ごろの電車{でんしゃ}ですか。","８時半{じはん}ごろです。前{まえ}から２番目{ばんめ}の車両{しゃりょう}でした。","分{わ}かりました。調{しら}べますから、少{すこ}し待{ま}ってください。"]},"30":{"t":"パーティーの準備{じゅんび}","l":["パーティーの準備{じゅんび}はどう？","飲{の}み物{もの}はもう冷蔵庫{れいぞうこ}に入{い}れてあるよ。","ありがとう。お皿{さら}は？","テーブルに並{なら}べてある。","じゃ、私{わたし}はケーキを買{か}っておくね。","窓{まど}は開{あ}けておいて。少{すこ}し暑{あつ}いから。"]},"31":{"t":"夏休{なつやす}みの予定{よてい}","l":["夏休{なつやす}みはどうしますか。","運転免許{うんてんめんきょ}を取{と}ろうと思{おも}っています。","いいですね。旅行{りょこう}は？","８月{がつ}に家族{かぞく}とプコンへ行{い}く予定{よてい}です。","卒業{そつぎょう}した後{あと}は？","大学院{だいがくいん}で勉強{べんきょう}を続{つづ}けるつもりです。"]},"32":{"t":"病院{びょういん}で","l":["どうしましたか。","昨日{きのう}から熱{ねつ}があって、頭{あたま}も痛{いた}いんです。","風邪{かぜ}でしょう。今日{きょう}は家{うち}で休{やす}んだ方{ほう}がいいですよ。","明日{あした}テストがあるんですが…","熱{ねつ}が下{さ}がらなかったら、行{い}かない方{ほう}がいいですね。","分{わ}かりました。ありがとうございました。"]},"33":{"t":"あの看板{かんばん}","l":["ハナさん、あの漢字{かんじ}は何{なん}と読{よ}みますか。","「立入禁止{たちいりきんし}」と読{よ}みます。","どういう意味{いみ}ですか。","入{はい}るなという意味{いみ}です。","じゃ、あそこの「無料{むりょう}」は？","お金{かね}が要{い}らないという意味{いみ}ですよ。"]},"34":{"t":"茶道{さどう}","l":["私{わたし}がする通{とお}りに、してください。","はい。","先{さき}にお菓子{かし}を食{た}べて、その後{あと}でお茶{ちゃ}を飲{の}みます。","お茶{ちゃ}は回{まわ}さないで飲{の}みますか。","いいえ、２回回{かいまわ}してから飲{の}みます。","これでいいですか。…ちょっと苦{にが}いですね。"]},"35":{"t":"どこがいいですか","l":["冬休{ふゆやす}みに温泉{おんせん}に行{い}きたいんですが…","温泉{おんせん}なら、プコンがいいですよ。","どうやって行{い}けばいいですか。","バスで行{い}けば、１０時間{じかん}ぐらいです。","ちょっと遠{とお}いですね。飛行機{ひこうき}は？","早{はや}く予約{よやく}すれば、安{やす}いですよ。"]},"36":{"t":"できるようになりました","l":["マティアスさん、日本語{にほんご}が上手{じょうず}になりましたね。","ありがとうございます。漢字{かんじ}も少{すこ}し読{よ}めるようになりました。","どうやって勉強{べんきょう}しているんですか。","毎日{まいにち}３０分日本語{ぷんにほんご}の歌{うた}を聞{き}くようにしています。","いい方法{ほうほう}ですね。","忘{わす}れないように、言葉{ことば}をノートに書{か}いています。"]},"37":{"t":"大変{たいへん}な一日{いちにち}","l":["元気{げんき}ないね。どうしたの？","今朝電車{けさでんしゃ}で足{あし}を踏{ふ}まれて…","それは痛{いた}かったね。","それに、会社{かいしゃ}で部長{ぶちょう}に叱{しか}られたの。","残念{ざんねん}だったね。でも、昨日{きのう}は褒{ほ}められたでしょう？","うん。だから、明日{あした}は頑張{がんば}る！"]},"38":{"t":"趣味{しゅみ}","l":["ハビエラさんの趣味{しゅみ}は何{なん}ですか。","絵{え}をかくのが好{す}きです。ケンさんは？","僕{ぼく}は料理{りょうり}をするのが好{す}きです。","へえ。今度食{こんどた}べてみたいです。","いいですよ。あ、いけない。研究室{けんきゅうしつ}の鍵{かぎ}をかけるのを忘{わす}れました。","早{はや}く戻{もど}った方{ほう}がいいですよ。"]},"39":{"t":"ニュース","l":["今朝{けさ}の地震{じしん}のニュースを見{み}ましたか。","ええ。大{おお}きくて、びっくりしました。","地震{じしん}で電車{でんしゃ}が止{と}まったので、遅刻{ちこく}しました。","大変{たいへん}でしたね。","でも、家族{かぞく}が無事{ぶじ}で、安心{あんしん}しました。","よかったですね。"]},"40":{"t":"忘年会{ぼうねんかい}","l":["忘年会{ぼうねんかい}に何人来{なんにんく}るか、分{わ}かりますか。","まだ分{わ}かりません。部長{ぶちょう}が来{く}るかどうかも分{わ}かりません。","じゃ、明日{あした}みんなに聞{き}いてみます。","お願{ねが}いします。店{みせ}はどこがいいでしょうか。","駅前{えきまえ}の新{あたら}しい店{みせ}に行{い}ってみませんか。","いいですね。予約{よやく}が必要{ひつよう}かどうか、調{しら}べておきます。"]},"41":{"t":"先生{せんせい}からのプレゼント","l":["素敵{すてき}なペンですね。","卒業{そつぎょう}のお祝{いわ}いに、先生{せんせい}にいただいたんです。","いい先生{せんせい}ですね。","ええ。作文{さくぶん}もよく直{なお}してくださいました。","お礼{れい}に何{なに}か差{さ}し上{あ}げましたか。","はい、チリのワインを差{さ}し上{あ}げました。"]},"42":{"t":"貯金{ちょきん}","l":["ベンハさん、最近{さいきん}アルバイトをたくさんしていますね。","ええ。日本{にほん}へ留学{りゅうがく}するために、貯金{ちょきん}しているんです。","いいですね。どのくらいかかりますか。","１年住{ねんす}むのに２００万円{まんえん}ぐらいかかります。","大変{たいへん}ですね。","でも、夢{ゆめ}のために、頑張{がんば}ります。"]},"43":{"t":"空{そら}","l":["空{そら}が暗{くら}いですね。今{いま}にも雨{あめ}が降{ふ}りそうです。","本当{ほんとう}だ。傘{かさ}を取{と}ってきます。","あ、あの店{みせ}のケーキ、おいしそう！","入{はい}ってみましょうか。","ええ。でも、少{すこ}し高{たか}そうですね。","今日{きょう}は特別{とくべつ}な日{ひ}ですから、大丈夫{だいじょうぶ}。"]},"44":{"t":"美容院{びよういん}で","l":["今日{きょう}はどうなさいますか。","カットをお願{ねが}いします。","どのくらい切{き}りましょうか。","肩{かた}ぐらいまで短{みじか}くしてください。今{いま}は長{なが}すぎて、洗{あら}いにくいんです。","前髪{まえがみ}はどうしますか。","前髪{まえがみ}はそろえるだけにしてください。"]},"45":{"t":"マラソン","l":["明日{あした}のマラソン、楽{たの}しみですね。","でも、雨{あめ}の場合{ばあい}は中止{ちゅうし}だそうです。","えっ、そうなんですか。","ええ。一生懸命練習{いっしょうけんめいれんしゅう}したのに…","中止{ちゅうし}の場合{ばあい}は、どうやって知{し}らせてくれるんですか。","朝{あさ}６時{じ}にメールが来{く}るはずです。"]},"46":{"t":"今{いま}いいですか","l":["もしもし、カタさん。今{いま}いいですか。","すみません、今出{いまで}かけるところなんです。","じゃ、後{あと}でかけ直{なお}します。","ありがとう。…ケンさん、さっきはごめんなさい。今駅{いまえき}に着{つ}いたところです。","大丈夫{だいじょうぶ}です。明日渡{あしたわた}す資料{しりょう}のことなんですが…","ああ、今{いま}ちょうどその資料{しりょう}を読{よ}んでいるところです。"]},"47":{"t":"聞{き}いた？","l":["聞{き}いた？コニさん、来月結婚{らいげつけっこん}するそうだよ。","本当{ほんとう}？誰{だれ}から聞{き}いたの？","ベンハの話{はなし}では、相手{あいて}は大学{だいがく}の先輩{せんぱい}だそうだ。","そういえば、最近{さいきん}コニさん、幸{しあわ}せそうだったね。","うん。パーティーもするようだよ。","楽{たの}しみだね！"]},"48":{"t":"させていただけませんか","l":["部長{ぶちょう}、今{いま}お忙{いそが}しいですか。","いいえ。何{なん}ですか。","実{じつ}は母{はは}が熱{ねつ}を出{だ}して…今日{きょう}は早{はや}く帰{かえ}らせていただけませんか。","それは心配{しんぱい}ですね。構{かま}いませんよ。","ありがとうございます。報告書{ほうこくしょ}は明日書{あしたか}かせてください。","分{わ}かりました。お大事{だいじ}に。"]},"49":{"t":"大事{だいじ}なお客様{きゃくさま}","l":["いらっしゃいませ。","山田{やまだ}と申{もう}します。田中部長{たなかぶちょう}はいらっしゃいますか。","はい、今会議室{いまかいぎしつ}にいらっしゃいます。こちらで少々{しょうしょう}お待{ま}ちください。","分{わ}かりました。","お茶{ちゃ}をどうぞ。お砂糖{さとう}はお使{つか}いになりますか。","いいえ、結構{けっこう}です。"]},"50":{"t":"面接{めんせつ}","l":["どうぞ、お掛{か}けください。","失礼{しつれい}いたします。マティアス・ロハスと申{もう}します。","チリからいらっしゃったんですね。","はい。サンティアゴから参{まい}りました。大学{だいがく}で日本語{にほんご}を勉強{べんきょう}いたしました。","資料{しりょう}を拝見{はいけん}しました。素晴{すば}らしいですね。","ありがとうございます。心{こころ}から感謝{かんしゃ}いたします。"]}};
 const EXK={"26.0.0":"どうしたんですか。","26.0.1":"頭{あたま}が痛{いた}いんです。","26.0.2":"昨日来{きのうこ}なかったのは、風邪{かぜ}だったんです。","26.1.0":"いいかばんですね。どこで買{か}ったんですか。","26.1.1":"日本語{にほんご}が上手{じょうず}ですね。どこで習{なら}ったんですか。","26.2.0":"日本語{にほんご}で手紙{てがみ}を書{か}いたんですが、ちょっと見{み}ていただけませんか。","26.2.1":"道{みち}がわからないんですが、教{おし}えていただけませんか。","26.3.0":"財布{さいふ}をなくしたんですが、どうしたらいいですか。","27.0.0":"漢字{かんじ}が読{よ}めます。","27.0.1":"魚{さかな}が食{た}べられません。","27.0.2":"日本語{にほんご}が話{はな}せます。","27.1.0":"ピアノが弾{ひ}けます。","27.1.1":"ひらがなが書{か}けます。","27.2.0":"窓{まど}から海{うみ}が見{み}えます。","27.2.1":"隣{となり}の部屋{へや}から音{おと}が聞{き}こえます。","27.2.2":"インターネットで映画{えいが}が見{み}られます。","27.3.0":"ひらがなしか書{か}けません。","27.3.1":"財布{さいふ}に500円{えん}しかありません。","27.4.0":"ひらがなは書{か}けますが、漢字{かんじ}は書{か}けません。","28.0.0":"音楽{おんがく}を聞{き}きながら、勉強{べんきょう}します。","28.0.1":"ガムをかみながら、運転{うんてん}しないでください。","28.1.0":"毎朝{まいあさ}ジョギングをしています。","28.1.1":"週{しゅう}に二回{にかい}ジムに通{かよ}っています。","28.2.0":"この店{みせ}は安{やす}いし、おいしいし、よく来{き}ます。","28.2.1":"コニさんはまじめだし、優{やさ}しいし、人気{にんき}があります。","28.3.0":"このアパートは駅{えき}から近{ちか}いです。それに、家賃{やちん}も安{やす}いです。","29.0.0":"窓{まど}が開{あ}いています。","29.0.1":"このいすは壊{こわ}れています。","29.0.2":"電気{でんき}がついています。","29.1.0":"ドアを開{あ}けます。","29.1.1":"ドアが開{あ}きます。","29.2.0":"宿題{しゅくだい}はもうやってしまいました。","29.2.1":"電車{でんしゃ}に傘{かさ}を忘{わす}れてしまいました。","29.3.0":"今日中{きょうじゅう}にレポートを書{か}いてしまいます。","30.0.0":"壁{かべ}にカレンダーが掛{か}けてあります。","30.0.1":"机{つくえ}の上{うえ}にメモが置{お}いてあります。","30.0.2":"パーティーの準備{じゅんび}はもうしてあります。","30.1.0":"窓{まど}が開{あ}いています。","30.1.1":"窓{まど}が開{あ}けてあります。","30.2.0":"旅行{りょこう}の前{まえ}にホテルを予約{よやく}しておきます。","30.2.1":"授業{じゅぎょう}の前{まえ}に予習{よしゅう}しておきます。","30.3.0":"窓{まど}は開{あ}けておいてください。","30.3.1":"使{つか}ったはさみは元{もと}のところに戻{もど}しておいてください。","31.0.0":"一緒{いっしょ}に帰{かえ}ろう。","31.0.1":"ちょっと休{やす}もうか。","31.1.0":"来年日本{らいねんにほん}へ行{い}こうと思{おも}っています。","31.1.1":"夏休{なつやす}みに運転免許{うんてんめんきょ}を取{と}ろうと思{おも}っています。","31.2.0":"大学院{だいがくいん}で勉強{べんきょう}を続{つづ}けるつもりです。","31.2.1":"もうタバコは吸{す}わないつもりです。","31.3.0":"会議{かいぎ}は３時{じ}に終{お}わる予定{よてい}です。","31.3.1":"来週{らいしゅう}は出張{しゅっちょう}の予定{よてい}です。","31.4.0":"レポートはまだ書{か}いていません。","32.0.0":"熱{ねつ}がありますね。今日{きょう}は休{やす}んだほうがいいですよ。","32.0.1":"あまり無理{むり}をしないほうがいいです。","32.1.0":"明日{あした}は雨{あめ}が降{ふ}るでしょう。","32.1.1":"夕方{ゆうがた}から晴{は}れるでしょう。","32.2.0":"約束{やくそく}の時間{じかん}に間{ま}に合{あ}わないかもしれません。","32.2.1":"あの店{みせ}は今日休{きょうやす}みかもしれません。","32.3.0":"チリはきっと勝{か}ちます。","32.3.1":"もしかしたら雪{ゆき}が降{ふ}るかもしれません。","33.0.0":"止{と}まれ","33.0.1":"頑張{がんば}れ！","33.0.2":"逃{に}げろ！","33.1.0":"入{はい}るな","33.1.1":"騒{さわ}ぐな！","33.2.0":"あの漢字{かんじ}は何{なん}と読{よ}みますか。","33.2.1":"あそこに「止{と}まれ」と書{か}いてあります。","33.3.0":"「立入禁止{たちいりきんし}」は入{はい}るなという意味{いみ}です。","33.3.1":"このマークはどういう意味{いみ}ですか。","33.4.0":"ケンさんに明日{あした}の会議{かいぎ}は２時{じ}からだと伝{つた}えていただけませんか。","34.0.0":"私{わたし}がやるとおりに、やってください。","34.0.1":"説明書{せつめいしょ}のとおりに、組{く}み立{た}てました。","34.0.2":"聞{き}いたとおりに話{はな}してください。","34.1.0":"仕事{しごと}が終{お}わった後{あと}で、飲{の}みに行{い}きましょう。","34.1.1":"食事{しょくじ}の後{あと}で、薬{くすり}を飲{の}んでください。","34.2.0":"しょうゆをつけて食{た}べます。","34.2.1":"傘{かさ}を差{さ}さないで歩{ある}きました。","34.3.0":"日曜日{にちようび}はどこも行{い}かないで、うちで休{やす}みました。","35.0.0":"ボタンを押{お}せば、切符{きっぷ}が出{で}ます。","35.0.1":"安{やす}ければ、買{か}います。","35.0.2":"明日暇{あしたひま}なら、映画{えいが}を見{み}に行{い}きましょう。","35.1.0":"どうすれば、日本語{にほんご}が上手{じょうず}になりますか。","35.1.1":"毎日練習{まいにちれんしゅう}すれば、上手{じょうず}になりますよ。","35.2.0":"温泉{おんせん}に行{い}きたいんですが…","35.2.1":"温泉{おんせん}なら、プコンがいいですよ。","35.3.0":"日本語{にほんご}は勉強{べんきょう}すればするほど面白{おもしろ}くなります。","36.0.0":"忘{わす}れないように、メモします。","36.0.1":"速{はや}く泳{およ}げるように、毎日練習{まいにちれんしゅう}しています。","36.1.0":"日本語{にほんご}が話{はな}せるようになりました。","36.1.1":"魚{さかな}が食{た}べられるようになりました。","36.2.0":"最近{さいきん}あまりテレビを見{み}なくなりました。","36.3.0":"毎日野菜{まいにちやさい}を食{た}べるようにしています。","36.3.1":"夜遅{よるおそ}く食{た}べないようにしています。","36.4.0":"時間{じかん}に遅{おく}れないようにしてください。","37.0.0":"先生{せんせい}に褒{ほ}められました。","37.0.1":"母{はは}に叱{しか}られました。","37.1.0":"電車{でんしゃ}で足{あし}を踏{ふ}まれました。","37.1.1":"私{わたし}は泥棒{どろぼう}に財布{さいふ}を取{と}られました。","37.2.0":"このお寺{てら}は８００年前{ねんまえ}に建{た}てられました。","37.2.1":"チリのワインは世界中{せかいじゅう}に輸出{ゆしゅつ}されています。","37.3.0":"電話{でんわ}はベルによって発明{はつめい}されました。","37.4.0":"ビールは麦{むぎ}から作{つく}られます。","37.4.1":"このいすは木{き}で作{つく}られています。","38.0.0":"日本語{にほんご}を話{はな}すのは楽{たの}しいです。","38.0.1":"夜一人{よるひとり}で歩{ある}くのは危{あぶ}ないです。","38.1.0":"絵{え}を描{か}くのが好{す}きです。","38.1.1":"コニさんは料理{りょうり}をするのが上手{じょうず}です。","38.1.2":"ベンハさんは食{た}べるのが速{はや}いです。","38.2.0":"鍵{かぎ}をかけるのを忘{わす}れました。","38.2.1":"ケンさんが結婚{けっこん}したのを知{し}っていますか。","38.3.0":"子{こ}どもが公園{こうえん}で遊{あそ}んでいるのを見{み}ました。","38.3.1":"隣{となり}の人{ひと}が歌{うた}っているのが聞{き}こえます。","38.4.0":"私{わたし}が生{う}まれたのはバルパライソです。","39.0.0":"ニュースを聞{き}いて、びっくりしました。","39.0.1":"家族{かぞく}に会{あ}えなくて、寂{さび}しいです。","39.0.2":"問題{もんだい}が複雑{ふくざつ}で、わかりません。","39.1.0":"事故{じこで}で電車{んしゃ}が止{と}まりました。","39.1.1":"風邪{かぜ}で学校{がっこう}を休{やす}みました。","39.2.0":"用事{ようじ}があるので、お先{さき}に失礼{しつれい}します。","39.2.1":"明日{あした}は休{やす}みなので、ゆっくり寝{ね}ます。","39.3.0":"雨{あめ}が降{ふ}っているので、タクシーで行{い}きましょう。","40.0.0":"会議{かいぎ}が何時{なんじ}に終{お}わるか、わかりません。","40.0.1":"コニさんがどこに住{す}んでいるか、知{し}っていますか。","40.1.0":"パーティーに行{い}けるかどうか、まだわかりません。","40.1.1":"間違{まちが}いがないかどうか、確{たし}かめてください。","40.2.0":"この靴{くつ}を履{は}いてみてもいいですか。","40.2.1":"いつか宇宙{うちゅう}へ行{い}ってみたいです。","40.3.0":"この橋{はし}の長{なが}さはどのくらいですか。","41.0.0":"先生{せんせい}に辞書{じしょ}をいただきました。","41.0.1":"部長{ぶちょう}の奥{おく}さんにお菓子{かし}をいただきました。","41.1.0":"先生{せんせい}が本{ほん}をくださいました。","41.2.0":"毎朝花{まいあさはな}に水{みず}をやります。","41.2.1":"妹{いもうと}にお年玉{としだま}をやりました。","41.3.0":"先生{せんせい}に作文{さくぶん}を直{なお}していただきました。","41.3.1":"部長{ぶちょう}が駅{えき}まで送{おく}ってくださいました。","41.3.2":"息子{むすこ}に絵本{えほん}を読{よ}んでやりました。","41.4.0":"すみません、もう少{すこ}しゆっくり話{はな}してくださいませんか。","42.0.0":"自分{じぶん}の店{みせ}を持{も}つために、貯金{ちょきん}しています。","42.0.1":"健康{けんこう}のために、毎朝走{まいあさはし}っています。","42.0.2":"家族{かぞく}のために、働{はたら}いています。","42.1.0":"このはさみは花{はな}を切{き}るのに使{つか}います。","42.1.1":"風呂敷{ふろしき}は物{もの}を包{つつ}むのに便利{べんり}です。","42.2.0":"家{いえ}を建{た}てるのに３０００万円{まんえん}かかりました。","42.2.1":"このレポートを書{か}くのに３週間{しゅうかん}かかりました。","42.3.0":"日本語{にほんご}が話{はな}せるように、毎日練習{まいにちれんしゅう}します。","42.3.1":"日本{にほん}へ行{い}くために、貯金{ちょきん}します。","43.0.0":"今{いま}にも雨{あめ}が降{ふ}りそうです。","43.0.1":"ボタンが取{と}れそうです。","43.0.2":"ガソリンがなくなりそうです。","43.1.0":"このケーキはおいしそうですね。","43.1.1":"マティアスさんは幸{しあわ}せそうです。","43.1.2":"楽{たの}しそうなパーティーですね。","43.2.0":"ちょっとたばこを買{か}ってきます。","43.2.1":"コンビニで飲{の}み物{もの}を買{か}ってきます。","43.3.0":"子{こ}どもが楽{たの}しそうに遊{あそ}んでいます。","43.3.1":"あの映画{えいが}は面白{おもしろ}くなさそうです。","44.0.0":"ゆうべ飲{の}みすぎました。","44.0.1":"このスープは辛{から}すぎます。","44.0.2":"この問題{もんだい}は複雑{ふくざつ}すぎます。","44.1.0":"このペンは書{か}きやすいです。","44.1.1":"この薬{くすり}は飲{の}みにくいです。","44.1.2":"白{しろ}いシャツは汚{よご}れやすいです。","44.2.0":"音{おと}を小{ちい}さくしてください。","44.2.1":"部屋{へや}をきれいにしました。","44.2.2":"髪{かみ}を短{みじか}くしてください。","44.3.0":"私{わたし}はコーヒーにします。","44.3.1":"会議{かいぎ}は明日{あした}にしましょう。","45.0.0":"火事{かじ}の場合{ばあい}は、エレベーターを使{つか}わないでください。","45.0.1":"遅{おく}れる場合{ばあい}は、連絡{れんらく}してください。","45.0.2":"切符{きっぷ}をなくした場合{ばあい}は、駅員{えきいん}に言{い}ってください。","45.1.0":"約束{やくそく}をしたのに、コニさんは来{き}ませんでした。","45.1.1":"日曜日{にちようび}なのに、働{はたら}かなければなりません。","45.1.2":"目覚{めざ}まし時計{どけい}をセットしたのに、鳴{な}りませんでした。","45.2.0":"高{たか}いけど、買{か}います。","45.2.1":"高{たか}かったのに、すぐ壊{こわ}れました。","46.0.0":"今{いま}から昼{ひる}ご飯{はん}を食{た}べるところです。","46.0.1":"これから出{で}かけるところです。","46.1.0":"今資料{いましりょう}を作{つく}っているところです。","46.1.1":"原因{げんいん}を調{しら}べているところです。","46.2.0":"今駅{いまえき}に着{つ}いたところです。","46.2.1":"たった今会議{いまかいぎ}が終{お}わったところです。","46.3.0":"日本{にほん}へ来{き}たばかりです。","46.3.1":"この靴{くつ}は昨日買{きのうか}ったばかりなのに、もう破{やぶ}れました。","46.4.0":"ハナさんは今日来{きょうく}るはずです。","46.4.1":"荷物{にもつ}は明日届{あしたとど}くはずです。","47.0.0":"天気予報{てんきよほう}によると、明日{あした}は雨{あめ}が降{ふ}るそうです。","47.0.1":"ハナさんの話{はなし}では、あの店{みせ}はとてもおいしいそうです。","47.0.2":"コニさんは来月結婚{らいげつけっこん}するそうです。","47.1.0":"ニュースによると、地震{じしん}があったそうです。","47.2.0":"人{ひと}が大勢集{おおぜいあつ}まっていますね。事故{じこ}のようです。","47.2.1":"ドアの鍵{かぎ}が開{あ}いています。誰{だれ}かいるようです。","47.3.0":"変{へん}な音{おと}がします。","47.3.1":"いいにおいがしますね。","47.4.0":"雨{あめ}が降{ふ}りそうです。","47.4.1":"雨{あめ}が降{ふ}るそうです。","48.0.0":"子{こ}どもに野菜{やさい}を食{た}べさせます。","48.0.1":"部長{ぶちょう}はディエゴさんを出張{しゅっちょう}に行{い}かせました。","48.1.0":"娘{むすめ}を塾{じゅく}に通{かよ}わせています。","48.1.1":"友達{ともだち}を３０分{ぷん}も待{ま}たせました。","48.2.0":"生徒{せいと}に本{ほん}を読{よ}ませます。","48.2.1":"子{こ}どもに部屋{へや}を掃除{そうじ}させました。","48.3.0":"今日{きょう}は早{はや}く帰{かえ}らせていただけませんか。","48.3.1":"この資料{しりょう}をコピーさせていただけませんか。","48.4.0":"息子{むすこ}が留学{りゅうがく}したいと言{い}ったので、行{い}かせました。","49.0.0":"社長{しゃちょう}は今会議室{いまかいぎしつ}にいらっしゃいます。","49.0.1":"先生{せんせい}は何{なに}を召{め}し上{あ}がりますか。","49.0.2":"部長{ぶちょう}がそうおっしゃいました。","49.1.0":"先生{せんせい}はもうお帰{かえ}りになりました。","49.1.1":"この本{ほん}をお読{よ}みになりましたか。","49.2.0":"こちらでお待{ま}ちください。","49.2.1":"どうぞご利用{りよう}ください。","49.3.0":"部長{ぶちょう}は何時{なんじ}に来{こ}られますか。","49.4.0":"お客様{きゃくさま}がいらっしゃいました。","50.0.0":"初{はじ}めまして。マティアスと申{もう}します。","50.0.1":"明日{あした}３時{じ}にそちらへ参{まい}ります。","50.0.2":"写真{しゃしん}を拝見{はいけん}しました。","50.1.0":"お荷物{にもつ}をお持{も}ちします。","50.1.1":"会議{かいぎ}の時間{じかん}をご連絡{れんらく}します。","50.2.0":"トイレは２階{かい}にございます。","50.2.1":"こちらがメニューでございます。","50.3.0":"部長{ぶちょう}は明日{あした}いらっしゃいますか。","50.3.1":"はい、私{わたし}も参{まい}ります。"};
+var PLAN={};
+Object.assign(PLAN,{
+26:{o:[["Explain the reason for something with ～んです (あたまが いたいんです).","Explain the reason for something with ～んです (あたまが いたいんです)."],
+["Ask with interest about something you saw or heard with ～んですか.","Ask with interest about something you saw or heard with ～んですか."],
+["Ask a favor politely by first explaining the situation: ～んですが、～て いただけませんか.","Ask a favor politely by first explaining the situation: ～んですが、～て いただけませんか."],
+["Describe a problem and ask for advice with ～んですが、どう したら いいですか.","Describe a problem and ask for advice with ～んですが、どう したら いいですか."]],
+e:[["Putting だ before んです with nouns and な-adjectives: it has to be な. ✗ あした やすみだんです。 → ✓ あした やすみなんです。","Putting だ before んです with nouns and な-adjectives: it has to be な. ✗ あした やすみだんです。 → ✓ あした やすみなんです。"],
+["Using the ます form before んです: んです goes after the plain form. ✗ あした いきますんです。 → ✓ あした いくんです。","Using the ます form before んです: んです goes after the plain form. ✗ あした いきますんです。 → ✓ あした いくんです。"],
+["Using んです for a neutral fact with nothing to explain: it sounds odd, as if you were justifying yourself. ✗ はじめまして。マティアスなんです。 → ✓ はじめまして。マティアスです。","Using んです for a neutral fact with nothing to explain: it sounds odd, as if you were justifying yourself. ✗ はじめまして。マティアスなんです。 → ✓ はじめまして。マティアスです。"]],
+p:[[20,"んです goes after the plain form of verbs, adjectives and nouns.","んです goes after the plain form of verbs, adjectives and nouns."],[14,"～て いただけませんか is built on the て form.","～て いただけませんか is built on the て form."]]},
+
+27:{o:[["Say what you can and can't do with the potential form (かんじが よめます).","Say what you can and can't do with the potential form (かんじが よめます)."],
+["Tell apart what is simply visible or audible (みえます・きこえます) from what you get the chance to see or hear (みられます・きけます).","Tell apart what is simply visible or audible (みえます・きこえます) from what you get the chance to see or hear (みられます・きけます)."],
+["Say there is only a little, or you can do only a little, with ～しか + negative.","Say there is only a little, or you can do only a little, with ～しか + negative."],
+["Contrast two things with ～は ～が、～は ～.","Contrast two things with ～は ～が、～は ～."]],
+e:[["Forming the group 1 potential with -areru: that's the passive, not the potential. ✗ かんじが よまれます。 → ✓ かんじが よめます。","Forming the group 1 potential with -areru: that's the passive, not the potential. ✗ かんじが よまれます。 → ✓ かんじが よめます。"],
+["Using みえます for something you're able to watch: みえます means it's visible on its own. ✗ インターネットで えいがが みえます。 → ✓ インターネットで えいがが みられます。","Using みえます for something you're able to watch: みえます means it's visible on its own. ✗ インターネットで えいがが みえます。 → ✓ インターネットで えいがが みられます。"],
+["Using しか with an affirmative verb, like English 'I can only': しか always needs a negative. ✗ ひらがなしか かけます。 → ✓ ひらがなしか かけません。","Using しか with an affirmative verb, like English 'I can only': しか always needs a negative. ✗ ひらがなしか かけます。 → ✓ ひらがなしか かけません。"]],
+p:[[18,"Before, you said what you could do with ～ことが できます; now you say it with one verb.","Before, you said what you could do with ～ことが できます; now you say it with one verb."],[9,"As with わかります and じょうずです, what you can do usually takes が.","As with わかります and じょうずです, what you can do usually takes が."]]},
+
+28:{o:[["Say you do two things at the same time with ～ながら.","Say you do two things at the same time with ～ながら."],
+["Talk about your habits with ～て います (まいあさ ジョギングを して います).","Talk about your habits with ～て います (まいあさ ジョギングを して います)."],
+["Give several reasons or list qualities with ～し、～し, and add one more with それに.","Give several reasons or list qualities with ～し、～し, and add one more with それに."]],
+e:[["Putting the secondary action last, following English order: in Japanese the main action goes last and the ながら one goes first. ✗ べんきょうしながら、おんがくを ききます。 → ✓ おんがくを ききながら、べんきょうします。 (if studying is the main thing)","Putting the secondary action last, following English order: in Japanese the main action goes last and the ながら one goes first. ✗ べんきょうしながら、おんがくを ききます。 → ✓ おんがくを ききながら、べんきょうします。 (if studying is the main thing)"],
+["Attaching ながら to the dictionary form: it goes on the ます stem. ✗ おんがくを きくながら → ✓ おんがくを ききながら","Attaching ながら to the dictionary form: it goes on the ます stem. ✗ おんがくを きくながら → ✓ おんがくを ききながら"],
+["Using ながら with two different people: both actions must have the same subject. ✗ ハビエラさんが うたいながら、わたしが ピアノを ひきます。 → ✓ ハビエラさんが うたって、わたしが ピアノを ひきます。","Using ながら with two different people: both actions must have the same subject. ✗ ハビエラさんが うたいながら、わたしが ピアノを ひきます。 → ✓ ハビエラさんが うたって、わたしが ピアノを ひきます。"],
+["Forgetting だ before し with な-adjectives and nouns. ✗ コニさんは まじめし、やさしいし。 → ✓ コニさんは まじめだし、やさしいし。","Forgetting だ before し with な-adjectives and nouns. ✗ コニさんは まじめし、やさしいし。 → ✓ コニさんは まじめだし、やさしいし。"]],
+p:[[14,"ながら uses the ます stem, and ～て います comes from the て form.","ながら uses the ます stem, and ～て います comes from the て form."],[20,"し goes after the plain form.","し goes after the plain form."]]},
+
+29:{o:[["Describe the state of something with an intransitive verb + ～て います (まどが あいて います).","Describe the state of something with an intransitive verb + ～て います (まどが あいて います)."],
+["Choose correctly between pairs like あけます (with を) and あきます (with が).","Choose correctly between pairs like あけます (with を) and あきます (with が)."],
+["Say you finished something completely, or that something happened by accident, with ～て しまいました.","Say you finished something completely, or that something happened by accident, with ～て しまいました."],
+["Say you're going to finish something with ～て しまいます.","Say you're going to finish something with ～て しまいます."]],
+e:[["Using the past for a state: あきました reports the moment it opened; for how it is now use ～て います. ✗ (you see the open window) まどが あきました。 → ✓ まどが あいて います。","Using the past for a state: あきました reports the moment it opened; for how it is now use ～て います. ✗ (you see the open window) まどが あきました。 → ✓ まどが あいて います。"],
+["Using the transitive verb with が to describe a state: が takes the intransitive. ✗ まどが あけて います。 → ✓ まどが あいて います。","Using the transitive verb with が to describe a state: が takes the intransitive. ✗ まどが あけて います。 → ✓ まどが あいて います。"],
+["Mixing up the pair and using the intransitive with を. ✗ ドアを あきます。 → ✓ ドアを あけます。","Mixing up the pair and using the intransitive with を. ✗ ドアを あきます。 → ✓ ドアを あけます。"]],
+p:[[15,"You already saw ～て います for states (しって います).","You already saw ～て います for states (しって います)."],[14,"～て います and ～て しまいます are built on the て form.","～て います and ～て しまいます are built on the て form."]]},
+
+30:{o:[["Describe what someone left done on purpose with N が V (transitive) て あります.","Describe what someone left done on purpose with N が V (transitive) て あります."],
+["Tell apart まどが あいて います (it's open) from まどが あけて あります (someone left it open).","Tell apart まどが あいて います (it's open) from まどが あけて あります (someone left it open)."],
+["Say you do something in advance with ～て おきます.","Say you do something in advance with ～て おきます."],
+["Ask someone to leave something as it is or put it back with ～て おいて ください.","Ask someone to leave something as it is or put it back with ～て おいて ください."]],
+e:[["Using an intransitive verb with ～て あります: て あります needs a transitive. ✗ まどが あいて あります。 → ✓ まどが あけて あります。","Using an intransitive verb with ～て あります: て あります needs a transitive. ✗ まどが あいて あります。 → ✓ まどが あけて あります。"],
+["Translating 'there's a calendar hung up' with ～て います: a transitive verb with が doesn't work that way. ✗ かべに カレンダーが かけて います。 → ✓ かべに カレンダーが かけて あります。","Translating 'there's a calendar hung up' with ～て います: a transitive verb with が doesn't work that way. ✗ かべに カレンダーが かけて います。 → ✓ かべに カレンダーが かけて あります。"],
+["Using the intransitive with ～て おきます: you do the action, so it takes the transitive with を. ✗ まどを あいて おいて ください。 → ✓ まどを あけて おいて ください。","Using the intransitive with ～て おきます: you do the action, so it takes the transitive with を. ✗ まどを あいて おいて ください。 → ✓ まどを あけて おいて ください。"]],
+p:[[29,"You need the transitive/intransitive pairs and ～て います for states.","You need the transitive/intransitive pairs and ～て います for states."],[10,"～て あります describes where something is, like (place) に N が あります.","～て あります describes where something is, like (place) に N が あります."]]},
+
+31:{o:[["Invite or suggest something casually with the volitional form (いっしょに かえろう).","Invite or suggest something casually with the volitional form (いっしょに かえろう)."],
+["Talk about a plan you've been thinking about with ～(よ)うと おもって います.","Talk about a plan you've been thinking about with ～(よ)うと おもって います."],
+["Talk about a firm intention with ～つもりです and something already scheduled with ～よていです.","Talk about a firm intention with ～つもりです and something already scheduled with ～よていです."],
+["Say you haven't done something yet with まだ ～て いません.","Say you haven't done something yet with まだ ～て いません."]],
+e:[["Forming the group 1 volitional like group 2: in group 1 the u changes to ō. ✗ いきよう → ✓ いこう","Forming the group 1 volitional like group 2: in group 1 the u changes to ō. ✗ いきよう → ✓ いこう"],
+["Using ～と おもいます for someone else's plan: for a third person use ～と おもって います. ✗ ハビエラさんは にほんへ いこうと おもいます。 → ✓ ハビエラさんは にほんへ いこうと おもって います。","Using ～と おもいます for someone else's plan: for a third person use ～と おもって います. ✗ ハビエラさんは にほんへ いこうと おもいます。 → ✓ ハビエラさんは にほんへ いこうと おもって います。"],
+["Saying 'I didn't write it yet' with the past negative: for something still pending use まだ ～て いません. ✗ レポートは まだ かきませんでした。 → ✓ レポートは まだ かいて いません。","Saying 'I didn't write it yet' with the past negative: for something still pending use まだ ～て いません. ✗ レポートは まだ かきませんでした。 → ✓ レポートは まだ かいて いません。"]],
+p:[[6,"The volitional is the plain form of ～ましょう.","The volitional is the plain form of ～ましょう."],[21,"～と おもって います builds on ～と おもいます.","～と おもって います builds on ～と おもいます."],[18,"つもり and よてい go after the dictionary form.","つもり and よてい go after the dictionary form."]]},
+
+32:{o:[["Give advice with ～た ほうが いいです or ～ない ほうが いいです.","Give advice with ～た ほうが いいです or ～ない ほうが いいです."],
+["Make a prediction, like in a weather forecast, with ～でしょう.","Make a prediction, like in a weather forecast, with ～でしょう."],
+["Say something might happen with ～かも しれません and show how sure you are with きっと, たぶん or もしかしたら.","Say something might happen with ～かも しれません and show how sure you are with きっと, たぶん or もしかしたら."]],
+e:[["Putting negative advice in the past: what's better not to do uses ない, not なかった. ✗ むりを しなかった ほうが いいです。 → ✓ むりを しない ほうが いいです。","Putting negative advice in the past: what's better not to do uses ない, not なかった. ✗ むりを しなかった ほうが いいです。 → ✓ むりを しない ほうが いいです。"],
+["Keeping だ with nouns and な-adjectives before かも しれません or でしょう: drop it. ✗ あの みせは きょう やすみだかも しれません。 → ✓ あの みせは きょう やすみかも しれません。","Keeping だ with nouns and な-adjectives before かも しれません or でしょう: drop it. ✗ あの みせは きょう やすみだかも しれません。 → ✓ あの みせは きょう やすみかも しれません。"],
+["Combining きっと with かも しれません: きっと is nearly certain and かも しれません is just a possibility, so it sounds odd. ✗ きっと あめが ふるかも しれません。 → ✓ もしかしたら あめが ふるかも しれません。","Combining きっと with かも しれません: きっと is nearly certain and かも しれません is just a possibility, so it sounds odd. ✗ きっと あめが ふるかも しれません。 → ✓ もしかしたら あめが ふるかも しれません。"]],
+p:[[19,"Positive advice uses the た form.","Positive advice uses the た form."],[17,"Negative advice uses the ない form.","Negative advice uses the ない form."],[20,"でしょう and かも しれません go after the plain form.","でしょう and かも しれません go after the plain form."]]},
+
+33:{o:[["Understand strong orders and prohibitions on signs and in sports (とまれ, はいるな, がんばれ).","Understand strong orders and prohibitions on signs and in sports (とまれ, はいるな, がんばれ)."],
+["Ask how something is read or what a sign says with ～と よみます / ～と かいて あります.","Ask how something is read or what a sign says with ～と よみます / ～と かいて あります."],
+["Ask and explain what something means with X は Y と いう いみです.","Ask and explain what something means with X は And と いう いみです."],
+["Ask someone to pass on a message with ～と つたえて いただけませんか.","Ask someone to pass on a message with ～と つたえて いただけませんか."]],
+e:[["Using the imperative to ask for something, as English does ('wait'): in Japanese it sounds very harsh. ✗ (to a teacher) ちょっと まて。 → ✓ ちょっと まって ください。","Using the imperative to ask for something, as English does ('wait'): in Japanese it sounds very harsh. ✗ (to a teacher) ちょっと まて。 → ✓ ちょっと まって ください。"],
+["Building the prohibition on the ない form: な attaches to the dictionary form. ✗ はいらないな → ✓ はいるな","Building the prohibition on the ない form: な attaches to the dictionary form. ✗ はいらないな → ✓ はいるな"],
+["Forming the group 2 imperative like group 1: in group 2 ru changes to ro. ✗ たべれ → ✓ たべろ","Forming the group 2 imperative like group 1: in group 2 ru changes to ro. ✗ たべれ → ✓ たべろ"],
+["Asking how something is read with なにと: before と it's なんと. ✗ この かんじは なにと よみますか。 → ✓ この かんじは なんと よみますか。","Asking how something is read with なにと: before と it's なんと. ✗ この かんじは なにと よみますか。 → ✓ この かんじは なんと よみますか。"]],
+p:[[18,"The imperative and the prohibition come from the dictionary form.","The imperative and the prohibition come from the dictionary form."],[21,"と marks what is said or read, as in 「…」と いいました.","と marks what is said or read, as in 「…」と いいました."],[30,"～と かいて あります uses ～て あります.","～と かいて あります uses ～て あります."]]},
+
+34:{o:[["Do something exactly as someone did or said it with ～た とおりに / N の とおりに.","Do something exactly as someone did or said it with ～た とおりに / N の とおりに."],
+["Order actions in time with ～た あとで / N の あとで.","Order actions in time with ～た あとで / N の あとで."],
+["Say how you do something, with or without something, with ～て / ～ないで (かさを ささないで あるきました).","Say how you do something, with or without something, with ～て / ～ないで (かさを ささないで あるきました)."],
+["Say you did one thing instead of another with ～ないで、～.","Say you did one thing instead of another with ～ないで、～."]],
+e:[["Using the dictionary form with あとで, like English 'after finish': it needs the た form. ✗ しごとが おわる あとで、のみに いきましょう。 → ✓ しごとが おわった あとで、のみに いきましょう。","Using the dictionary form with あとで, like English 'after finish': it needs the た form. ✗ しごとが おわる あとで、のみに いきましょう。 → ✓ しごとが おわった あとで、のみに いきましょう。"],
+["Forgetting の between the noun and あとで. ✗ しょくじ あとで、くすりを のんで ください。 → ✓ しょくじの あとで、くすりを のんで ください。","Forgetting の between the noun and あとで. ✗ しょくじ あとで、くすりを のんで ください。 → ✓ しょくじの あとで、くすりを のんで ください。"],
+["Using なくて to say 'without': for the way you do something use ないで. ✗ かさを ささなくて あるきました。 → ✓ かさを ささないで あるきました。","Using なくて to say 'without': for the way you do something use ないで. ✗ かさを ささなくて あるきました。 → ✓ かさを ささないで あるきました。"]],
+p:[[19,"とおりに and あとで go with the た form.","とおりに and あとで go with the た form."],[17,"ないで is built on the ない form.","ないで is built on the ない form."],[18,"あとで is the opposite of まえに.","あとで is the opposite of まえに."]]},
+
+35:{o:[["Form ～ば with verbs and い-adjectives, and ～なら with な-adjectives and nouns.","Form ～ば with verbs and い-adjectives, and ～なら with な-adjectives and nouns."],
+["Ask and say what it takes to achieve something (どう すれば ～ますか).","Ask and say what it takes to achieve something (どう すれば ～ますか)."],
+["Recommend something about a topic the other person brought up with N なら.","Recommend something about a topic the other person brought up with N なら."],
+["Say 'the more..., the more...' with ～ば ～ほど.","Say 'the more..., the more...' with ～ば ～ほど."]],
+e:[["Attaching ば to an い-adjective without changing it: い becomes ければ. ✗ やすいば、かいます。 → ✓ やすければ、かいます。","Attaching ば to an い-adjective without changing it: い becomes ければ. ✗ やすいば、かいます。 → ✓ やすければ、かいます。"],
+["Using ば with な-adjectives: they take なら. ✗ ひまければ、えいがを みに いきましょう。 → ✓ ひまなら、えいがを みに いきましょう。","Using ば with な-adjectives: they take なら. ✗ ひまければ、えいがを みに いきましょう。 → ✓ ひまなら、えいがを みに いきましょう。"],
+["Using ば with an action followed by a request: it sounds odd; for 'when you get there, call me' use たら. ✗ えきに つけば、でんわして ください。 → ✓ えきに ついたら、でんわして ください。","Using ば with an action followed by a request: it sounds odd; for 'when you get there, call me' use たら. ✗ えきに つけば、でんわして ください。 → ✓ えきに ついたら、でんわして ください。"]],
+p:[[25,"Compare ～ば with ～たら, which you already know.","Compare ～ば with ～たら, which you already know."],[17,"The negative ～なければ comes from the ない form.","The negative ～なければ comes from the ない form."],[8,"You need to tell い- and な-adjectives apart.","You need to tell い- and な-adjectives apart."]]},
+
+36:{o:[["Say why you do something when the goal isn't fully under your control, with ～ように (わすれないように、メモします).","Say why you do something when the goal isn't fully under your control, with ～ように (わすれないように、メモします)."],
+["Say you became able to do something with ～ように なりました, and that you stopped doing it with ～なく なりました.","Say you became able to do something with ～ように なりました, and that you stopped doing it with ～なく なりました."],
+["Talk about something you make an effort to do with ～ように して います.","Talk about something you make an effort to do with ～ように して います."],
+["Make a gentle request with ～ように して ください.","Make a gentle request with ～ように して ください."]],
+e:[["Saying 'became able' with に なりました, as with nouns: verbs need ように. ✗ にほんごが はなせるに なりました。 → ✓ にほんごが はなせるように なりました。","Saying 'became able' with に なりました, as with nouns: verbs need ように. ✗ にほんごが はなせるに なりました。 → ✓ にほんごが はなせるように なりました。"],
+["Putting the verb in the past before ように: the goal stays in dictionary or ない form. ✗ わすれなかったように、メモしました。 → ✓ わすれないように、メモしました。","Putting the verb in the past before ように: the goal stays in dictionary or ない form. ✗ わすれなかったように、メモしました。 → ✓ わすれないように、メモしました。"],
+["Using the dictionary form for 'I can swim now': that says you started swimming as a habit; for an ability use the potential. ✗ (you couldn't swim before) およぐように なりました。 → ✓ およげるように なりました。","Using the dictionary form for 'I can swim now': that says you started swimming as a habit; for an ability use the potential. ✗ (you couldn't swim before) およぐように なりました。 → ✓ およげるように なりました。"]],
+p:[[27,"Many ように sentences use the potential form.","Many ように sentences use the potential form."],[19,"～ように なります is like ～く なります / ～に なります.","～ように なります is like ～く なります / ～に なります."],[17,"～ないように and ～なく なりました come from the ない form.","～ないように and ～なく なりました come from the ない form."]]},
+
+37:{o:[["Form the passive of the three verb groups.","Form the passive of the three verb groups."],
+["Tell what someone did to you with わたしは (person) に V (passive), including when it bothered you.","Tell what someone did to you with わたしは (person) に V (passive), including when it bothered you."],
+["Talk about general facts and who created something with N が V (passive) and ～に よって.","Talk about general facts and who created something with N が V (passive) and ～に よって."],
+["Say what something is made from or of with から or で.","Say what something is made from or of with から or で."]],
+e:[["Marking the doer with で or から: it takes に. ✗ せんせいで ほめられました。 → ✓ せんせいに ほめられました。","Marking the doer with で or から: it takes に. ✗ せんせいで ほめられました。 → ✓ せんせいに ほめられました。"],
+["Making the body part the subject, as in 'my foot was stepped on': it sounds odd; the person is the subject and the body part takes を. ✗ わたしの あしが ふまれました。 → ✓ (わたしは) あしを ふまれました。","Making the body part the subject, as in 'my foot was stepped on': it sounds odd; the person is the subject and the body part takes を. ✗ わたしの あしが ふまれました。 → ✓ (わたしは) あしを ふまれました。"],
+["Forming the passive of う verbs with あ: in group 1 う becomes わ. ✗ いあれました → ✓ いわれました","Forming the passive of う verbs with あ: in group 1 う becomes わ. ✗ いあれました → ✓ いわれました"],
+["Using ～に よって for everyday things: it's for works, inventions or discoveries. ✗ ははに よって しかられました。 → ✓ ははに しかられました。","Using ～に よって for everyday things: it's for works, inventions or discoveries. ✗ ははに よって しかられました。 → ✓ ははに しかられました。"]],
+p:[[14,"To form the passive you need to know each verb's group.","To form the passive you need to know each verb's group."],[27,"In group 2 the passive and the potential look the same (たべられる).","In group 2 the passive and the potential look the same (たべられる)."]]},
+
+38:{o:[["Give an opinion about an action with ～のは ～です (にほんごを はなすのは たのしいです).","Give an opinion about an action with ～のは ～です (にほんごを はなすのは たのしいです)."],
+["Say what you like doing or what someone is good at with ～のが すきです / じょうずです.","Say what you like doing or what someone is good at with ～のが すきです / じょうずです."],
+["Say you forgot to do something or ask if someone knew something with ～のを わすれました / しって いますか.","Say you forgot to do something or ask if someone knew something with ～のを わすれました / しって いますか."],
+["Describe what you saw or heard happening with ～のを みました / ～のが きこえます, and highlight one part with ～のは N です.","Describe what you saw or heard happening with ～のを みました / ～のが きこえます, and highlight one part with ～のは N です."]],
+e:[["Putting the verb straight before が, like an English infinitive: you need の to make it a noun. ✗ えを かくが すきです。 → ✓ えを かくのが すきです。","Putting the verb straight before が, like an English infinitive: you need の to make it a noun. ✗ えを かくが すきです。 → ✓ えを かくのが すきです。"],
+["Using こと with みます or ききます: for what you saw or heard happening use の. ✗ こどもが あそんで いる ことを みました。 → ✓ こどもが あそんで いるのを みました。","Using こと with みます or ききます: for what you saw or heard happening use の. ✗ こどもが あそんで いる ことを みました。 → ✓ こどもが あそんで いるのを みました。"],
+["Marking the subject inside the の clause with は: it takes が. ✗ (you mean Ken got married) ケンさんは けっこんしたのを しって いますか。 → ✓ ケンさんが けっこんしたのを しって いますか。","Marking the subject inside the の clause with は: it takes が. ✗ (you mean Ken got married) ケンさんは けっこんしたのを しって いますか。 → ✓ ケンさんが けっこんしたのを しって いますか。"]],
+p:[[22,"You already know how to put a plain-form clause before a noun, with が for its subject.","You already know how to put a plain-form clause before a noun, with が for its subject."],[9,"You know ～が すきです and ～が じょうずです with nouns.","You know ～が すきです and ～が じょうずです with nouns."],[18,"Compare の with the こと in ～ことが できます.","Compare の with the こと in ～ことが できます."]]},
+
+39:{o:[["Explain the cause of a feeling with ～て / ～くて / ～で (ニュースを きいて、びっくりしました).","Explain the cause of a feeling with ～て / ～くて / ～で (ニュースを きいて、びっくりしました)."],
+["Say something happened because of an event with N で (じこで, かぜで).","Say something happened because of an event with N で (じこで, かぜで)."],
+["Give a soft reason to ask permission or apologize with ～ので.","Give a soft reason to ask permission or apologize with ～ので."]],
+e:[["Using the て form as a cause before an invitation or request: it doesn't work; use ので or から. ✗ あめが ふって、タクシーで いきましょう。 → ✓ あめが ふって いるので、タクシーで いきましょう。","Using the て form as a cause before an invitation or request: it doesn't work; use ので or から. ✗ あめが ふって、タクシーで いきましょう。 → ✓ あめが ふって いるので、タクシーで いきましょう。"],
+["Putting だ before ので with nouns and な-adjectives: it's な. ✗ あしたは やすみだので、ゆっくり ねます。 → ✓ あしたは やすみなので、ゆっくり ねます。","Putting だ before ので with nouns and な-adjectives: it's な. ✗ あしたは やすみだので、ゆっくり ねます。 → ✓ あしたは やすみなので、ゆっくり ねます。"],
+["Using ないで for a negative cause: for 'because I can't...' use なくて. ✗ かぞくに あえないで、さびしいです。 → ✓ かぞくに あえなくて、さびしいです。","Using ないで for a negative cause: for 'because I can't...' use なくて. ✗ かぞくに あえないで、さびしいです。 → ✓ かぞくに あえなくて、さびしいです。"]],
+p:[[16,"You already know how to link with ～て, ～くて and ～で.","You already know how to link with ～て, ～くて and ～で."],[9,"Compare ので with から.","Compare ので with から."],[34,"ないで (without doing) is not the same as なくて (because not).","ないで (without doing) is not the same as なくて (because not)."]]},
+
+40:{o:[["Embed a question with a question word in another sentence (かいぎが なんじに おわるか、わかりません).","Embed a question with a question word in another sentence (かいぎが なんじに おわるか、わかりません)."],
+["Embed a yes-or-no question with ～か どうか.","Embed a yes-or-no question with ～か どうか."],
+["Say you try something to see how it goes with ～て みます.","Say you try something to see how it goes with ～て みます."],
+["Talk about measurements by turning an い-adjective into a noun with ～さ (ながさ, たかさ).","Talk about measurements by turning an い-adjective into a noun with ～さ (ながさ, たかさ)."]],
+e:[["Leaving the embedded question in the ます form: it goes in the plain form. ✗ かいぎが なんじに おわりますか、わかりません。 → ✓ かいぎが なんじに おわるか、わかりません。","Leaving the embedded question in the ます form: it goes in the plain form. ✗ かいぎが なんじに おわりますか、わかりません。 → ✓ かいぎが なんじに おわるか、わかりません。"],
+["Adding どうか to a question with a question word: か どうか is only for yes-or-no questions. ✗ コニさんが どこに すんで いるか どうか、しって いますか。 → ✓ コニさんが どこに すんで いるか、しって いますか。","Adding どうか to a question with a question word: か どうか is only for yes-or-no questions. ✗ コニさんが どこに すんで いるか どうか、しって いますか。 → ✓ コニさんが どこに すんで いるか、しって いますか。"],
+["Keeping the い when making the noun: い is replaced by さ. ✗ たかいさ → ✓ たかさ","Keeping the い when making the noun: い is replaced by さ. ✗ たかいさ → ✓ たかさ"]],
+p:[[20,"The embedded question is in the plain form.","The embedded question is in the plain form."],[14,"～て みます is built on the て form.","～て みます is built on the て form."]]},
+
+41:{o:[["Say you received something from a superior with ～に いただきました, or that they gave it to you with ～が くださいました.","Say you received something from a superior with ～に いただきました, or that they gave it to you with ～が くださいました."],
+["Say you give something to a younger person, an animal or a plant with やります.","Say you give something to a younger person, an animal or a plant with やります."],
+["Talk about favors with the right level of respect using ～て いただきました / ～て くださいました.","Talk about favors with the right level of respect using ～て いただきました / ～て くださいました."],
+["Ask for something more politely with ～て くださいませんか.","Ask for something more politely with ～て くださいませんか."]],
+e:[["Using いただきます with the superior as subject: いただきます is what you do when receiving; if the superior is the subject use くださいます. ✗ せんせいが ほんを いただきました。 → ✓ せんせいが ほんを くださいました。","Using いただきます with the superior as subject: いただきます is what you do when receiving; if the superior is the subject use くださいます. ✗ せんせいが ほんを いただきました。 → ✓ せんせいが ほんを くださいました。"],
+["Using やります with a superior or a peer: やります is only for younger people, animals or plants, and with a teacher it sounds rude. ✗ せんせいに おかしを やりました。 → ✓ せんせいに おかしを あげました。","Using やります with a superior or a peer: やります is only for younger people, animals or plants, and with a teacher it sounds rude. ✗ せんせいに おかしを やりました。 → ✓ せんせいに おかしを あげました。"],
+["Asking with いただきませんか: that doesn't work; use いただけませんか (potential) or くださいませんか. ✗ もう すこし ゆっくり はなして いただきませんか。 → ✓ もう すこし ゆっくり はなして いただけませんか。","Asking with いただきませんか: that doesn't work; use いただけませんか (potential) or くださいませんか. ✗ もう すこし ゆっくり はなして いただきませんか。 → ✓ もう すこし ゆっくり はなして いただけませんか。"]],
+p:[[24,"These are the polite versions of くれます, ～て くれます and ～て もらいます.","These are the polite versions of くれます, ～て くれます and ～て もらいます."],[7,"Review the direction of あげます and もらいます.","Review the direction of あげます and もらいます."],[26,"You already used ～て いただけませんか to ask favors.","You already used ～て いただけませんか to ask favors."]]},
+
+42:{o:[["State the purpose of something under your control with ～ために / N の ために.","State the purpose of something under your control with ～ために / N の ために."],
+["Explain what something is used or good for with ～のに つかいます / ～のに べんりです.","Explain what something is used or good for with ～のに つかいます / ～のに べんりです."],
+["Say how much time or money something takes with ～のに ～ かかります.","Say how much time or money something takes with ～のに ～ かかります."],
+["Choose between ために and ように depending on whether the goal is under your control.","Choose between ために and ように depending on whether the goal is under your control."]],
+e:[["Using ために with the potential or something not fully under your control: use ように. ✗ にほんごが はなせる ために、まいにち れんしゅうします。 → ✓ にほんごが はなせるように、まいにち れんしゅうします。","Using ために with the potential or something not fully under your control: use ように. ✗ にほんごが はなせる ために、まいにち れんしゅうします。 → ✓ にほんごが はなせるように、まいにち れんしゅうします。"],
+["Forgetting の between the noun and ために. ✗ けんこう ために、はしって います。 → ✓ けんこうの ために、はしって います。","Forgetting の between the noun and ために. ✗ けんこう ために、はしって います。 → ✓ けんこうの ために、はしって います。"],
+["Putting を on the time or money with かかります: the amount takes no particle. ✗ レポートを かくのに ３しゅうかんを かかりました。 → ✓ レポートを かくのに ３しゅうかん かかりました。","Putting を on the time or money with かかります: the amount takes no particle. ✗ レポートを かくのに ３しゅうかんを かかりました。 → ✓ レポートを かくのに ３しゅうかん かかりました。"]],
+p:[[36,"To compare ために with ように you need ように clear.","To compare ために with ように you need ように clear."],[11,"You already used かかります with time (どのくらい かかりますか).","You already used かかります with time (どのくらい かかりますか)."],[13,"Another way to express purpose: ～に いきます.","Another way to express purpose: ～に いきます."]]},
+
+43:{o:[["Say how something looks with adjective + そうです (この ケーキは おいしそうですね).","Say how something looks with adjective + そうです (この ケーキは おいしそうですね)."],
+["Say something is about to happen with ます stem + そうです (いまにも あめが ふりそうです).","Say something is about to happen with ます stem + そうです (いまにも あめが ふりそうです)."],
+["Say you'll go somewhere and come back with ～て きます.","Say you'll go somewhere and come back with ～て きます."],
+["Use ～そうな + noun, ～そうに + verb and the negative ～なさそうです.","Use ～そうな + noun, ～そうに + verb and the negative ～なさそうです."]],
+e:[["Saying いそう for いい: with いい it's よさそう. ✗ この みせは いそうですね。 → ✓ この みせは よさそうですね。","Saying いそう for いい: with いい it's よさそう. ✗ この みせは いそうですね。 → ✓ この みせは よさそうですね。"],
+["Keeping the い of the adjective: おいしいそうです means 'I hear it's tasty', not 'it looks tasty'. ✗ (you're looking at it) この ケーキは おいしいそうです。 → ✓ この ケーキは おいしそうです。","Keeping the い of the adjective: おいしいそうです means 'I hear it's tasty', not 'it looks tasty'. ✗ (you're looking at it) この ケーキは おいしいそうです。 → ✓ この ケーキは おいしそうです。"],
+["Using そうです for something plainly obvious: it sounds odd, because そう is an impression, not what is evident. ✗ (the flower is right in front of you) この はなは きれいそうです。 → ✓ この はなは きれいです。","Using そうです for something plainly obvious: it sounds odd, because そう is an impression, not what is evident. ✗ (the flower is right in front of you) この はなは きれいそうです。 → ✓ この はなは きれいです。"]],
+p:[[8,"You need to know whether the adjective is い or な.","You need to know whether the adjective is い or な."],[14,"～そうです uses the ます stem, and ～て きます the て form.","～そうです uses the ます stem, and ～て きます the て form."],[13,"Compare ～て きます with ～に いきます.","Compare ～て きます with ～に いきます."]]},
+
+44:{o:[["Say something is or was too much with ～すぎます (のみすぎました, からすぎます).","Say something is or was too much with ～すぎます (のみすぎました, からすぎます)."],
+["Say something is easy or hard to do with ～やすいです / ～にくいです.","Say something is easy or hard to do with ～やすいです / ～にくいです."],
+["Change something on purpose with ～く します / ～に します (おとを ちいさく して ください).","Change something on purpose with ～く します / ～に します (おとを ちいさく して ください)."],
+["Choose an option with N に します (コーヒーに します).","Choose an option with N に します (コーヒーに します)."]],
+e:[["Keeping the い of the adjective before すぎます: drop it. ✗ この スープは からいすぎます。 → ✓ この スープは からすぎます。","Keeping the い of the adjective before すぎます: drop it. ✗ この スープは からいすぎます。 → ✓ この スープは からすぎます。"],
+["Saying いすぎます for いい: with いい it's よすぎます. ✗ いすぎます → ✓ よすぎます","Saying いすぎます for いい: with いい it's よすぎます. ✗ いすぎます → ✓ よすぎます"],
+["Using なります when you make the change: なります means it changes by itself; if you change it use します. ✗ おとを ちいさく なって ください。 → ✓ おとを ちいさく して ください。","Using なります when you make the change: なります means it changes by itself; if you change it use します. ✗ おとを ちいさく なって ください。 → ✓ おとを ちいさく して ください。"]],
+p:[[19,"～く します / ～に します mirror ～く なります / ～に なります.","～く します / ～に します mirror ～く なります / ～に なります."],[8,"You need to tell い- and な-adjectives apart.","You need to tell い- and な-adjectives apart."],[14,"すぎます, やすい and にくい attach to the ます stem.","すぎます, やすい and にくい attach to the ます stem."]]},
+
+45:{o:[["Give instructions for a situation that may happen with ～ばあいは (かじの ばあいは).","Give instructions for a situation that may happen with ～ばあいは (かじの ばあいは)."],
+["Say 'even though' with surprise, regret or complaint using ～のに.","Say 'even though' with surprise, regret or complaint using ～のに."],
+["Tell のに apart from けど.","Tell のに apart from けど."]],
+e:[["Using のに as a neutral 'although' followed by what you'll do: のに can't be followed by your decision or an invitation; use けど. ✗ たかいのに、かいます。 → ✓ たかいけど、かいます。","Using のに as a neutral 'although' followed by what you'll do: のに can't be followed by your decision or an invitation; use けど. ✗ たかいのに、かいます。 → ✓ たかいけど、かいます。"],
+["Putting だ before のに with nouns and な-adjectives: it's な. ✗ にちようびだのに、はたらかなければ なりません。 → ✓ にちようびなのに、はたらかなければ なりません。","Putting だ before のに with nouns and な-adjectives: it's な. ✗ にちようびだのに、はたらかなければ なりません。 → ✓ にちようびなのに、はたらかなければ なりません。"],
+["Forgetting の between the noun and ばあい. ✗ かじ ばあいは、エレベーターを つかわないで ください。 → ✓ かじの ばあいは、エレベーターを つかわないで ください。","Forgetting の between the noun and ばあい. ✗ かじ ばあいは、エレベーターを つかわないで ください。 → ✓ かじの ばあいは、エレベーターを つかわないで ください。"]],
+p:[[23,"ばあい attaches to a clause just like とき.","ばあい attaches to a clause just like とき."],[20,"Compare のに with けど.","Compare のに with けど."]]},
+
+46:{o:[["Say what stage of an action you're at: about to (～る ところ), in the middle (～て いる ところ) or just finished (～た ところ).","Say what stage of an action you're at: about to (～る ところ), in the middle (～て いる ところ) or just finished (～た ところ)."],
+["Say something happened recently from your point of view with ～た ばかりです.","Say something happened recently from your point of view with ～た ばかりです."],
+["Say what should be the case based on what you know with ～はずです.","Say what should be the case based on what you know with ～はずです."]],
+e:[["Using ～た ところ for something weeks ago: ところ means right after; for 'recently' in a broad sense use ばかり. ✗ (you arrived two months ago) にほんへ きた ところです。 → ✓ にほんへ きた ばかりです。","Using ～た ところ for something weeks ago: ところ means right after; for 'recently' in a broad sense use ばかり. ✗ (you arrived two months ago) にほんへ きた ところです。 → ✓ にほんへ きた ばかりです。"],
+["Translating advisory 'should' with はず: はず is a deduction, not advice. ✗ (giving advice) もっと やすむ はずです。 → ✓ もっと やすんだ ほうが いいです。","Translating advisory 'should' with はず: はず is a deduction, not advice. ✗ (giving advice) もっと やすむ はずです。 → ✓ もっと やすんだ ほうが いいです。"],
+["Using はず for your own intention: it sounds odd; for what you plan to do use つもり. ✗ (it's your plan) わたしは あした いく はずです。 → ✓ わたしは あした いく つもりです。","Using はず for your own intention: it sounds odd; for what you plan to do use つもり. ✗ (it's your plan) わたしは あした いく はずです。 → ✓ わたしは あした いく つもりです。"]],
+p:[[19,"～た ところ and ～た ばかり use the た form.","～た ところ and ～た ばかり use the た form."],[31,"Compare はず with つもり.","Compare はず with つもり."],[32,"For advice you use ～た ほうが いいです, not はず.","For advice you use ～た ほうが いいです, not はず."]]},
+
+47:{o:[["Report what you heard or read with plain form + そうです, naming the source with ～に よると.","Report what you heard or read with plain form + そうです, naming the source with ～に よると."],
+["Draw a conclusion from what you see or hear with ～ようです (じこの ようです).","Draw a conclusion from what you see or hear with ～ようです (じこの ようです)."],
+["Talk about sounds, smells and tastes with ～が します.","Talk about sounds, smells and tastes with ～が します."],
+["Not mix up ふりそうです (it looks like) with ふるそうです (they say).","Not mix up ふりそうです (it looks like) with ふるそうです (they say)."]],
+e:[["Forgetting だ with な-adjectives and nouns in hearsay: without だ it's the 'looks like' そう. ✗ (someone told you) ケンさんは げんきそうです。 → ✓ ケンさんは げんきだそうです。","Forgetting だ with な-adjectives and nouns in hearsay: without だ it's the 'looks like' そう. ✗ (someone told you) ケンさんは げんきそうです。 → ✓ ケンさんは げんきだそうです。"],
+["Using the ます form before そうです: it takes the plain form. ✗ あしたは あめが ふりますそうです。 → ✓ あしたは あめが ふるそうです。","Using the ます form before そうです: it takes the plain form. ✗ あしたは あめが ふりますそうです。 → ✓ あしたは あめが ふるそうです。"],
+["Saying あります for a smell or sound you notice: it sounds odd; use します. ✗ いい においが ありますね。 → ✓ いい においが しますね。","Saying あります for a smell or sound you notice: it sounds odd; use します. ✗ いい においが ありますね。 → ✓ いい においが しますね。"],
+["Forgetting の between the noun and ようです. ✗ じこ ようです。 → ✓ じこの ようです。","Forgetting の between the noun and ようです. ✗ じこ ようです。 → ✓ じこの ようです。"]],
+p:[[43,"Compare this そうです with the 'looks like' one.","Compare this そうです with the 'looks like' one."],[20,"そうです and ようです go after the plain form.","そうです and ようです go after the plain form."],[32,"ようです, でしょう and かも しれません show different degrees of certainty.","ようです, でしょう and かも しれません show different degrees of certainty."]]},
+
+48:{o:[["Form the causative of the three verb groups.","Form the causative of the three verb groups."],
+["Say you make or let someone do something, using を or に depending on the verb.","Say you make or let someone do something, using を or に depending on the verb."],
+["Ask permission very politely with ～させて いただけませんか.","Ask permission very politely with ～させて いただけませんか."]],
+e:[["Using two を in one sentence: if the verb already has an object, the person takes に. ✗ こどもを やさいを たべさせます。 → ✓ こどもに やさいを たべさせます。","Using two を in one sentence: if the verb already has an object, the person takes に. ✗ こどもを やさいを たべさせます。 → ✓ こどもに やさいを たべさせます。"],
+["Asking permission without the causative: ～て いただけませんか asks the other person to do it. ✗ (you want to leave) きょうは はやく かえって いただけませんか。 → ✓ きょうは はやく かえらせて いただけませんか。","Asking permission without the causative: ～て いただけませんか asks the other person to do it. ✗ (you want to leave) きょうは はやく かえって いただけませんか。 → ✓ きょうは はやく かえらせて いただけませんか。"],
+["Using the causative with a superior: it sounds like you forced them; tell it as a favor instead. ✗ ぶちょうに しりょうを よませました。 → ✓ ぶちょうに しりょうを よんで いただきました。","Using the causative with a superior: it sounds like you forced them; tell it as a favor instead. ✗ ぶちょうに しりょうを よませました。 → ✓ ぶちょうに しりょうを よんで いただきました。"],
+["Forming the causative of う verbs with あ: in group 1 う becomes わ. ✗ かあせます → ✓ かわせます","Forming the causative of う verbs with あ: in group 1 う becomes わ. ✗ かあせます → ✓ かわせます"]],
+p:[[37,"The causative is formed much like the passive.","The causative is formed much like the passive."],[26,"You already used ～て いただけませんか to ask favors.","You already used ～て いただけませんか to ask favors."],[41,"For something a superior does for you, use ～て いただきます.","For something a superior does for you, use ～て いただきます."]]},
+
+49:{o:[["Speak respectfully about what a superior does with the special verbs (いらっしゃいます, めしあがります, おっしゃいます, ごらんに なります).","Speak respectfully about what a superior does with the special verbs (いらっしゃいます, めしあがります, おっしゃいます, ごらんに なります)."],
+["Form the regular honorific お + stem + に なります.","Form the regular honorific お + stem + に なります."],
+["Make a respectful request with お～ください / ご～ください.","Make a respectful request with お～ください / ご～ください."],
+["Recognize the passive used as an honorific (こられますか).","Recognize the passive used as an honorific (こられますか)."]],
+e:[["Using the honorific for your own actions: honorifics are only for the other person. ✗ わたしは あした ９じに いらっしゃいます。 → ✓ わたしは あした ９じに いきます。","Using the honorific for your own actions: honorifics are only for the other person. ✗ わたしは あした ９じに いらっしゃいます。 → ✓ わたしは あした ９じに いきます。"],
+["Using the regular form with a verb that has a special word: it doesn't exist. ✗ この しゃしんを おみに なりましたか。 → ✓ この しゃしんを ごらんに なりましたか。","Using the regular form with a verb that has a special word: it doesn't exist. ✗ この しゃしんを おみに なりましたか。 → ✓ この しゃしんを ごらんに なりましたか。"],
+["Attaching お to the て form: it goes on the ます stem. ✗ こちらで おまって ください。 → ✓ こちらで おまちください。","Attaching お to the て form: it goes on the ます stem. ✗ こちらで おまって ください。 → ✓ こちらで おまちください。"]],
+p:[[41,"You already used くださいます, the respectful form of くれます.","You already used くださいます, the respectful form of くれます."],[37,"The passive honorific uses the same form.","The passive honorific uses the same form."],[14,"お～に なります is built on the ます stem.","お～に なります is built on the ます stem."]]},
+
+50:{o:[["Speak humbly about your own actions to a superior or customer (まいります, もうします, いたします, はいけんします).","Speak humbly about your own actions to a superior or customer (まいります, もうします, いたします, はいけんします)."],
+["Offer to do something for someone with お～します / ご～します (おにもつを おもちします).","Offer to do something for someone with お～します / ご～します (おにもつを おもちします)."],
+["Use ございます and でございます as very polite forms of あります and です.","Use ございます and でございます as very polite forms of あります and です."],
+["Choose between honorific (for the other person) and humble (for yourself).","Choose between honorific (for the other person) and humble (for yourself)."]],
+e:[["Using humble forms for a superior: humble forms are for what you do. ✗ ぶちょうは あした まいりますか。 → ✓ ぶちょうは あした いらっしゃいますか。","Using humble forms for a superior: humble forms are for what you do. ✗ ぶちょうは あした まいりますか。 → ✓ ぶちょうは あした いらっしゃいますか。"],
+["Introducing yourself with おっしゃいます: it's honorific, so you'd be raising yourself. ✗ マティアスと おっしゃいます。 → ✓ マティアスと もうします。","Introducing yourself with おっしゃいます: it's honorific, so you'd be raising yourself. ✗ マティアスと おっしゃいます。 → ✓ マティアスと もうします。"],
+["Using お～します for what a superior does: that form is humble, for you. ✗ せんせいが おもちします。 → ✓ せんせいが おもちに なります。","Using お～します for what a superior does: that form is humble, for you. ✗ せんせいが おもちします。 → ✓ せんせいが おもちに なります。"]],
+p:[[49,"You need the honorific to compare it with the humble forms.","You need the honorific to compare it with the humble forms."],[41,"いただきます already appeared as the humble form of もらいます.","いただきます already appeared as the humble form of もらいます."],[1,"Compare the basic self-introduction with ～と もうします.","Compare the basic self-introduction with ～と もうします."]]},
+});
+/* --- Plan de la lección: objetivos, errores frecuentes y lecciones previas (español / inglés) --- */
+(function(){
+if(typeof PLAN==="undefined")return;
+const LVL={5:[1,25],4:[26,50],3:[51,74],2:[75,99],1:[100,124]};
+const lvlOf=n=>+Object.keys(LVL).find(k=>n>=LVL[k][0]&&n<=LVL[k][1]);
+const here=lvlOf(L[0].n);
+const en=()=>/^en/i.test(document.documentElement.lang||"");
+const T={es:{h:"🎯 Lesson plan",o:"By the end you will be able to",e:"Common mistakes",p:"Review first",go:"Go to lesson"},
+         en:{h:"🎯 Lesson plan",o:"By the end you will be able to",e:"Common mistakes",p:"Review first",go:"Go to lesson"}};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const st=document.createElement("style");
+st.textContent=".plan{margin:6px 0 16px;border:1px solid currentColor;border-color:rgb(127 127 127/.35);border-radius:12px;padding:4px 14px}.plan summary{cursor:pointer;font-weight:700;padding:8px 0}.plan h3{font-size:15px;margin:10px 0 4px}.plan ul{margin:0 0 8px;padding-left:20px}.plan li{margin:3px 0}.plan a{color:inherit}";
+document.head.appendChild(st);
+function box(n){
+  const x=PLAN[n];if(!x)return"";
+  const t=en()?T.en:T.es,i=en()?1:0;
+  let h=`<details class="plan" data-n="${n}" data-lang="${en()?"en":"is"}"><summary>${t.h}</summary>`;
+  h+=`<h3>${t.o}</h3><ul>${x.o.map(y=>`<li>${E(y[i])}</li>`).join("")}</ul>`;
+  h+=`<h3>${t.e}</h3><ul>${x.e.map(y=>`<li>${E(y[i])}</li>`).join("")}</ul>`;
+  if(x.p&&x.p.length)h+=`<h3>${t.p}</h3><ul>${x.p.map(([m,a,b])=>{const lv=lvlOf(m);return`<li><a href="../n${lv}/#l${m}-gram" data-pl="${m}">${t.go} ${m} (N${lv})</a>: ${E(en()?b:a)}</li>`}).join("")}</ul>`;
+  return h+"</details>";
+}
+function put(){
+  const b=document.querySelector("#main .hero .ajt[data-aj^='l:']");if(!b)return;
+  const n=+b.dataset.aj.slice(2),hero=b.closest(".hero"),old=hero.nextElementSibling;
+  if(old&&old.classList.contains("plan")){if(+old.dataset.n===n&&old.dataset.lang===(en()?"en":"is"))return;old.remove()}
+  const h=box(n);if(h)hero.insertAdjacentHTML("afterend",h);
+}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-pl]");if(!a)return;
+  const m=+a.dataset.pl;if(lvlOf(m)!==here)return;e.preventDefault();location.hash="l"+m+"-gram";location.reload()});
+let q=0;const go=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;put()})};
+new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["lang"]});
+if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);
+})();
 /* --- kana → rōmaji (Hepburn, con macrones) --- */
 const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const YO={きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo",てぃ:"ti",でぃ:"di",ふぁ:"fa",ふぃ:"fi",ふぇ:"fe",ふぉ:"fo",うぃ:"wi",うぇ:"we",しぇ:"she",じぇ:"je",ちぇ:"che"};
@@ -1883,7 +2143,7 @@ function render(){
   let h=`<div class="hero"><p class="num">第${Ls.n}課 · だい${daiK(Ls.n)[0]}か · dai ${daiK(Ls.n)[1]} · Lesson ${Ls.n}</p><h1>${esc(Ls.t)} <span class="kj" lang="ja">${esc(Ls.jt)}</span><small class="trom">${esc(ro(Ls.jt))}</small></h1><p>${esc(Ls.intro)}</p>${progBar(Ls.n)}<button class="ajt" data-aj="l:${Ls.n}"></button></div>`;
   if(cur.v==="voc"){
     let n=0;Ls.voc.forEach(g=>n+=g[1].length);
-    h+=warmup(Ls.n)+`<p class="cnt">${n} palabras. Toca una tarjeta para ver su significado y 🔊 para oírla.</p>${NOVOICE}<button class="kt" id="showAll" aria-pressed="false">Show all meanings</button>`;
+    h+=warmup(Ls.n)+`<p class="cnt">${n} words. Tap a card to see its meaning and 🔊 to hear it.</p>${NOVOICE}<button class="kt" id="showAll" aria-pressed="false">Show all meanings</button>`;
     Ls.voc.forEach(([g,ws])=>{h+=`<h2 class="mh">${esc(g)}</h2><div class="vg">`+ws.map(([k,kj,es])=>`<button class="vc" aria-expanded="false"><span class="vh"><span class="jp big" lang="ja">${esc(k)}</span><span class="sayi" data-say="${esc(k.replace(/～/g,""))}" role="button" aria-label="Listen">🔊</span></span>${kj?`<span class="kjw" lang="ja">${esc(kj)}</span>`:""}<span class="ro">${esc(ro(k))}</span><span class="es">${RI(es)}</span></button>`).join("")+`</div>`});
     h+=`<div class="next"><button class="cta" data-go="gram">Now the grammar ›</button></div>`;
   }else if(cur.v==="gram"){
@@ -1901,7 +2161,7 @@ function render(){
     D.q.map((q,i)=>{const ord=shuf(q[1].map((t,k)=>({t,ok:k===0})));return `<div class="qc dq" data-a="${ord.findIndex(o=>o.ok)}"><p class="qs">${i+1}. ${RI(q[0])}</p><div class="ops">${ord.map((o,k)=>`<button class="op dop" data-k="${k}">${esc(o.t)}</button>`).join("")}</div><div class="fb" hidden data-e="${esc(RI(q[2]))}"></div></div>`}).join("")+
     `</section><div class="next"><button class="cta" data-go="dict">To the dictation ›</button></div>`;
   }else if(cur.v==="dict"){
-    h+=`<h2 class="mh">🎧 Dictado · <span lang="ja">ディクテーション</span><small class="trom">dikutēshon</small></h2><p class="cnt">10 dictations per lesson, mixing words and sentences (more sentences in each new lesson). Puedes escribir en hiragana, katakana o rōmaji, y tienes dos intentos por cada una.</p><div id="dict"></div><div class="next"><button class="cta" data-go="draw">To the drawings ›</button></div>`;
+    h+=`<h2 class="mh">🎧 Dictado · <span lang="ja">ディクテーション</span><small class="trom">dikutēshon</small></h2><p class="cnt">10 dictations per lesson, of words and sentences (more sentences in each new lesson). You can write in hiragana, katakana or rōmaji, and you get two tries for each one.</p><div id="dict"></div><div class="next"><button class="cta" data-go="draw">To the drawings ›</button></div>`;
   }else if(cur.v==="draw"){
     h+=drawView(Ls.n);
   }else{h+=`<div id="quiz"></div>`}

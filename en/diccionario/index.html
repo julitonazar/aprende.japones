@@ -132,14 +132,14 @@ const nz=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rb=s=>E(s).replace(/([一-鿿々]+)\{([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';const v=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-fetch('d/idx.json').then(r=>r.json()).then(d=>{I=d;N=d.map(e=>[nz(e[3]),nz(e[3]).split(/\s*[,;/()]\s*|\s+o\s+/).filter(Boolean),nz(e[2]).replace(/ /g,'')]);$('cnt').textContent='Done: '+d.length.toLocaleString('es-CL')+' palabras.';const q=new URLSearchParams(location.search).get('q');if(q){$('q').value=q;run()}}).catch(()=>{$('cnt').textContent='The dictionary couldn\'t be loaded. Check your connection and reload the page.'});
+fetch('d/idx.json').then(r=>r.json()).then(d=>{I=d;N=d.map(e=>[nz(e[3]),nz(e[3]).split(/\s*[,;/()]\s*|\s+o\s+/).filter(Boolean),nz(e[2]).replace(/ /g,'')]);$('cnt').textContent='Done: '+d.length.toLocaleString('es-CL')+' words.';const q=new URLSearchParams(location.search).get('q');if(q){$('q').value=q;run()}}).catch(()=>{$('cnt').textContent='The dictionary couldn\'t be loaded. Check your connection and reload the page.'});
 function score(i,q,qw){const [all,seg,ro]=N[i],e=I[i];if(/[぀-ヿ一-鿿]/.test(q)){if(e[0]===q||e[1]===q)return 0;if(e[0].startsWith(q)||e[1].startsWith(q))return 2;if(e[0].includes(q)||e[1].includes(q))return 4;return -1}
  const qr=q.replace(/ /g,'');if(ro===qr)return 0.5;let b=-1;
  for(let si=0;si<seg.length;si++){const s=seg[si];if(s===q)return si===0?0:0.6;const st=s.replace(/^(el|la|los|las|un|una|lo|al|de)\s+/,'');if(st===q)return 0.2;if(st.startsWith(q+' '))b=b<0?1:Math.min(b,1);else if((' '+s).includes(' '+q))b=b<0?2:Math.min(b,2)}
  if(b>=0)return b;if(q.length>=3&&all.includes(q))return 3;if(qr.length>=3&&ro.startsWith(qr))return 3.5;return -1}
 function run(){const q=nz($('q').value.trim()).replace(/^(el|la|los|las|un|una|unos|unas)\s+/,'');$('res').innerHTML='';shown=0;R=[];if(!q){$('cnt').textContent=I.length?'Type a word.':$('cnt').textContent;$('mas').hidden=true;return}
  for(let i=0;i<I.length;i++){const s=score(i,q);if(s>=0)R.push([s,I[i][3].length,i])}R.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
- $('cnt').textContent=R.length?R.length+(R.length===1?' result':' results'):'No results. Try another word or without the article (agua instead of el agua).';more()}
+ $('cnt').textContent=R.length?R.length+(R.length===1?' result':' results'):'No results. Try another word, or drop the article (agua instead of el agua).';more()}
 function more(){const ul=$('res');let h='';for(const [,,i] of R.slice(shown,shown+30)){const e=I[i];
  h+=`<li><div class="bd"><div>${e[0]?`<span class="dk" lang="ja">${E(e[0])}</span>`:''}<span class="dr" lang="ja">${E(e[1])}</span><span class="dro">${E(e[2])}</span></div><p class="des">${E(e[3])}</p><p class="dt">${E(e[4].split(' | ').join(' · '))} · <a href="../${e[5]}">ver ›</a></p>${e[6]?`<button class="kt exb" data-i="${i}">Ver ejemplo</button><div class="dexw" id="x${i}"></div>`:''}</div><button class="say" data-say="${E(e[0]||e[1])}" aria-label="Listen">🔊</button></li>`}
  ul.insertAdjacentHTML('beforeend',h);shown+=30;$('mas').hidden=shown>=R.length}

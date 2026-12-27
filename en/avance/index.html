@@ -142,7 +142,7 @@ function streak(){const days=new Set(Object.keys(P.days||{}));let n=0;const d=ne
  if(!days.has(f(d)))d.setDate(d.getDate()-1);while(days.has(f(d))){n++;d.setDate(d.getDate()-1)}return n}
 function render(){const S=ld('aj:srs',{}),J=ld('jcards',{}),t=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),now=Date.now();
  const dom=Object.values(S).filter(x=>x[1]>=21).length+Object.values(J).filter(x=>x.box>=4).length,tot=Object.keys(S).length+Object.keys(J).length,due=Object.values(S).filter(x=>x[3]<=t).length+Object.values(J).filter(x=>x.due<=now).length;
- let h=`<section class="box"><div class="stats"><div><b>${streak()} 🔥</b><span>days in a row</span></div><div><b>${Object.keys(P.days||{}).length}</b><span>days studied</span></div><div><b>${dom}</b><span>cards mastered</span></div><div><b>${due}</b><span>due today</span></div></div><p class="dt">You have ${tot} tarjetas en repaso. <a href="../repaso/">Go to review ›</a></p></section>`;
+ let h=`<section class="box"><div class="stats"><div><b>${streak()} 🔥</b><span>days in a row</span></div><div><b>${Object.keys(P.days||{}).length}</b><span>days studied</span></div><div><b>${dom}</b><span>cards mastered</span></div><div><b>${due}</b><span>due today</span></div></div><p class="dt">You have ${tot} cards in review. <a href="../repaso/">Go to review ›</a></p></section>`;
  h+=`<h2>By JLPT level</h2>`;
  for(const lv of ['N5','N4','N3','N2','N1']){const ls=MAN.les[lv]||[],kw=MAN.kw[lv]||[],le=MAN.lect[lv]||[];
   const L=ls.map(lesson),ld_=L.filter(x=>x.done).length,ls_=L.filter(x=>x.seen).length,kd=kw.filter(w=>D['k:'+w]).length,rd=le.filter(s=>D['r:'+lv.toLowerCase()+'/'+s]).length;
