@@ -30,7 +30,7 @@ function mount(host,ch,opt){opt=opt||{};const data=ST()[ch];if(!data){host.inner
  function flash(i){bad.innerHTML=`<path d="${P[i]}"/>`;setTimeout(()=>{bad.innerHTML=''},1100)}
  function judge(u){if(k>=P.length)return;if(len(u)<3&&u.length<3)return;const U=resample(u,24),X=pts(P[k]),R=X.slice().reverse(),df=md(U,X),dr=md(U,R),tol=Math.max(10,len(X)*0.22);
   if(df<=tol){ok.insertAdjacentHTML('beforeend',`<path d="${P[k]}"/>`);k++;fails=0;hint.innerHTML='';
-   if(k===P.length){say(err?`Done! With ${err} ${err===1?'correction':'correcciones'}.`:'Perfect! All in order.','g');if(window.AJ)AJ.act();if(opt.onDone)opt.onDone(err)}else say(`Good. Stroke ${k+1} of ${P.length}.`,'g');return}
+   if(k===P.length){say(err?`Done! With ${err} ${err===1?'correction':'correcciones'}.`:'Perfect! All in order.','g');if(window.AJ)AJ.act();if(opt.onDone)opt.onDone(err)}else say(`Good. Stroke ${k+1} de ${P.length}.`,'g');return}
   err++;fails++;let w='The shape doesn\'t match stroke '+(k+1)+'.';
   if(dr<=tol)w=`Stroke ${k+1} goes the wrong way: start from the other end.`;
   else{for(let j=k+1;j<P.length;j++){if(md(U,pts(P[j]))<=tol){w=`That's stroke ${j+1}. Ahora toca el ${k+1}.`;break}}}
@@ -50,7 +50,7 @@ function deco(){document.querySelectorAll('.kanw').forEach(w=>{if(w.dataset.kw)r
   const x=document.createElement('button');x.type='button';x.className='kwgo';x.textContent='✍️ Practice writing';x.dataset.k=b.dataset.k;w.appendChild(x)});
  const mb=document.getElementById('matBody');if(mb&&!mb.querySelector('.kwweek')){const nav=mb.querySelector('.mnav');if(nav){const ks=[...nav.querySelectorAll('[data-go^="k-"]')].map(a=>a.dataset.go.slice(2)).filter(c=>ST()[c]);if(ks.length){const d=document.createElement('div');d.className='kwweek';d.innerHTML=`<button type="button" class="kwgo" data-week="${ks.join('')}">✍️ Practice this week's writing (${ks.length} kanji)</button><div class="kwwh"></div>`;nav.after(d)}}}}
 document.addEventListener('click',e=>{const b=e.target.closest('.kwgo');if(!b)return;e.preventDefault();
- if(b.dataset.week!=null){const ks=[...b.dataset.week],h=b.nextElementSibling;let i=0;const go=()=>{mount(h,ks[i],{title:`Kanji ${i+1} of ${ks.length}. `,next:i<ks.length-1?()=>{i++;go()}:null});};go();return}
+ if(b.dataset.week!=null){const ks=[...b.dataset.week],h=b.nextElementSibling;let i=0;const go=()=>{mount(h,ks[i],{title:`Kanji ${i+1} de ${ks.length}. `,next:i<ks.length-1?()=>{i++;go()}:null});};go();return}
  let h=b.parentNode.nextElementSibling;if(!h||!h.classList.contains('kwhost')){h=document.createElement('div');h.className='kwhost';b.parentNode.after(h)}mount(h,b.dataset.k)});
 let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;deco()})}).observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState!=='loading')deco();else document.addEventListener('DOMContentLoaded',deco);

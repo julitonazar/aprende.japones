@@ -144,7 +144,7 @@ function groups(){const g={lv:{},les:{},kw:{},area:{},song:{},lect:{}};
   else if(m=t.match(/^(?:Canción|Song) · (.+)$/))add(g.song,m[1]);
   else{const a=t.split(' · ')[0];if(a)add(g.area,a)}}));
  for(const o of Object.values(g))for(const k in o)o[k]=[...new Set(o[k])];return g}
-const srt=(a,b)=>{const la=(a.match(/N(\d)/)||[0,9])[1],lb=(b.match(/N(\d)/)||[0,9])[1];return lb-la||num(a)-num(b)||a.localeCompare(b,'is')};
+const srt=(a,b)=>{const la=(a.match(/N(\d)/)||[0,9])[1],lb=(b.match(/N(\d)/)||[0,9])[1];return lb-la||num(a)-num(b)||a.localeCompare(b,'es')};
 const num=s=>+(String(s).match(/\d+/g)||[0]).pop();
 const DECKS={due:'Everything due today',err:'My mistakes from quizzes and exams',lv:'A JLPT level',les:'A lesson',kw:'A week of kanji',area:'An area or section',song:'A song',lect:'The readings of a level'};
 const MODES={je:'Japanese → English',ej:'English → Japanese',kr:'Kanji → reading'};
@@ -168,7 +168,7 @@ let IX={},RUN=null;
 function home(){const c=counts(),g=G;sv(CK,cfg);
  const subs=cfg.deck in g?Object.keys(g[cfg.deck]).sort(srt):[];if(subs.length&&!subs.includes(cfg.sub))cfg.sub=subs[0];
  const q=buildQueue(),nn=q.filter(x=>x.nw).length;
- $('app').innerHTML=`<section class="box"><div class="stats"><div><b>${c.dueS+c.dueJ}</b><span>due today</span></div><div><b>${newToday()}</b><span>new today (of ${cfg.lim})</span></div><div><b>${c.dom}</b><span>pull-ups</span></div></div></section>
+ $('app').innerHTML=`<section class="box"><div class="stats"><div><b>${c.dueS+c.dueJ}</b><span>due today</span></div><div><b>${newToday()}</b><span>new today (de ${cfg.lim})</span></div><div><b>${c.dom}</b><span>pull-ups</span></div></div></section>
  <section class="box"><label>What to review<select id="deck">${Object.entries(DECKS).map(([k,v])=>`<option value="${k}"${k===cfg.deck?' selected':''}>${v}</option>`).join('')}</select></label>
  ${subs.length?`<label>Which<select id="sub">${subs.map(s=>`<option${s===cfg.sub?' selected':''}>${E(s)}</option>`).join('')}</select></label>`:''}
  ${cfg.deck==='err'?'':`<label>How<select id="mode">${Object.entries(MODES).map(([k,v])=>`<option value="${k}"${k===cfg.mode?' selected':''}>${v}</option>`).join('')}</select></label>`}

@@ -145,7 +145,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 <script>
 /* nivel N5 */
 const LV="N5",KWS="1 a 18";
-const KW=[["一つ","ひとつ","one (thing)"],["二人","ふたり","two people"],["三月","さんがつ","March"],["四日","よっか","day 4"],["五百","ごひゃく","quinientos"],["六時","ろくじ","six o'clock"],["七つ","ななつ","seven (things)"],["八百","はっぴゃく","ochocientos"],["九月","くがつ","September"],["十日","とおか","day 10"],["百円","ひゃくえん","one hundred yen"],["千円","せんえん","one thousand yen"],["一万","いちまん","ten thousand"],["日曜日","にちようび","domingo"],["月曜日","げつようび","Monday"],["火曜日","かようび","Tuesday"],["水","みず","agua"],["木","き","tree"],["金曜日","きんようび","viernes"],["土曜日","どようび","Saturday"],["今年","ことし","this year"],["何時","なんじ","what time?"],["三十分","さんじゅっぷん","thirty minutes"],["半分","はんぶん","half"],["大きい","おおきい","big"],["小さい","ちいさい","small"],["中国","ちゅうごく","China"],["上","うえ","above"],["下","した","abajo"],["日本人","にほんじん","Japanese (person)"],["三人","さんにん","three people"],["入口","いりぐち","input"],["目","め","ojo"],["手","て","mano"],["足","あし","pie"],["山","やま","mountain"],["川","かわ","river"],["田中","たなか","Tanaka (surname)"],["力","ちから","force"],["男の人","おとこのひと","man"],["女の子","おんなのこ","girl"],["子ども","こども","boy, child"],["本","ほん","book"],["休み","やすみ","rest, break"],["学生","がくせい","estudiante"],["先生","せんせい","teacher"],["父","ちち","my dad"],["母","はは","my mom"],["友だち","ともだち","amigo"],["名前","なまえ","name"],["何","なに","what?"],["東","ひがし","este"],["西","にし","oeste"],["南","みなみ","south"],["北","きた","north"],["外国","がいこく","foreigner"],["右","みぎ","derecha"],["左","ひだり","left"],["前","まえ","delante"],["後ろ","うしろ","behind"],["時間","じかん","tiempo"],["今","いま","ahora"],["午後","ごご","afternoon (p.m.)"],["毎日","まいにち","every day"],["天気","てんき","climate"],["元気","げんき","energetically"],["雨","あめ","rain"],["白い","しろい","white"],["長い","ながい","long"],["高い","たかい","tall, expensive"],["電車","でんしゃ","train"],["行く","いく","to go"],["来る","くる","to come"],["出口","でぐち","output"],["見る","みる","to see"],["耳","みみ","oreja"],["食べる","たべる","to eat"],["聞く","きく","to listen"],["読む","よむ","to read"],["書く","かく","to write"],["学校","がっこう","school"],["日本語","にほんご","Japanese language"],["話す","はなす","to speak"],["国","くに","country"],["駅","えき","station"],["店","みせ","tienda"],["会社","かいしゃ","company"],["電話","でんわ","telephone"]];
+const KW=[["一つ","ひとつ","one (thing)"],["二人","ふたり","two people"],["三月","さんがつ","March"],["四日","よっか","day 4"],["五百","ごひゃく","quinientos"],["六時","ろくじ","six o'clock"],["七つ","ななつ","seven (things)"],["八百","はっぴゃく","ochocientos"],["九月","くがつ","September"],["十日","とおか","day 10"],["百円","ひゃくえん","one hundred yen"],["千円","せんえん","one thousand yen"],["一万","いちまん","ten thousand"],["日曜日","にちようび","domingo"],["月曜日","げつようび","Monday"],["火曜日","かようび","Tuesday"],["水","みず","agua"],["木","き","tree"],["金曜日","きんようび","viernes"],["土曜日","どようび","Saturday"],["今年","ことし","this year"],["何時","なんじ","what time?"],["三十分","さんじゅっぷん","thirty minutes"],["半分","はんぶん","half"],["大きい","おおきい","big"],["小さい","ちいさい","small"],["中国","ちゅうごく","China"],["上","うえ","above"],["下","した","abajo"],["日本人","にほんじん","Japanese (person)"],["三人","さんにん","three people"],["入口","いりぐち","input"],["目","め","ojo"],["手","て","mano"],["足","あし","pie"],["山","やま","mountain"],["川","かわ","river"],["田中","たなか","Tanaka (surname)"],["力","ちから","force"],["男の人","おとこのひと","man"],["女の子","おんなのこ","girl"],["子ども","こども","boy, child"],["本","ほん","book"],["休み","やすみ","rest, break"],["学生","がくせい","estudiante"],["先生","せんせい","teacher"],["父","ちち","my dad"],["母","はは","my mom"],["友だち","ともだち","amigo"],["名前","なまえ","name"],["何","なに","what?"],["東","ひがし","este"],["西","にし","oeste"],["南","みなみ","sur"],["北","きた","north"],["外国","がいこく","foreigner"],["右","みぎ","derecha"],["左","ひだり","left"],["前","まえ","delante"],["後ろ","うしろ","behind"],["時間","じかん","tiempo"],["今","いま","ahora"],["午後","ごご","afternoon (p.m.)"],["毎日","まいにち","every day"],["天気","てんき","climate"],["元気","げんき","energetically"],["雨","あめ","rain"],["白い","しろい","white"],["長い","ながい","long"],["高い","たかい","tall, expensive"],["電車","でんしゃ","train"],["行く","いく","ir"],["来る","くる","to come"],["出口","でぐち","output"],["見る","みる","ver"],["耳","みみ","oreja"],["食べる","たべる","to eat"],["聞く","きく","to listen"],["読む","よむ","to read"],["書く","かく","to write"],["学校","がっこう","school"],["日本語","にほんご","Japanese language"],["話す","はなす","to speak"],["国","くに","country"],["駅","えき","station"],["店","みせ","tienda"],["会社","かいしゃ","company"],["電話","でんわ","telephone"]];
 /* Lecciones: vocabulario, explicaciones, ejemplos y preguntas propios. */
 const L=[
 {n:1,t:"Introducing yourself",jt:"じこしょうかい",
@@ -173,7 +173,7 @@ voc:[
 ["どうぞ よろしく おねがいします","","nice to meet you, I'm counting on you"],["こちらは ～さんです","","let me introduce you to ~"]]]
 ],
 gram:[
-{p:"N1 は N2 です",t:"N1 is N2",d:"The most basic sentence in Japanese. は marks what we are talking about (the topic) and です closes the sentence politely. Careful: when は is a particle, it is read <b>wa</b>, no ha.",
+{p:"N1 は N2 です",t:"N1 is N2",d:"The most basic sentence in Japanese. は marks what we are talking about (the topic) y です closes the sentence politely. Careful: when は is a particle, it is read <b>wa</b>, no ha.",
 ex:[["わたしは フリオです。","I am Julio."],["ケンさんは がくせいです。","Ken is a student."]]},
 {p:"N1 は N2 じゃ ありません",t:"N1 is not N2",d:"It's the negative form of です. じゃ ありません is used when speaking; では ありません is the more formal version, for writing.",
 ex:[["わたしは いしゃじゃ ありません。","I am not a doctor."],["ハビエラさんは がくせいでは ありません。","Javiera isn't a student."]]},
@@ -269,7 +269,7 @@ voc:[
 ["Others",[
 ["おくに","お国","your country"],["かいしゃ","会社","company"],["うち","","house"],["くつ","靴","shoes"],["ネクタイ","","corbata"],["ワイン","","vino"],["うりば","売り場","section (of a store)"]]],
 ["Money",[
-["～えん","～円","~ yen"],["いくら","","how much (does it cost)?"],["ひゃく","百","hundred"],["せん","千","thousand"],["まん","万","ten thousand"]]],
+["～えん","～円","~ yen"],["いくら","","how much (does it cost)?"],["ひゃく","百","hundred"],["せん","千","mil"],["まん","万","ten thousand"]]],
 ["Expresiones",[
 ["すみません","","excuse me"],["どうも","","gracias"],["いらっしゃいませ","","welcome (in a shop)"],["じゃ","","entonces"],
 ["～を みせて ください","～を見せてください","please show me ~"],["～を ください","","give me ~, I'd like ~"]]]
@@ -464,7 +464,7 @@ function cardsView(){
   const due=ids.filter(i=>d[i].due<=now&&(!FC.f||d[i].src===FC.f)).sort((a,b)=>d[b].miss-d[a].miss||d[a].due-d[b].due);
   const top=ids.filter(i=>d[i].miss>0).sort((a,b)=>d[b].miss-d[a].miss).slice(0,5);
   const z=$("main");
-  let h=`<div class="hero"><h1>🃏 Review cards <span class="kj" lang="ja">ふくしゅうカード</span><small class="trom">fukushū kādo</small></h1>${FC.f?`<p class="xmas">Reviewing your mistakes from: <b>${esc(FC.f)}</b> · <button class="kt" id="fcAll">See the whole deck</button></p>`:""}${FC.lim?`<p class="xmas">🔥 Warm-up: card ${FC.n+1} of ${FC.lim}</p>`:""}<p>They build themselves from what you miss in the dictation, the lesson quizzes and the kanji quizzes. What you miss most comes back more often; what you already know gets spaced out. They are saved on this phone or computer.</p></div>`;
+  let h=`<div class="hero"><h1>🃏 Review cards <span class="kj" lang="ja">ふくしゅうカード</span><small class="trom">fukushū kādo</small></h1>${FC.f?`<p class="xmas">Reviewing your mistakes from: <b>${esc(FC.f)}</b> · <button class="kt" id="fcAll">See the whole deck</button></p>`:""}${FC.lim?`<p class="xmas">🔥 Warm-up: card ${FC.n+1} de ${FC.lim}</p>`:""}<p>They build themselves from what you miss in the dictation, the lesson quizzes and the kanji quizzes. What you miss most comes back more often; what you already know gets spaced out. They are saved on this phone or computer.</p></div>`;
   if(!ids.length){z.innerHTML=h+`<div class="qc"><p class="qs">Todavía no hay tarjetas.</p><p>Do a <button class="kt" data-l="1" data-v2="dict">🎧 dictado</button> or a quiz, and whatever you miss will show up here.</p></div>`;return}
   h+=`<div class="stats"><span><b>${due.length}</b> for today</span><span><b>${ids.length}</b> in the deck</span><span><b>${ids.filter(i=>d[i].box>=3).length}</b> already mastered</span></div>`;
   if(due.length){const c=d[due[0]];
@@ -488,7 +488,7 @@ function getProg(n){return store.get("prog"+n,{})}
 function progN(n){const p=getProg(n);return PARTS.filter(([k])=>p[k]!=null).length}
 function markProg(n,k,v){if(typeof n!=="number")return;const p=getProg(n);p[k]=Math.max(p[k]??-1,v);store.set("prog"+n,p);renderTabs()}
 function progBar(n){const p=getProg(n),c=progN(n);
-  return `<div class="pg"><div class="prog"><span>Your progress: ${c} of ${PARTS.length}</span><span class="bar"><i style="width:${c/PARTS.length*100}%"></i></span></div><div class="pgp">${PARTS.map(([k,t])=>`<span class="${p[k]!=null?"on":""}">${p[k]!=null?"✓":"○"} ${t}${(k==="quiz"||k==="dict")&&p[k]!=null?` ${p[k]}%`:""}</span>`).join("")}</div></div>`}
+  return `<div class="pg"><div class="prog"><span>Your progress: ${c} de ${PARTS.length}</span><span class="bar"><i style="width:${c/PARTS.length*100}%"></i></span></div><div class="pgp">${PARTS.map(([k,t])=>`<span class="${p[k]!=null?"on":""}">${p[k]!=null?"✓":"○"} ${t}${(k==="quiz"||k==="dict")&&p[k]!=null?` ${p[k]}%`:""}</span>`).join("")}</div></div>`}
 /* Preguntas extra N5 (lecciones 1–25), propias. La correcta va primera. */
 const XQ=[
 /* L1 */
@@ -1106,7 +1106,7 @@ function examQs(v){
   /* 文字・語彙 */
   rot(KW,5,v,11).forEach(w=>{const o=pick4(KW,w,1,r);qs.push({sec:"moji",s:"How do you read the underlined word?",j:w[0],o:o.map(x=>x[1]),jo:1,e:`${w[0]} it reads ${w[1]} (${ro(w[1])}) = ${w[2]}.`})});
   rot(voc.filter(x=>x.kj&&!/[a-zA-Z]/.test(x.kj)),3,v,13).forEach(w=>{const pool=voc.filter(x=>x.kj&&x.kj!==w.kj);const o=[w.kj,...sshuf(pool,r).slice(0,3).map(x=>x.kj)];qs.push({sec:"moji",s:"How is it written in kanji?",j:w.k,o,jo:1,e:`${w.k} = ${w.kj} (${w.es}).`})});
-  const V7=rot(voc,7,v,17);V7.slice(0,4).forEach(w=>{const o=pick4(voc,w,"is",r);qs.push({sec:"moji",s:"What does it mean?",j:w.k,o:o.map(x=>x.es),e:`${w.k} = ${w.es}.`})});
+  const V7=rot(voc,7,v,17);V7.slice(0,4).forEach(w=>{const o=pick4(voc,w,"es",r);qs.push({sec:"moji",s:"What does it mean?",j:w.k,o:o.map(x=>x.es),e:`${w.k} = ${w.es}.`})});
   /* 文法・読解 */
   const gram=[];L.forEach(Ls=>Ls.quiz.forEach(q=>gram.push(q)));if(typeof XQ!=="undefined")gram.push(...XQ);
   rot(gram,8,v,19).forEach(q=>qs.push({...q,sec:"bunpo"}));
@@ -1114,14 +1114,14 @@ function examQs(v){
   D.q.forEach(q=>qs.push({sec:"bunpo",s:"Read the conversation and answer: "+q[0],read:lines,o:q[1],e:q[2]}));
   /* 聴解 */
   const ex=[];L.forEach(Ls=>Ls.gram.forEach(g=>g.ex.forEach(x=>ex.push({j:x[0],es:x[1]}))));
-  rot(ex,4,v,29).forEach(x=>{const o=pick4(ex,x,"is",r);qs.push({sec:"chokai",s:"Listen and choose what it means.",say:x.j,o:o.map(y=>y.es),e:`You heard: ${x.j} (${ro(x.j)}).`})});
-  V7.slice(4).forEach(w=>{const o=pick4(voc,w,"is",r);qs.push({sec:"chokai",s:"Listen to the word and choose its meaning.",say:w.k,o:o.map(x=>x.es),e:`You heard: ${w.k} (${ro(w.k)}) = ${w.es}.`})});
+  rot(ex,4,v,29).forEach(x=>{const o=pick4(ex,x,"es",r);qs.push({sec:"chokai",s:"Listen and choose what it means.",say:x.j,o:o.map(y=>y.es),e:`You heard: ${x.j} (${ro(x.j)}).`})});
+  V7.slice(4).forEach(w=>{const o=pick4(voc,w,"es",r);qs.push({sec:"chokai",s:"Listen to the word and choose its meaning.",say:w.k,o:o.map(x=>x.es),e:`You heard: ${w.k} (${ro(w.k)}) = ${w.es}.`})});
   return qs;
 }
 const SECN={moji:["文字・語彙","もじ・ごい · moji goi","Vocabulary and writing"],bunpo:["文法・読解","ぶんぽう・どっかい · bunpō dokkai","Grammar and reading"],chokai:["聴解","ちょうかい · chōkai","Listening comprehension"]};
 function examHome(){
   const res=store.get(LV==="N5"?"exam":"exam"+LV,{});
-  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 JLPT-style exam ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · practice exam</small></h1><p>A practice exam with what we have seen: lessons 1 a 25 and ${/^\d/.test(KWS)?"kanji of the weeks "+KWS:KWS}. It has the three parts of the JLPT, with our own questions (not from the real exam). Whatever you miss goes into your review cards.</p></div>
+  $("main").innerHTML=`<div class="hero"><p class="num">${LV} · もぎしけん · mogi shiken</p><h1>📝 JLPT-style exam ${LV} <span class="kj" lang="ja">もぎしけん</span><small class="trom">mogi shiken · practice exam</small></h1><p>A practice exam with what we have seen: lessons 1 a 25 y ${/^\d/.test(KWS)?"kanji of the weeks "+KWS:KWS}. It has the three parts of the JLPT, with our own questions (not from the real exam). Whatever you miss goes into your review cards.</p></div>
   <div class="secs">${Object.values(SECN).map(([j,r,e])=>`<div><b lang="ja">${j}</b><small>${r}</small><span>${e}</span></div>`).join("")}</div>
   <h2 class="mh">Choose a version</h2><div class="simsw"><button class="kt" id="simBtn" aria-pressed="${store.get("sim",false)?"true":"false"}">⏱️ Modo simulacro: ${store.get("sim",false)?"activado":"desactivado"}</button><p class="cnt">${SIMTXT()}</p></div><div class="vers">${Array.from({length:NVER},(_,i)=>i+1).map(v=>`<button class="vbtn" data-exam="${v}"><b>Version ${v}</b><span>${res[v]!=null?`Your best score: ${res[v]}%`:"Not done yet"}</span></button>`).join("")}</div>
   <p class="cnt">For this practice, a pass means getting 60% or more overall and at least 40% in each part. The real JLPT has its own minimum scores.</p>${NOVOICE}`;
@@ -1139,7 +1139,7 @@ function examDone(){if(window.AJ)AJ.act();
 }
 
 /* --- modo simulacro: reloj por sección, sin ver respuestas hasta el final --- */
-const REALT={N5:"20, 40 and 30 minutes",N4:"25, 55 and 35 minutes",N3:"30, 70 and 40 minutes",N2:"105 minutes for vocabulary, grammar and reading together, and 50 for listening",N1:"110 minutes for vocabulary, grammar and reading together, and 55 for listening"};
+const REALT={N5:"20, 40 y 30 minutes",N4:"25, 55 y 35 minutes",N3:"30, 70 y 40 minutes",N2:"105 minutes for vocabulary, grammar and reading together, and 50 for listening",N1:"110 minutes for vocabulary, grammar and reading together, and 55 for listening"};
 const PACE={N5:{moji:45,bunpo:75,read:90,chokai:60},N4:{moji:45,bunpo:75,read:90,chokai:60},N3:{moji:40,bunpo:80,read:100,chokai:60},N2:{moji:35,bunpo:85,read:110,chokai:60},N1:{moji:35,bunpo:90,read:120,chokai:60}};
 function SIMTXT(){return store.get("sim",false)?`Timed by section, at a pace similar to the real JLPT (approx.). You don't see whether you got it right until the end. On the JLPT ${LV} , the parts last ${REALT[LV]}.`:"Turn it on to take the exam with a timer, like on JLPT day."}
 function secTime(sec){const P=PACE[LV]||PACE.N5;return Q.qs.filter(q=>q.sec===sec).reduce((a,q)=>a+(q.read?P.read:P[sec]),0)}
@@ -1192,27 +1192,27 @@ const DRAW={
  {s:[["p",60,"てんいん"],["e",250,90,54,"🛗"],["t",250,140,"エレベーター",13],["far",250]],ans:["エレベーターは あちらです。","エレベーターは あそこです。"],es:"The elevator is over there.",h:"Answer politely: ¿where is the elevator?"}]
 };
 const KRUN=/[\u3040-\u30ff][\u3040-\u30ffー～・ 　、。？]*/g;
-function svgRo(x,y,txt,fill){txt=String(txt);if(!/[\u3040-\u30ff]/.test(txt))return "";const r=txt.replace(KRUN,m=>ro(m.replace(/？/g,"").trim())+(/？/.test(m)?"?":"")+" ").replace(/\s+/g," ").trim();return `<text class="ri" x="${x}" and="${y}" font-size="11" text-anchor="middle" font-style="italic" fill="${fill||"currentColor"}" opacity=".8">${esc(r)}</text>`}
+function svgRo(x,y,txt,fill){txt=String(txt);if(!/[\u3040-\u30ff]/.test(txt))return "";const r=txt.replace(KRUN,m=>ro(m.replace(/？/g,"").trim())+(/？/.test(m)?"?":"")+" ").replace(/\s+/g," ").trim();return `<text class="ri" x="${x}" y="${y}" font-size="11" text-anchor="middle" font-style="italic" fill="${fill||"currentColor"}" opacity=".8">${esc(r)}</text>`}
 function drawSVG(parts){
   const E=[];
   parts.forEach(p=>{const [k]=p;
-    if(k==="e")E.push(`<text x="${p[1]}" and="${p[2]}" font-size="${p[3]}" text-anchor="middle">${p[4]}</text>`);
-    else if(k==="t")E.push(`<text x="${p[1]}" and="${p[2]}" font-size="${p[4]||16}" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>${svgRo(p[1],p[2]+Math.round((p[4]||16)*.55)+9,p[3])}`);
-    else if(k==="tag")E.push(`<g><rect x="${p[1]-34}" and="${p[2]}" width="68" height="22" rx="11" fill="#c8102e"/><text x="${p[1]}" and="${p[2]+16}" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text>${svgRo(p[1],p[2]+35,p[3])}</g>`);
-    else if(k==="bld")E.push(`<g><rect x="${p[1]-52}" and="${p[2]}" width="104" height="110" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${p[1]-60} ${p[2]} L${p[1]} ${p[2]-24} L${p[1]+60} ${p[2]}Z" fill="none" stroke="currentColor" stroke-width="2"/>${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${p[1]-38+c*46}" and="${p[2]+14+r*30}" width="30" height="18" rx="3" fill="currentColor" opacity=".18"/>`).join("")).join("")}<text x="${p[1]}" and="${p[2]+130}" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>${svgRo(p[1],p[2]+145,p[3])}</g>`);
+    if(k==="e")E.push(`<text x="${p[1]}" y="${p[2]}" font-size="${p[3]}" text-anchor="middle">${p[4]}</text>`);
+    else if(k==="t")E.push(`<text x="${p[1]}" y="${p[2]}" font-size="${p[4]||16}" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>${svgRo(p[1],p[2]+Math.round((p[4]||16)*.55)+9,p[3])}`);
+    else if(k==="tag")E.push(`<g><rect x="${p[1]-34}" y="${p[2]}" width="68" height="22" rx="11" fill="#c8102e"/><text x="${p[1]}" y="${p[2]+16}" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text>${svgRo(p[1],p[2]+35,p[3])}</g>`);
+    else if(k==="bld")E.push(`<g><rect x="${p[1]-52}" y="${p[2]}" width="104" height="110" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${p[1]-60} ${p[2]} L${p[1]} ${p[2]-24} L${p[1]+60} ${p[2]}Z" fill="none" stroke="currentColor" stroke-width="2"/>${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${p[1]-38+c*46}" y="${p[2]+14+r*30}" width="30" height="18" rx="3" fill="currentColor" opacity=".18"/>`).join("")).join("")}<text x="${p[1]}" y="${p[2]+130}" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">${p[3]}</text>${svgRo(p[1],p[2]+145,p[3])}</g>`);
     else if(k==="flag")E.push(`<g transform="translate(${p[1]-45},${p[2]-40})"><rect width="90" height="60" fill="#fff" stroke="currentColor"/><rect y="30" width="90" height="30" fill="#d52b1e"/><rect width="30" height="30" fill="#0039a6"/><text x="15" y="22" font-size="18" text-anchor="middle" fill="#fff">★</text><text x="45" y="82" font-size="14" text-anchor="middle" font-weight="700" fill="currentColor">チリ</text><text class="ri" x="45" y="96" font-size="11" text-anchor="middle" font-style="italic" fill="currentColor" opacity=".8">chiri</text></g>`);
-    else if(k==="x")E.push(`<g stroke="#c8102e" stroke-width="6" stroke-linecap="round"><line x1="${p[1]-26}" and1="${p[2]-26}" x2="${p[1]+26}" and2="${p[2]+26}"/><line x1="${p[1]+26}" and1="${p[2]-26}" x2="${p[1]-26}" and2="${p[2]+26}"/></g>`);
-    else if(k==="p")E.push(`<text x="${p[1]}" and="128" font-size="58" text-anchor="middle">🧍</text><text x="${p[1]}" and="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[2]}</text>${svgRo(p[1],173,p[2])}`);
+    else if(k==="x")E.push(`<g stroke="#c8102e" stroke-width="6" stroke-linecap="round"><line x1="${p[1]-26}" y1="${p[2]-26}" x2="${p[1]+26}" y2="${p[2]+26}"/><line x1="${p[1]+26}" y1="${p[2]-26}" x2="${p[1]-26}" y2="${p[2]+26}"/></g>`);
+    else if(k==="p")E.push(`<text x="${p[1]}" y="128" font-size="58" text-anchor="middle">🧍</text><text x="${p[1]}" y="160" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[2]}</text>${svgRo(p[1],173,p[2])}`);
     else if(k==="near")E.push(`<circle cx="${p[1]}" cy="94" r="36" fill="none" stroke="#1f7a4d" stroke-width="2.5" stroke-dasharray="5 4"/>`);
-    else if(k==="far")E.push(`<path d="M95 150 Q ${(95+p[1])/2} 175 ${p[1]} 150" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><text x="${(95+p[1])/2}" and="176" font-size="12" text-anchor="middle" fill="currentColor">far</text>`);
-    else if(k==="book")E.push(`<g><rect x="${p[1]-30}" and="${p[2]}" width="60" height="44" rx="4" fill="#c8102e"/><text x="${p[1]}" and="${p[2]+27}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text>${svgRo(p[1],p[2]+58,p[3])}</g>`);
-    else if(k==="sign")E.push(`<g><rect x="${p[1]-50}" and="${p[2]}" width="100" height="74" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${p[1]}" and="${p[2]+44}" font-size="34" text-anchor="middle">${p[3]}</text><text x="${p[1]}" and="${p[2]+66}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[4]}</text>${svgRo(p[1],p[2]+86,p[4])}</g>`);
+    else if(k==="far")E.push(`<path d="M95 150 Q ${(95+p[1])/2} 175 ${p[1]} 150" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><text x="${(95+p[1])/2}" y="176" font-size="12" text-anchor="middle" fill="currentColor">far</text>`);
+    else if(k==="book")E.push(`<g><rect x="${p[1]-30}" y="${p[2]}" width="60" height="44" rx="4" fill="#c8102e"/><text x="${p[1]}" y="${p[2]+27}" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">${p[3]}</text>${svgRo(p[1],p[2]+58,p[3])}</g>`);
+    else if(k==="sign")E.push(`<g><rect x="${p[1]-50}" y="${p[2]}" width="100" height="74" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${p[1]}" y="${p[2]+44}" font-size="34" text-anchor="middle">${p[3]}</text><text x="${p[1]}" y="${p[2]+66}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">${p[4]}</text>${svgRo(p[1],p[2]+86,p[4])}</g>`);
     else if(k==="herebox")E.push(`<rect x="20" y="20" width="280" height="150" rx="14" fill="none" stroke="#1f7a4d" stroke-width="2.5" stroke-dasharray="6 5"/>`);
-    else if(k==="price")E.push(`<g><rect x="${p[1]-58}" and="${p[2]-26}" width="116" height="40" rx="8" fill="#ffd60a" stroke="currentColor"/><text x="${p[1]}" and="${p[2]+1}" font-size="18" text-anchor="middle" font-weight="900" fill="#1a1a1a">${p[3]}</text>${svgRo(p[1],p[2]+28,p[3])}</g>`);
-    else if(k==="clock"){const [,cx,cy,hh,mm]=p,r=46,ang=(d)=>(d-90)*Math.PI/180,ha=ang((hh%12)*30+mm*.5),ma=ang(mm*6);E.push(`<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fffdf8" stroke="currentColor" stroke-width="3"/>${[...Array(12)].map((_,i)=>{const a=ang(i*30);return `<line x1="${cx+Math.cos(a)*(r-8)}" and1="${cy+Math.sin(a)*(r-8)}" x2="${cx+Math.cos(a)*(r-3)}" and2="${cy+Math.sin(a)*(r-3)}" stroke="#1a1a1a" stroke-width="${i%3?1.5:3}"/>`}).join("")}<line x1="${cx}" and1="${cy}" x2="${cx+Math.cos(ha)*24}" and2="${cy+Math.sin(ha)*24}" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/><line x1="${cx}" and1="${cy}" x2="${cx+Math.cos(ma)*36}" and2="${cy+Math.sin(ma)*36}" stroke="#b3122e" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="#1a1a1a"/></g>`)}
-    else if(k==="box")E.push(`<g><rect x="${p[1]-50}" and="${p[2]}" width="100" height="70" rx="4" fill="#d9a066" stroke="currentColor" stroke-width="2"/><line x1="${p[1]-50}" and1="${p[2]+18}" x2="${p[1]+50}" and2="${p[2]+18}" stroke="currentColor"/><text x="${p[1]}" and="${p[2]+52}" font-size="13" text-anchor="middle" font-weight="700" fill="#1a1a1a">はこ</text><text class="ri" x="${p[1]}" and="${p[2]+65}" font-size="11" text-anchor="middle" font-style="italic" fill="#1a1a1a">hako</text></g>`);
-    else if(k==="table")E.push(`<g><rect x="${p[1]-80}" and="${p[2]}" width="160" height="12" rx="3" fill="#8a5a2b"/><rect x="${p[1]-72}" and="${p[2]+12}" width="8" height="70" fill="#8a5a2b"/><rect x="${p[1]+64}" and="${p[2]+12}" width="8" height="70" fill="#8a5a2b"/><text x="${p[1]}" and="${p[2]-6}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">テーブル</text><text class="ri" x="${p[1]}" and="${p[2]-22}" font-size="11" text-anchor="middle" font-style="italic" fill="currentColor" opacity=".8">tēburu</text></g>`);
-    else if(k==="floors")E.push(`<g>${[3,2,1].map((f,i)=>`<rect x="150" y="${14+i*46}" width="150" height="44" rx="4" fill="${f===3?"#fdecee":"none"}" stroke="currentColor" stroke-width="2"/><text x="170" and="${42+i*46}" font-size="15" font-weight="700" fill="currentColor">${f}F</text>`).join("")}</g><text x="75" y="120" font-size="56" text-anchor="middle">🏬</text>`);
+    else if(k==="price")E.push(`<g><rect x="${p[1]-58}" y="${p[2]-26}" width="116" height="40" rx="8" fill="#ffd60a" stroke="currentColor"/><text x="${p[1]}" y="${p[2]+1}" font-size="18" text-anchor="middle" font-weight="900" fill="#1a1a1a">${p[3]}</text>${svgRo(p[1],p[2]+28,p[3])}</g>`);
+    else if(k==="clock"){const [,cx,cy,hh,mm]=p,r=46,ang=(d)=>(d-90)*Math.PI/180,ha=ang((hh%12)*30+mm*.5),ma=ang(mm*6);E.push(`<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fffdf8" stroke="currentColor" stroke-width="3"/>${[...Array(12)].map((_,i)=>{const a=ang(i*30);return `<line x1="${cx+Math.cos(a)*(r-8)}" y1="${cy+Math.sin(a)*(r-8)}" x2="${cx+Math.cos(a)*(r-3)}" y2="${cy+Math.sin(a)*(r-3)}" stroke="#1a1a1a" stroke-width="${i%3?1.5:3}"/>`}).join("")}<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ha)*24}" y2="${cy+Math.sin(ha)*24}" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ma)*36}" y2="${cy+Math.sin(ma)*36}" stroke="#b3122e" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="#1a1a1a"/></g>`)}
+    else if(k==="box")E.push(`<g><rect x="${p[1]-50}" y="${p[2]}" width="100" height="70" rx="4" fill="#d9a066" stroke="currentColor" stroke-width="2"/><line x1="${p[1]-50}" y1="${p[2]+18}" x2="${p[1]+50}" y2="${p[2]+18}" stroke="currentColor"/><text x="${p[1]}" y="${p[2]+52}" font-size="13" text-anchor="middle" font-weight="700" fill="#1a1a1a">はこ</text><text class="ri" x="${p[1]}" y="${p[2]+65}" font-size="11" text-anchor="middle" font-style="italic" fill="#1a1a1a">hako</text></g>`);
+    else if(k==="table")E.push(`<g><rect x="${p[1]-80}" y="${p[2]}" width="160" height="12" rx="3" fill="#8a5a2b"/><rect x="${p[1]-72}" y="${p[2]+12}" width="8" height="70" fill="#8a5a2b"/><rect x="${p[1]+64}" y="${p[2]+12}" width="8" height="70" fill="#8a5a2b"/><text x="${p[1]}" y="${p[2]-6}" font-size="13" text-anchor="middle" font-weight="700" fill="currentColor">テーブル</text><text class="ri" x="${p[1]}" y="${p[2]-22}" font-size="11" text-anchor="middle" font-style="italic" fill="currentColor" opacity=".8">tēburu</text></g>`);
+    else if(k==="floors")E.push(`<g>${[3,2,1].map((f,i)=>`<rect x="150" y="${14+i*46}" width="150" height="44" rx="4" fill="${f===3?"#fdecee":"none"}" stroke="currentColor" stroke-width="2"/><text x="170" y="${42+i*46}" font-size="15" font-weight="700" fill="currentColor">${f}F</text>`).join("")}</g><text x="75" y="120" font-size="56" text-anchor="middle">🏬</text>`);
   });
   return `<svg class="scene" viewBox="0 0 320 194" role="img" aria-label="Dibujo para describir">${E.join("")}</svg>`;
 }
@@ -1243,7 +1243,7 @@ voc:[
 ["Verbs",[["おきます","起きます","to get up, to wake up"],["ねます","寝ます","to sleep, to go to bed"],["はたらきます","働きます","to work"],["やすみます","休みます","to rest, to be absent"],["べんきょうします","勉強します","to study"],["おわります","終わります","to finish"]]],
 ["Places",[["ぎんこう","銀行","bank"],["ゆうびんきょく","郵便局","mail"],["としょかん","図書館","library"],["びじゅつかん","美術館","art museum"],["デパート","","department store"]]],
 ["The time",[["いま","今","ahora"],["～じ","～時","~ en punto (hora)"],["～ふん","～分","~ minutes"],["はん","半","thirty (half past)"],["なんじ","何時","what time?"],["なんぷん","何分","how many minutes?"],["ごぜん","午前","a.m., in the morning"],["ごご","午後","p.m., in the afternoon"]]],
-["Times of day",[["あさ","朝","morning (early)"],["ひる","昼","noon"],["ばん","晩","noche"],["きのう","昨日","yesterday"],["きょう","今日","today"],["あした","明日","tomorrow (the next day)"],["けさ","今朝","this morning"],["こんばん","今晩","esta noche"],["まいにち","毎日","every day"],["まいあさ","毎朝","every morning"],["まいばん","毎晩","every night"],["やすみ","休み","rest, day off"],["ひるやすみ","昼休み","lunchtime"],["しけん","試験","examen"],["かいぎ","会議","meeting"]]],
+["Times of day",[["あさ","朝","morning (early)"],["ひる","昼","noon"],["ばん","晩","noche"],["きのう","昨日","yesterday"],["きょう","今日","hoy"],["あした","明日","tomorrow (the next day)"],["けさ","今朝","this morning"],["こんばん","今晩","esta noche"],["まいにち","毎日","every day"],["まいあさ","毎朝","every morning"],["まいばん","毎晩","every night"],["やすみ","休み","rest, day off"],["ひるやすみ","昼休み","lunchtime"],["しけん","試験","examen"],["かいぎ","会議","meeting"]]],
 ["Days of the week",[["げつようび","月曜日","Monday"],["かようび","火曜日","Tuesday"],["すいようび","水曜日","Wednesday"],["もくようび","木曜日","jueves"],["きんようび","金曜日","viernes"],["どようび","土曜日","Saturday"],["にちようび","日曜日","domingo"],["なんようび","何曜日","what day?"]]],
 ["Expresiones",[["～から ～まで","","desde ~ hasta ~"],["たいへんですね","大変ですね","how hard!, how tough!"],["ばんごう","番号","number"],["なんばん","何番","what number?"]]]
 ],
@@ -1282,7 +1282,7 @@ quiz:[
 {n:5,t:"Where are you going?",jt:"どこへ いきますか",
 intro:"How to say where you're going, how (by train, by bus, on foot), with whom and when, plus the months and the days of the month.",
 voc:[
-["Verbs",[["いきます","行きます","to go"],["きます","来ます","to come"],["かえります","帰ります","to go back (home or to your country)"]]],
+["Verbs",[["いきます","行きます","ir"],["きます","来ます","to come"],["かえります","帰ります","to go back (home or to your country)"]]],
 ["Places",[["がっこう","学校","school"],["スーパー","","supermercado"],["えき","駅","station"]]],
 ["Transportation",[["でんしゃ","電車","train"],["ちかてつ","地下鉄","subway"],["しんかんせん","新幹線","bullet train"],["バス","","bus"],["タクシー","","taxi"],["じてんしゃ","自転車","bicycle"],["ひこうき","飛行機","airplane"],["ふね","船","ship"],["あるいて","歩いて","on foot, walking"]]],
 ["People",[["ひと","人","person"],["ともだち","友達","amigo, amiga"],["かれ","彼","he, boyfriend"],["かのじょ","彼女","she, girlfriend"],["かぞく","家族","family"],["ひとりで","一人で","alone"]]],
@@ -1291,7 +1291,7 @@ voc:[
 ["Expresiones",[["どう いたしまして","","de nada"],["そうですね","","hmm, yes... (thinking)"],["いいですね","","great!"]]]
 ],
 gram:[
-{p:"(place) へ いきます",t:"Going to a place",d:"へ marks the destination with いきます, きます and かえります. Cuando へ is a particle, it is read <b>e</b>, no he.",
+{p:"(place) へ いきます",t:"Going to a place",d:"へ marks the destination with いきます, きます y かえります. Cuando へ is a particle, it is read <b>e</b>, no he.",
 ex:[["わたしは スーパーへ いきます。","I go to the supermarket."],["らいねん にほんへ いきます。","Next year I am going to Japan."],["ろくじに うちへ かえります。","I go home at six."]]},
 {p:"どこ(へ)も いきません",t:"I'm not going anywhere",d:"Question word + も with a negative verb means “none”. どこも = nowhere, なにも = nothing.",
 ex:[["きのう どこも いきませんでした。","Yesterday I didn't go anywhere."],["にちようび どこへも いきません。","On Sunday I'm not going anywhere."]]},
@@ -1441,7 +1441,7 @@ voc:[
 ["な-adjectives",[["ハンサム(な)","","guapo"],["きれい(な)","","pretty, clean"],["しずか(な)","静か","calm"],["にぎやか(な)","","lively, crowded"],["ゆうめい(な)","有名","famoso"],["しんせつ(な)","親切","kind"],["げんき(な)","元気","energetic, healthy"],["ひま(な)","暇","free, unoccupied"],["べんり(な)","便利","practical"],["すてき(な)","","cute, charming"]]],
 ["い-adjectives",[["おおきい","大きい","big"],["ちいさい","小さい","small"],["あたらしい","新しい","new"],["ふるい","古い","old (things)"],["いい","","bueno"],["わるい","悪い","bad"],["あつい","暑い","hot"],["さむい","寒い","cold (weather)"],["つめたい","冷たい","cold (to the touch)"],["むずかしい","難しい","difficult"],["やさしい","易しい","easy"],["たかい","高い","expensive, high"],["やすい","安い","barato"],["ひくい","低い","bajo"],["おもしろい","面白い","entertaining"],["おいしい","","tasty, delicious"],["いそがしい","忙しい","busy"],["たのしい","楽しい","fun"],["しろい","白い","white"],["くろい","黒い","black"],["あかい","赤い","rojo"],["あおい","青い","blue"]]],
 ["Nouns",[["さくら","桜","cherry tree"],["まち","町","city, town"],["たべもの","食べ物","food"],["ところ","所","place"],["りょう","寮","student dormitory"],["せいかつ","生活","daily life"],["しごと","仕事","work"]]],
-["Useful words",[["どう","","how?"],["どんな","","what type of?"],["どれ","","which? (of three or more)"],["とても","","very"],["あまり","","not very (with negative)"],["そして","","and besides"],["～が、～","","~, but ~"]]]
+["Useful words",[["どう","","how?"],["どんな","","what type of?"],["どれ","","which? (of three or more)"],["とても","","muy"],["あまり","","not very (with negative)"],["そして","","and besides"],["～が、～","","~, but ~"]]]
 ],
 gram:[
 {p:"N は な-adj です",t:"な-adjectives",d:"な-adjectives go straight with です. Negative: じゃ ありません. With a noun after it, add な: しずかな まち.",
@@ -1597,7 +1597,7 @@ L.push(
 intro:"How to count things, people and machines, how long something takes and how many times you do it.",
 voc:[
 ["Verbs",[["います","","to have (children, siblings)"],["かかります","","to take, to cost (time or money)"],["やすみます","休みます","to rest, to be absent"]]],
-["Counting things (general)",[["ひとつ","1つ","uno"],["ふたつ","2つ","two"],["みっつ","3つ","three"],["よっつ","4つ","cuatro"],["いつつ","5つ","five"],["むっつ","6つ","seis"],["ななつ","7つ","siete"],["やっつ","8つ","ocho"],["ここのつ","9つ","nine"],["とお","10","ten"],["いくつ","","how many?"]]],
+["Counting things (general)",[["ひとつ","1つ","uno"],["ふたつ","2つ","dos"],["みっつ","3つ","three"],["よっつ","4つ","cuatro"],["いつつ","5つ","five"],["むっつ","6つ","seis"],["ななつ","7つ","siete"],["やっつ","8つ","ocho"],["ここのつ","9つ","nine"],["とお","10","ten"],["いくつ","","how many?"]]],
 ["Counting people",[["ひとり","1人","one person"],["ふたり","2人","two people"],["～にん","～人","~ people (three or more)"]]],
 ["Counters",[["～だい","～台","machines and vehicles"],["～まい","～枚","flat things (paper, shirts, stamps)"],["～かい","～回","~ times"],["～ふん","～分","~ minutes"],["～じかん","～時間","~ hours (duration)"],["～にち","～日","~ days"],["～しゅうかん","～週間","~ weeks"],["～かげつ","～か月","~ months"],["～ねん","～年","~ years"]]],
 ["Things",[["りんご","","manzana"],["みかん","","mandarina"],["きって","切手","postage stamp"],["はがき","","postal"],["ふうとう","封筒","over"],["きょうだい","兄弟","siblings"],["あに","兄","my older brother"],["あね","姉","my older sister"],["がいこく","外国","abroad"]]],
@@ -1635,7 +1635,7 @@ intro:"How to talk about the past with adjectives and nouns, and how to compare 
 voc:[
 ["Adjectives",[["かんたん(な)","簡単","easy, simple"],["ちかい","近い","near"],["とおい","遠い","far"],["はやい","速い・早い","fast, early"],["おそい","遅い","slow, late"],["おおい","多い","many (with things or people)"],["すくない","少ない","pocos"],["あたたかい","暖かい","mild"],["すずしい","涼しい","fresh"],["あまい","甘い","sweet"],["からい","辛い","spicy"],["おもい","重い","pesado"],["かるい","軽い","light"]]],
 ["Seasons",[["きせつ","季節","season of the year"],["はる","春","spring"],["なつ","夏","summer"],["あき","秋","autumn"],["ふゆ","冬","winter"]]],
-["Others",[["てんき","天気","the weather"],["あめ","雨","rain"],["ゆき","雪","snow"],["くもり","曇り","cloudy"],["ホテル","","hotel"],["くうこう","空港","airport"],["うみ","海","Mar"],["せかい","世界","mundo"],["パーティー","","fiesta"],["おまつり","お祭り","festival"],["すきやき","","sukiyaki"],["さしみ","","sashimi"],["すし","","sushi"]]],
+["Others",[["てんき","天気","the weather"],["あめ","雨","rain"],["ゆき","雪","snow"],["くもり","曇り","cloudy"],["ホテル","","hotel"],["くうこう","空港","airport"],["うみ","海","mar"],["せかい","世界","mundo"],["パーティー","","fiesta"],["おまつり","お祭り","festival"],["すきやき","","sukiyaki"],["さしみ","","sashimi"],["すし","","sushi"]]],
 ["Useful words",[["どちら","","which? (of two)"],["どちらも","","both"],["いちばん","","the most"],["ずっと","","much more"],["はじめて","初めて","for the first time"]]]
 ],
 gram:[
@@ -1701,7 +1701,7 @@ quiz:[
 intro:"The て-form of verbs: to ask for something kindly, say what's happening now and offer help.",
 voc:[
 ["Verbs",[["つけます","","to turn on (light, air conditioning)"],["けします","消します","apagar"],["あけます","開けます","to open"],["しめます","閉めます","to close"],["いそぎます","急ぎます","to hurry"],["まちます","待ちます","to wait"],["もちます","持ちます","to carry, to hold"],["とります","取ります","to take, to pass (something)"],["てつだいます","手伝います","to help"],["よびます","呼びます","to call (someone)"],["はなします","話します","to speak"],["つかいます","使います","to use"],["とめます","止めます","to stop, to park"],["みせます","見せます","to show"],["おしえます","教えます","to tell (address, number)"],["すわります","座ります","to sit down"],["たちます","立ちます","to stand up"],["はいります","入ります","to enter"],["でます","出ます","to go out"],["ふります","降ります","to fall (rain, snow)"],["コピーします","","fotocopiar"]]],
-["Others",[["でんき","電気","light"],["エアコン","","air conditioning"],["パスポート","","passport"],["なまえ","名前","name"],["じゅうしょ","住所","address"],["ちず","地図","mapa"],["しお","塩","salt"],["さとう","砂糖","sugar"],["もんだい","問題","problem, question"],["こたえ","答え","respuesta"],["よみかた","読み方","way of reading"]]],
+["Others",[["でんき","電気","luz"],["エアコン","","air conditioning"],["パスポート","","passport"],["なまえ","名前","name"],["じゅうしょ","住所","address"],["ちず","地図","mapa"],["しお","塩","sal"],["さとう","砂糖","sugar"],["もんだい","問題","problem, question"],["こたえ","答え","respuesta"],["よみかた","読み方","way of reading"]]],
 ["Useful words",[["まっすぐ","","right"],["ゆっくり","","despacio"],["すぐ","","enseguida"],["また","","again"],["あとで","","after, later"],["もう すこし","","a little more"],["さあ","","okay!, let's go!"],["あれ？","","huh? (surprise)"]]]
 ],
 gram:[
@@ -1710,7 +1710,7 @@ ex:[["かきます・のみます・まちます","Group I"],["たべます・�
 {p:"て-form: group I",t:"How it's formed (I)",d:"Depending on the syllable before ます: い・ち・り → って; み・び・に → んで; き → いて; ぎ → いで; し → して. Exception: いきます → いって.",
 ex:[["かいます → かって","to buy"],["のみます → のんで","to drink"],["かきます → かいて","to write"],["いそぎます → いそいで","to hurry"],["はなします → はなして","to speak"]]},
 {p:"て-form: groups II and III",t:"How it's formed (II and III)",d:"Group II: replace ます with て. Group III: します → して, きます → きて.",
-ex:[["たべます → たべて","to eat"],["みます → みて","to see"],["します → して","to do"],["きます → きて","to come"]]},
+ex:[["たべます → たべて","to eat"],["みます → みて","ver"],["します → して","to do"],["きます → きて","to come"]]},
 {p:"V て ください",t:"Please do...",d:"A kind request or instruction. To be softer: すみませんが、～てください.",
 ex:[["ちょっと まって ください。","Please wait a moment."],["すみませんが、しおを とって ください。","Excuse me, could you pass me the salt?"],["ゆっくり はなして ください。","Please speak slowly."]]},
 {p:"V て います",t:"Be doing",d:"An action happening right now.",
@@ -1852,7 +1852,7 @@ voc:[
 ],
 gram:[
 {p:"ない-form",t:"How it's formed",d:"Group I: the syllable before ます goes from i to a + ない (かきます → かかない; if it's い, it becomes わ: かいます → かわない). Group II: ます → ない (たべない). Group III: しない, こない.",
-ex:[["のみます → のまない","to drink"],["まちます → またない","to wait"],["かいます → かわない","to buy"],["みます → みない","to see"],["きます → こない","to come"]]},
+ex:[["のみます → のまない","to drink"],["まちます → またない","to wait"],["かいます → かわない","to buy"],["みます → みない","ver"],["きます → こない","to come"]]},
 {p:"V ない で ください",t:"Please don't...",d:"ない-form + で ください: a kind request for someone not to do something.",
 ex:[["ここで しゃしんを とらないで ください。","Please don't take photos here."],["しんぱいしないで ください。","Don't worry."]]},
 {p:"V ない → なければ なりません",t:"You have to",d:"Replace ない with なければ なりません: it's mandatory.",
@@ -1883,7 +1883,7 @@ voc:[
 ],
 gram:[
 {p:"Dictionary form",t:"How it's formed",d:"It's the form that appears in the dictionary. Group I: the syllable before ます goes from i to u (かきます → かく). Group II: ます → る (たべる). Group III: する, くる.",
-ex:[["のみます → のむ","to drink"],["かいます → かう","to buy"],["まちます → まつ","to wait"],["みます → みる","to see"],["します → する","to do"]]},
+ex:[["のみます → のむ","to drink"],["かいます → かう","to buy"],["まちます → まつ","to wait"],["みます → みる","ver"],["します → する","to do"]]},
 {p:"N が できます",t:"Being able to, knowing how",d:"できます with a noun: knowing how to do something, or that something can be done.",
 ex:[["ハビエラさんは にほんごが できます。","Javiera knows Japanese."],["この ホテルで りょうがえが できます。","You can exchange money at this hotel."]]},
 {p:"V (dictionary) ことが できます",t:"Knowing how to do, being able to do",d:"With a verb: dictionary form + こと + が できます.",
@@ -2537,7 +2537,7 @@ document.head.appendChild(st);
 function box(n){
   const x=PLAN[n];if(!x)return"";
   const t=en()?T.en:T.es,i=en()?1:0;
-  let h=`<details class="plan" data-n="${n}" data-lang="${en()?"en":"is"}"><summary>${t.h}</summary>`;
+  let h=`<details class="plan" data-n="${n}" data-lang="${en()?"en":"es"}"><summary>${t.h}</summary>`;
   h+=`<h3>${t.o}</h3><ul>${x.o.map(y=>`<li>${E(y[i])}</li>`).join("")}</ul>`;
   h+=`<h3>${t.e}</h3><ul>${x.e.map(y=>`<li>${E(y[i])}</li>`).join("")}</ul>`;
   if(x.p&&x.p.length)h+=`<h3>${t.p}</h3><ul>${x.p.map(([m,a,b])=>{const lv=lvlOf(m);return`<li><a href="../n${lv}/#l${m}-gram" data-pl="${m}">${t.go} ${m} (N${lv})</a>: ${E(en()?b:a)}</li>`}).join("")}</ul>`;
@@ -2546,7 +2546,7 @@ function box(n){
 function put(){
   const b=document.querySelector("#main .hero .ajt[data-aj^='l:']");if(!b)return;
   const n=+b.dataset.aj.slice(2),hero=b.closest(".hero"),old=hero.nextElementSibling;
-  if(old&&old.classList.contains("plan")){if(+old.dataset.n===n&&old.dataset.lang===(en()?"en":"is"))return;old.remove()}
+  if(old&&old.classList.contains("plan")){if(+old.dataset.n===n&&old.dataset.lang===(en()?"en":"es"))return;old.remove()}
   const h=box(n);if(h)hero.insertAdjacentHTML("afterend",h);
 }
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-pl]");if(!a)return;
@@ -2558,7 +2558,7 @@ if(document.readyState!=="loading")go();else document.addEventListener("DOMConte
 /* --- kana → rōmaji (Hepburn, con macrones) --- */
 const K2H=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const YO={きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo",てぃ:"ti",でぃ:"di",ふぁ:"fa",ふぃ:"fi",ふぇ:"fe",ふぉ:"fo",うぃ:"wi",うぇ:"we",しぇ:"she",じぇ:"je",ちぇ:"che"};
-const KA={あ:"a",い:"i",う:"u",え:"e",お:"o",か:"ka",き:"ki",く:"ku",け:"ke",こ:"ko",さ:"sa",し:"shi",す:"su",せ:"se",そ:"so",た:"ta",ち:"chi",つ:"tsu",て:"te",と:"to",な:"na",に:"ni",ぬ:"nu",ね:"ne",の:"no",は:"ha",ひ:"hi",ふ:"fu",へ:"he",ほ:"ho",ま:"ma",み:"mi",む:"mu",め:"me",も:"mo",や:"ya",ゆ:"yu",よ:"yo",ら:"ra",り:"ri",る:"ru",れ:"re",ろ:"ro",わ:"wa",を:"o",ん:"n",が:"ga",ぎ:"gi",ぐ:"gu",げ:"ge",ご:"go",ざ:"za",じ:"ji",ず:"zu",ぜ:"ze",ぞ:"zo",だ:"da",ぢ:"ji",づ:"zu",で:"of",ど:"do",ば:"ba",び:"bi",ぶ:"bu",べ:"be",ぼ:"bo",ぱ:"pa",ぴ:"pi",ぷ:"pu",ぺ:"pe",ぽ:"po",ぁ:"a",ぃ:"i",ぅ:"u",ぇ:"e",ぉ:"o"};
+const KA={あ:"a",い:"i",う:"u",え:"e",お:"o",か:"ka",き:"ki",く:"ku",け:"ke",こ:"ko",さ:"sa",し:"shi",す:"su",せ:"se",そ:"so",た:"ta",ち:"chi",つ:"tsu",て:"te",と:"to",な:"na",に:"ni",ぬ:"nu",ね:"ne",の:"no",は:"ha",ひ:"hi",ふ:"fu",へ:"he",ほ:"ho",ま:"ma",み:"mi",む:"mu",め:"me",も:"mo",や:"ya",ゆ:"yu",よ:"yo",ら:"ra",り:"ri",る:"ru",れ:"re",ろ:"ro",わ:"wa",を:"o",ん:"n",が:"ga",ぎ:"gi",ぐ:"gu",げ:"ge",ご:"go",ざ:"za",じ:"ji",ず:"zu",ぜ:"ze",ぞ:"zo",だ:"da",ぢ:"ji",づ:"zu",で:"de",ど:"do",ば:"ba",び:"bi",ぶ:"bu",べ:"be",ぼ:"bo",ぱ:"pa",ぴ:"pi",ぷ:"pu",ぺ:"pe",ぽ:"po",ぁ:"a",ぃ:"i",ぅ:"u",ぇ:"e",ぉ:"o"};
 const MAC={a:"ā",i:"ī",u:"ū",e:"ē",o:"ō"};
 function rw(w){
   const PART={"は":"wa","へ":"e","を":"o"}; if(PART[w])return PART[w];
@@ -2577,7 +2577,7 @@ function rw(w){
 }
 const SUF=["ませんでしたか","ってば","よね","でよ","のよ","たよ","たね","でね","るよ","るね","うよ","うね","ものなら","のみならず","だけでなく","だけじゃなく","いね","いよ","だね","だよ","からでないと","からでなければ","ばかりでなく","ばかりか","ばかり","さえ","こそ","なんか","なんて","かどうか","ので","ように","なら","ほど","しか","ますね","ますよ","かも","ませんか","ましたか","ましょうか","ますか","ぐらい","だけ","より","ですが","ですか","ですよ","ですね","でしょう","だった","けど","だ","でした","です","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","が"],KEEP=new Set(["ひとりごと","まだまだ","こいびと","やっと","むだ","こども","おもいで","わかもの","わすれもの","かいもの","たべもの","のみもの","ずっと","おとしより","ふるさと","そと","ひとこと","あまいもの","ばかり","さえ","こそ","なんか","なんて","どこ","そこ","あそこ","ここ","せいと","あと","いもうと","おとうと","どうか","あとで","さようなら","なになら","よう","ように","ほど","もと","おと","たしか","むかしか","のんだ","よんだ","あそんだ","しんだ","やすんだ","すんだ","えらんだ","からだ","まだ","ただ","あいだ","やまだ","くだ","いただ","ほんだ","しまだ","はなだ","くに","おくに","こと","あに","あね","しごと","えいが","すんで","のんで","よんで","あそんで","えらんで","やすんで","しんで","よびで","くだもの","きょうと","どのくらい","はは","とても","もの","たべもの","のみもの","かいもの","まんが","ながい","じかん","この","その","あの","どの","どうも","じゃ","では","から","まで","は","も","を","の","へ","に","と","で","か","なに","いっしょに","ちょっと","きっと","もっと","ひと","あのひと","おとうと","ません","ます","ました","ませんでした","です","でした","ほんとう","ほんとうに","すぐに","いっしょ","おなじ","みんなで","ぜんぶで","じょうずに","しずかに","きれいに","げんきで","まだ","また","みどり","ふとん","まど","うで","ゆめ"]);
 const OVR={"にのっとって":"ni nottotte","ないではおかない":"naide wa okanai","ったら":"ttara","たよ":"ta yo","だよね":"da yo ne","からね":"kara ne","からな":"kara na","といい～といい":"to ii ~ to ii","なり～なり":"nari ~ nari","であれ～であれ":"de are ~ de are","というか～というか":"to iu ka ~ to iu ka","とあれば":"to areba","といえども":"to iedomo","とばかりに":"to bakari ni","というか":"to iu ka","とあって":"to atte","こととて":"koto tote","かたんが":"katan ga","かなえんが":"kanaen ga","せんがため":"sen ga tame","なきださん":"nakidasan","われん":"waren","だよ":"da yo","だね":"da ne","はおろか":"wa oroka","にあって":"ni atte","にして":"ni shite","にとどまらず":"ni todomarazu","ならいざしらず":"nara izashirazu","てからというもの":"te kara to iu mono","をおいて":"o oite","きるや":"kiru ya","おぼえるや":"oboeru ya","なるや":"naru ya","はやいか":"hayai ka","あくや":"aku ya","みるや":"miru ya","ことながら":"koto nagara","たりとも":"taritomo","いうもの":"iu mono","というもの":"to iu mono","なやんだ":"nayanda","いいこと":"ii koto","ごりように":"goriyō ni","のちほど":"nochihodo","では":"de wa","ものなら":"mono nara","ころんで":"koronde","ほんの":"honno","てんぷらや":"tenpura ya","いんしゅうんてん":"inshu unten","おもいで":"omoide","いくか":"iku ka","せいこうするか":"seikōsuru ka","ならんで":"narande","とともに":"to tomo ni","ともに":"tomo ni","もとより":"motoyori","のみならず":"nominarazu","ごちゅういください":"gochūi kudasai","でなく":"de naku","じゃなく":"ja naku","ついでに":"tsuide ni","だけでなく":"dake de naku","だけじゃなく":"dake ja naku","もので":"mono de","ずっと":"zutto","せいか":"sei ka","とはいえ":"to wa ie","つくね":"tsuku ne","げんきで":"genki de","わけではない":"wake de wa nai","わけではないけど":"wake de wa nai kedo","わけがない":"wake ga nai","わけにはいかない":"wake ni wa ikanai","べきではない":"beki de wa nai","はずがない":"hazu ga nai","ことはない":"koto wa nai","ことはないよ":"koto wa nai yo","まるで":"marude","すしや":"sushi ya","ように":"yō ni","からでないと":"kara denai to","からでなければ":"kara denakereba","ばかりでなく":"bakari denaku","おせわに":"osewa ni","ほんや":"hon ya","パンや":"pan ya","CDなどが":"CD nado ga","ですか":"desu ka"};
-function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(/^ま.*[かねよ]$/.test(x)||/^[いだたでるうの][ねよ]$/.test(x)){out.unshift(x.slice(-1));t=t.slice(0,-1);changed=true;break}const SPL={"だけでなく":["だけ","でなく"],"だけじゃなく":["だけ","じゃなく"],"からでないと":["から","でないと"],"からでなければ":["から","でなければ"],"ばかりでなく":["ばかり","でなく"],"ばかりか":["ばかり","か"],"かどうか":["か","どうか"],"ように":["よう","に"],"かも":["か","も"],"ですが":["です","が"],"ですか":["です","か"],"ですよ":["です","よ"],"ですね":["です","ね"],"では":["of","wa"],"よね":["よ","ね"]};if(SPL[x])out.unshift(...SPL[x]);else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return MRG([t,...out])}
+function splitTok(t){if(OVR[t])return[OVR[t]];const out=[];let changed=true;while(changed){changed=false;if(KEEP.has(t))break;for(const x of SUF){if(t.length>x.length&&t.endsWith(x)){if(/^ま.*[かねよ]$/.test(x)||/^[いだたでるうの][ねよ]$/.test(x)){out.unshift(x.slice(-1));t=t.slice(0,-1);changed=true;break}const SPL={"だけでなく":["だけ","でなく"],"だけじゃなく":["だけ","じゃなく"],"からでないと":["から","でないと"],"からでなければ":["から","でなければ"],"ばかりでなく":["ばかり","でなく"],"ばかりか":["ばかり","か"],"かどうか":["か","どうか"],"ように":["よう","に"],"かも":["か","も"],"ですが":["です","が"],"ですか":["です","か"],"ですよ":["です","よ"],"ですね":["です","ね"],"では":["de","wa"],"よね":["よ","ね"]};if(SPL[x])out.unshift(...SPL[x]);else out.unshift(x);t=t.slice(0,-x.length);changed=true;break}}}return MRG([t,...out])}
 const JX=new Set(["すると","それに","それで","それと","そこで","だから","ですから","ところで","ほんと","なんと","でも"]),JW=new Set(["いつでも","どこでも","だれでも","どなたでも","いつも","これから","それから","こんなに","そんなに","あんなに","どんなに","なんで","なんでも","ちゃんと","とっても","かりに","ゆえに","それなら","なるほど","それでも","できるだけ","さすが","しかも","なのに","きもの","たまに","ふと","なまけもの","すくなくとも","にせもの","いかにも","かならずしも","べつに","めったに","わざと","もしも","すでに","いっきに","としより","そっと","じょじょに","いちだんと","しっと","ちなみに","ただちに","それにしても","しろうと","くろうと","うとうと","とたんに","いっせいに","ろくに","だからこそ","たかが","いちがいに","さきほど"]),NDV=new Set(["よん","のん","あそん","やすん","しん","すん","えらん","なやん","よろこん","こん","もうしこん","すすん","ころん","しんじこん","たのん","くちずさん","にらん","まなん","かこん","つつしん","たたん","とん","ふくらん","うらん","しずん","ならん","かすん","いどん","かがん"]);
 function MRG(a){a=a.filter(Boolean);for(let i=0;i<a.length;i++){for(let k=a.length-i;k>=2;k--){const j=a.slice(i,i+k).join("");if(i===0&&(JX.has(j)?k===a.length:JW.has(j))){a.splice(i,k,j);break}}if(NDV.has(a[i])&&/^[でだ]/.test(a[i+1]||"")&&a[i+1].length<=2&&!/^(です|でし)/.test(a[i+1])){a.splice(i,2,a[i]+a[i+1])}}return a}
 const ro=s=>s.replace(/……/g," … ").replace(/([、。？！])/g,"$1 ").replace(/＿/g," ＿ ").replace(/・/g," ・ ").trim().split(/\s+/).flatMap(tok=>{const m=tok.match(/^(.*?)([、。？！…]*)$/);const parts=splitTok(m[1]).filter(Boolean).map(w=>/^[a-z ]+$/.test(w)?w:rw(w));if(m[2])parts[parts.length-1]+=rw(m[2]);return parts}).join(" ").replace(/ ([.,?!])/g,"$1");
