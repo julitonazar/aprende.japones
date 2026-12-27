@@ -206,7 +206,7 @@ function drawL(){const n=LINES.length,box=$('lin');
  <button class="say kt" data-say="${esc(t)}">🔊 Listen to the line</button>
  ${ws.length?`<h4>Words in this line</h4><div class="ws">${ws.map(v=>`<div>・ <span class="jw" lang="ja">${v.rb}</span> <span class="r">${v.ro}</span> → ${esc(v.m)}</div>`).join('')}</div>`:''}
  ${ks.length>=1?`<button class="cta" id="lQuiz">⚡ Quiz for this line</button><div id="lqz"></div>`:''}
- <details class="led"><summary>Edit this line</summary><input id="lEdit" lang="ja" value="${esc(t)}"><div class="lbtn"><button class="kt" id="lUpd">Save</button><button class="kt" id="lIns">Add a line after</button><button class="kt" id="lDel">Clear</button></div></details>
+ <details class="led"><summary>Edit this line</summary><input id="lEdit" lang="ja" value="${esc(t)}"><div class="lbtn"><button class="kt" id="lUpd">Save</button><button class="kt" id="lIns">Add a line after</button><button class="kt" id="lDel">Delete</button></div></details>
  <div class="lbtn"><button class="kt" id="lLink">🔗 Copy link to this song with my lines</button><button class="kt" id="lAll">Paste all the lyrics again</button></div><p class="mn" id="lMsg"></p>`}
 const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));

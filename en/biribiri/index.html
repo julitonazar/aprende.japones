@@ -293,7 +293,7 @@ function drawCan(){
   if(fr&&SITE.startsWith('__')){msg('This button works from your page on GitHub Pages, not inside Claude.');return}
   const base=(SITE&&!SITE.startsWith('__')?SITE:location.href.split('#')[0]);
   const url=base+'#d='+await packLines(LINES);
-  try{await navigator.clipboard.writeText(url);msg(`Link copied! Paste it in WhatsApp. (${url.length} caracteres)`)}
+  try{await navigator.clipboard.writeText(url);msg(`Link copied! Paste it in WhatsApp. (${url.length} characters)`)}
   catch(e){msg('Copy this link:<br><textarea readonly style="width:100%;height:90px">'+esc(url)+'</textarea>')}});
  const go=$('goOrig');if(go)go.addEventListener('click',()=>{ci=FICHAS.indexOf(O);selC='';freeSel=false;drawCan();try{window.scrollTo(0,0)}catch(e){}});
  const im=$('lImp');if(im)im.addEventListener('change',async()=>{const fl=im.files[0];if(!fl)return;const msg=t=>{$('lMsg').textContent=t};
