@@ -138,7 +138,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 </div></header>
 <div class="wrap">
   <p class="xmas">🌸 メリー クリスマス！ A gift from Julito for the group: lessons 100 to 124 of level N1, with quizzes.</p>
-  <nav class="tabs" id="vtabs" aria-label="Part of the lesson"><button data-v="voc">📖 Vocabulary</button><button data-v="gram">✏️ Grammar</button><button data-v="dlg">💬 Dialogue</button><button data-v="dict">🎧 Dictado</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
+  <nav class="tabs" id="vtabs" aria-label="Part of the lesson"><button data-v="voc">📖 Vocabulary</button><button data-v="gram">✏️ Grammar</button><button data-v="dlg">💬 Dialogue</button><button data-v="dict">🎧 Dictation</button><button data-v="draw">🖼️ Dibujo</button><button data-v="quiz">✅ Quiz</button></nav>
   <main id="main"></main>
 </div>
 <script src="../prog.js"></script>
@@ -2140,7 +2140,7 @@ function render(){
     D.q.map((q,i)=>{const ord=shuf(q[1].map((t,k)=>({t,ok:k===0})));return `<div class="qc dq" data-a="${ord.findIndex(o=>o.ok)}"><p class="qs">${i+1}. ${RI(q[0])}</p><div class="ops">${ord.map((o,k)=>`<button class="op dop" data-k="${k}">${esc(o.t)}</button>`).join("")}</div><div class="fb" hidden data-e="${esc(RI(q[2]))}"></div></div>`}).join("")+
     `</section><div class="next"><button class="cta" data-go="dict">To the dictation ›</button></div>`;
   }else if(cur.v==="dict"){
-    h+=`<h2 class="mh">🎧 Dictado · <span lang="ja">ディクテーション</span><small class="trom">dikutēshon</small></h2><p class="cnt">10 dictations per lesson, of words and sentences (more sentences in each new lesson). You can write in hiragana, katakana or rōmaji, and you get two tries for each one.</p><div id="dict"></div><div class="next"><button class="cta" data-go="draw">To the drawings ›</button></div>`;
+    h+=`<h2 class="mh">🎧 Dictation · <span lang="ja">ディクテーション</span><small class="trom">dikutēshon</small></h2><p class="cnt">10 dictations per lesson, of words and sentences (more sentences in each new lesson). You can write in hiragana, katakana or rōmaji, and you get two tries for each one.</p><div id="dict"></div><div class="next"><button class="cta" data-go="draw">To the drawings ›</button></div>`;
   }else if(cur.v==="draw"){
     h+=drawView(Ls.n);
   }else{h+=`<div id="quiz"></div>`}
