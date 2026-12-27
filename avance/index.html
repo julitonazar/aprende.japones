@@ -161,7 +161,7 @@ function render(){const S=ld('aj:srs',{}),J=ld('jcards',{}),t=Math.floor((Date.n
  const sd=MAN.songs.filter(s=>D['s:'+s[0]]).length;h+=`<section class="box">${bar(sd,MAN.songs.length,'Canciones estudiadas')}</section>`;
  $('app').innerHTML=h}
 /* exportar e importar */
-const KEEP=k=>/^(aj:|mnn:|jcards$|kq-|dlgMode$|litVista$)/.test(k)||/-lineas$/.test(k);
+const KEEP=k=>/^(aj:|mnn:|jcards$|kq-|dlgMode$|litVista$)/.test(k)||/-lineas$/.test(k)||k==='biri-kanji-ro';
 function dump(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(KEEP(k))o[k]=localStorage.getItem(k)}return o}
 const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s+/g,''))));
 function code(){return 'AJ1.'+b64e(JSON.stringify(dump()))}
