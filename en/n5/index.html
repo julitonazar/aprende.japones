@@ -145,7 +145,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 <script>
 /* nivel N5 */
 const LV="N5",KWS="1 a 18";
-const KW=[["一つ","ひとつ","one (thing)"],["二人","ふたり","two people"],["三月","さんがつ","March"],["四日","よっか","the 4th (day)"],["五百","ごひゃく","quinientos"],["六時","ろくじ","six o'clock"],["七つ","ななつ","seven (things)"],["八百","はっぴゃく","ochocientos"],["九月","くがつ","September"],["十日","とおか","the 10th (day)"],["百円","ひゃくえん","one hundred yen"],["千円","せんえん","one thousand yen"],["一万","いちまん","ten thousand"],["日曜日","にちようび","Sunday"],["月曜日","げつようび","Monday"],["火曜日","かようび","Tuesday"],["水","みず","water"],["木","き","tree"],["金曜日","きんようび","Friday"],["土曜日","どようび","Saturday"],["今年","ことし","this year"],["何時","なんじ","what time?"],["三十分","さんじゅっぷん","thirty minutes"],["半分","はんぶん","half"],["大きい","おおきい","big"],["小さい","ちいさい","small"],["中国","ちゅうごく","China"],["上","うえ","above"],["下","した","below"],["日本人","にほんじん","Japanese (person)"],["三人","さんにん","three people"],["入口","いりぐち","input"],["目","め","eye"],["手","て","hand"],["足","あし","foot"],["山","やま","mountain"],["川","かわ","river"],["田中","たなか","Tanaka (surname)"],["力","ちから","force"],["男の人","おとこのひと","man"],["女の子","おんなのこ","girl"],["子ども","こども","boy, child"],["本","ほん","book"],["休み","やすみ","rest, break"],["学生","がくせい","student"],["先生","せんせい","teacher"],["父","ちち","my dad"],["母","はは","my mom"],["友だち","ともだち","amigo"],["名前","なまえ","name"],["何","なに","what?"],["東","ひがし","east"],["西","にし","west"],["南","みなみ","south"],["北","きた","north"],["外国","がいこく","foreigner"],["右","みぎ","right"],["左","ひだり","left"],["前","まえ","in front"],["後ろ","うしろ","behind"],["時間","じかん","time"],["今","いま","now"],["午後","ごご","afternoon (p.m.)"],["毎日","まいにち","every day"],["天気","てんき","climate"],["元気","げんき","energetically"],["雨","あめ","rain"],["白い","しろい","white"],["長い","ながい","long"],["高い","たかい","tall, expensive"],["電車","でんしゃ","train"],["行く","いく","to go"],["来る","くる","to come"],["出口","でぐち","output"],["見る","みる","see"],["耳","みみ","ear"],["食べる","たべる","to eat"],["聞く","きく","to listen"],["読む","よむ","to read"],["書く","かく","to write"],["学校","がっこう","school"],["日本語","にほんご","Japanese language"],["話す","はなす","to speak"],["国","くに","country"],["駅","えき","station"],["店","みせ","shop"],["会社","かいしゃ","company"],["電話","でんわ","telephone"]];
+const KW=[["一つ","ひとつ","one (thing)"],["二人","ふたり","two people"],["三月","さんがつ","March"],["四日","よっか","the 4th (day)"],["五百","ごひゃく","quinientos"],["六時","ろくじ","six o'clock"],["七つ","ななつ","seven (things)"],["八百","はっぴゃく","ochocientos"],["九月","くがつ","September"],["十日","とおか","the 10th (day)"],["百円","ひゃくえん","one hundred yen"],["千円","せんえん","one thousand yen"],["一万","いちまん","ten thousand"],["日曜日","にちようび","Sunday"],["月曜日","げつようび","Monday"],["火曜日","かようび","Tuesday"],["水","みず","water"],["木","き","tree"],["金曜日","きんようび","Friday"],["土曜日","どようび","Saturday"],["今年","ことし","this year"],["何時","なんじ","what time?"],["三十分","さんじゅっぷん","thirty minutes"],["半分","はんぶん","half"],["大きい","おおきい","big"],["小さい","ちいさい","small"],["中国","ちゅうごく","China"],["上","うえ","above"],["下","した","below"],["日本人","にほんじん","Japanese (person)"],["三人","さんにん","three people"],["入口","いりぐち","input"],["目","め","eye"],["手","て","hand"],["足","あし","foot"],["山","やま","mountain"],["川","かわ","river"],["田中","たなか","Tanaka (surname)"],["力","ちから","strength"],["男の人","おとこのひと","man"],["女の子","おんなのこ","girl"],["子ども","こども","child"],["本","ほん","book"],["休み","やすみ","rest, break"],["学生","がくせい","student"],["先生","せんせい","teacher"],["父","ちち","my dad"],["母","はは","my mom"],["友だち","ともだち","amigo"],["名前","なまえ","name"],["何","なに","what?"],["東","ひがし","east"],["西","にし","west"],["南","みなみ","south"],["北","きた","north"],["外国","がいこく","foreigner"],["右","みぎ","right"],["左","ひだり","left"],["前","まえ","in front"],["後ろ","うしろ","behind"],["時間","じかん","time"],["今","いま","now"],["午後","ごご","afternoon (p.m.)"],["毎日","まいにち","every day"],["天気","てんき","climate"],["元気","げんき","energetically"],["雨","あめ","rain"],["白い","しろい","white"],["長い","ながい","long"],["高い","たかい","tall, expensive"],["電車","でんしゃ","train"],["行く","いく","to go"],["来る","くる","to come"],["出口","でぐち","output"],["見る","みる","see"],["耳","みみ","ear"],["食べる","たべる","to eat"],["聞く","きく","to listen"],["読む","よむ","to read"],["書く","かく","to write"],["学校","がっこう","school"],["日本語","にほんご","Japanese language"],["話す","はなす","to speak"],["国","くに","country"],["駅","えき","station"],["店","みせ","shop"],["会社","かいしゃ","company"],["電話","でんわ","telephone"]];
 /* Lecciones: vocabulario, explicaciones, ejemplos y preguntas propios. */
 const L=[
 {n:1,t:"Introducing yourself",jt:"じこしょうかい",
@@ -1284,7 +1284,7 @@ intro:"How to say where you're going, how (by train, by bus, on foot), with whom
 voc:[
 ["Verbs",[["いきます","行きます","to go"],["きます","来ます","to come"],["かえります","帰ります","to go back (home or to your country)"]]],
 ["Places",[["がっこう","学校","school"],["スーパー","","supermarket"],["えき","駅","station"]]],
-["Transportation",[["でんしゃ","電車","train"],["ちかてつ","地下鉄","subway"],["しんかんせん","新幹線","bullet train"],["バス","","bus"],["タクシー","","taxi"],["じてんしゃ","自転車","bicycle"],["ひこうき","飛行機","airplane"],["ふね","船","ship"],["あるいて","歩いて","on foot, walking"]]],
+["Transportation",[["でんしゃ","電車","train"],["ちかてつ","地下鉄","subway"],["しんかんせん","新幹線","bullet train"],["バス","","bus"],["タクシー","","taxi"],["じてんしゃ","自転車","bicycle"],["ひこうき","飛行機","airplane"],["ふね","船","boat"],["あるいて","歩いて","on foot, walking"]]],
 ["People",[["ひと","人","person"],["ともだち","友達","friend"],["かれ","彼","he, boyfriend"],["かのじょ","彼女","she, girlfriend"],["かぞく","家族","family"],["ひとりで","一人で","alone"]]],
 ["Weeks, months and years",[["せんしゅう","先週","last week"],["こんしゅう","今週","this week"],["らいしゅう","来週","next week"],["せんげつ","先月","last month"],["こんげつ","今月","this month"],["らいげつ","来月","next month"],["きょねん","去年","last year"],["ことし","今年","this year"],["らいねん","来年","next year"],["～がつ","～月","mes ~ (ろくがつ = junio)"],["なんがつ","何月","what month?"],["いつ","","when?"],["たんじょうび","誕生日","birthday"]]],
 ["Days of the month",[["ついたち","1日","the 1st (day)"],["ふつか","2日","the 2nd (day)"],["みっか","3日","the 3rd (day)"],["よっか","4日","the 4th (day)"],["いつか","5日","the 5th (day)"],["むいか","6日","the 6th (day)"],["なのか","7日","the 7th (day)"],["ようか","8日","the 8th (day)"],["ここのか","9日","the 9th (day)"],["とおか","10日","the 10th (day)"],["はつか","20日","the 20th (day)"],["なんにち","何日","what day of the month?"]]],
@@ -1441,7 +1441,7 @@ voc:[
 ["な-adjectives",[["ハンサム(な)","","handsome"],["きれい(な)","","pretty, clean"],["しずか(な)","静か","calm"],["にぎやか(な)","","lively, crowded"],["ゆうめい(な)","有名","famous"],["しんせつ(な)","親切","kind"],["げんき(な)","元気","energetic, healthy"],["ひま(な)","暇","free, unoccupied"],["べんり(な)","便利","practical"],["すてき(な)","","cute, charming"]]],
 ["い-adjectives",[["おおきい","大きい","big"],["ちいさい","小さい","small"],["あたらしい","新しい","new"],["ふるい","古い","old (things)"],["いい","","good"],["わるい","悪い","bad"],["あつい","暑い","hot"],["さむい","寒い","cold (weather)"],["つめたい","冷たい","cold (to the touch)"],["むずかしい","難しい","difficult"],["やさしい","易しい","easy"],["たかい","高い","expensive, high"],["やすい","安い","cheap"],["ひくい","低い","low"],["おもしろい","面白い","entertaining"],["おいしい","","tasty, delicious"],["いそがしい","忙しい","busy"],["たのしい","楽しい","fun"],["しろい","白い","white"],["くろい","黒い","black"],["あかい","赤い","net"],["あおい","青い","blue"]]],
 ["Nouns",[["さくら","桜","cherry tree"],["まち","町","city, town"],["たべもの","食べ物","food"],["ところ","所","place"],["りょう","寮","student dormitory"],["せいかつ","生活","daily life"],["しごと","仕事","work"]]],
-["Useful words",[["どう","","how?"],["どんな","","what type of?"],["どれ","","which? (of three or more)"],["とても","","very"],["あまり","","not very (with negative)"],["そして","","and besides"],["～が、～","","~, but ~"]]]
+["Useful words",[["どう","","how?"],["どんな","","what type of?"],["どれ","","which? (of three or more)"],["とても","","very"],["あまり","","not very (with negative)"],["そして","","and"],["～が、～","","~, but ~"]]]
 ],
 gram:[
 {p:"N は な-adj です",t:"な-adjectives",d:"な-adjectives go straight with です. Negative: じゃ ありません. With a noun after it, add な: しずかな まち.",
@@ -1514,7 +1514,7 @@ quiz:[
 intro:"How to say that something or someone is in a place, and exactly where: above, below, in front, beside, between...",
 voc:[
 ["Verbs",[["あります","","to be, there is (things)"],["います","","to be, there is (people and animals)"]]],
-["People and animals",[["おとこの ひと","男の人","man"],["おんなの ひと","女の人","woman"],["おとこの こ","男の子","boy, child"],["おんなの こ","女の子","girl"],["いぬ","犬","dog"],["ねこ","猫","cat"],["パンダ","","panda"],["ぞう","象","elephant"]]],
+["People and animals",[["おとこの ひと","男の人","man"],["おんなの ひと","女の人","woman"],["おとこの こ","男の子","child"],["おんなの こ","女の子","girl"],["いぬ","犬","dog"],["ねこ","猫","cat"],["パンダ","","panda"],["ぞう","象","elephant"]]],
 ["Things",[["き","木","tree"],["もの","物","thing"],["でんち","電池","battery"],["はこ","箱","box"],["れいぞうこ","冷蔵庫","refrigerator"],["テーブル","","table"],["ベッド","","bed"],["たな","棚","shelf"],["ドア","","door"],["まど","窓","window"]]],
 ["Places",[["ポスト","","mailbox"],["ビル","","building"],["コンビニ","","convenience store"],["こうえん","公園","park"],["きっさてん","喫茶店","coffee"],["のりば","乗り場","stop, platform"],["けん","県","prefecture"]]],
 ["Positions",[["うえ","上","above, on top"],["した","下","below, under"],["まえ","前","forward"],["うしろ","","behind, back"],["みぎ","右","right"],["ひだり","左","left"],["なか","中","inside"],["そと","外","outside"],["となり","隣","next to (of the same kind)"],["ちかく","近く","near"],["あいだ","間","between"]]],
@@ -1700,8 +1700,8 @@ quiz:[
 {n:14,t:"The て-form",jt:"てフォーム",
 intro:"The て-form of verbs: to ask for something kindly, say what's happening now and offer help.",
 voc:[
-["Verbs",[["つけます","","to turn on (light, air conditioning)"],["けします","消します","to turn off"],["あけます","開けます","to open"],["しめます","閉めます","to close"],["いそぎます","急ぎます","to hurry"],["まちます","待ちます","to wait"],["もちます","持ちます","to carry, to hold"],["とります","取ります","to take, to pass (something)"],["てつだいます","手伝います","to help"],["よびます","呼びます","to call (someone)"],["はなします","話します","to speak"],["つかいます","使います","to use"],["とめます","止めます","to stop, to park"],["みせます","見せます","to show"],["おしえます","教えます","to tell (address, number)"],["すわります","座ります","to sit down"],["たちます","立ちます","to stand up"],["はいります","入ります","to enter"],["でます","出ます","to go out"],["ふります","降ります","to fall (rain, snow)"],["コピーします","","to photocopy"]]],
-["Others",[["でんき","電気","light"],["エアコン","","air conditioning"],["パスポート","","passport"],["なまえ","名前","name"],["じゅうしょ","住所","address"],["ちず","地図","map"],["しお","塩","salt"],["さとう","砂糖","sugar"],["もんだい","問題","problem, question"],["こたえ","答え","response"],["よみかた","読み方","way of reading"]]],
+["Verbs",[["つけます","","to turn on (light, air conditioning)"],["けします","消します","to turn off"],["あけます","開けます","to open"],["しめます","閉めます","to close"],["いそぎます","急ぎます","to hurry"],["まちます","待ちます","to wait"],["もちます","持ちます","to carry, to hold"],["とります","取ります","to take, to pass (something)"],["てつだいます","手伝います","to help"],["よびます","呼びます","to call (someone)"],["はなします","話します","to speak"],["つかいます","使います","use"],["とめます","止めます","to stop, to park"],["みせます","見せます","to show"],["おしえます","教えます","to tell (address, number)"],["すわります","座ります","to sit down"],["たちます","立ちます","to stand up"],["はいります","入ります","enter"],["でます","出ます","to go out"],["ふります","降ります","to fall (rain, snow)"],["コピーします","","to photocopy"]]],
+["Others",[["でんき","電気","light"],["エアコン","","air conditioning"],["パスポート","","passport"],["なまえ","名前","name"],["じゅうしょ","住所","direction"],["ちず","地図","map"],["しお","塩","salt"],["さとう","砂糖","sugar"],["もんだい","問題","problem, question"],["こたえ","答え","response"],["よみかた","読み方","way of reading"]]],
 ["Useful words",[["まっすぐ","","right"],["ゆっくり","","slowly"],["すぐ","","right away"],["また","","again"],["あとで","","after, later"],["もう すこし","","a little more"],["さあ","","okay!, let's go!"],["あれ？","","huh? (surprise)"]]]
 ],
 gram:[
@@ -1782,7 +1782,7 @@ L.push(
 intro:"How to ask for permission, say something can't be done, and talk about things that stay that way: where you live, what you do.",
 voc:[
 ["Verbs",[["おきます","置きます","to put, to leave"],["つくります","作ります","to make, to manufacture, to cook"],["うります","売ります","to sell"],["しります","知ります","to get to know, to find out"],["すみます","住みます","to live (in a place)"],["けんきゅうします","研究します","to investigate"],["たばこを すいます","","smoking"],["しゃしんを とります","写真を撮ります","to take a photo"]]],
-["Things and places",[["しりょう","資料","documents, materials"],["カタログ","","catalog"],["じこくひょう","時刻表","timetable (trains)"],["ふく","服","clothes"],["せいひん","製品","product"],["ソフト","","program (computer)"],["でんしじしょ","電子辞書","electronic dictionary"],["けいざい","経済","economy"],["しやくしょ","市役所","city office"],["こうこう","高校","high school"],["はいしゃ","歯医者","dentist"]]],
+["Things and places",[["しりょう","資料","documents, materials"],["カタログ","","catalog"],["じこくひょう","時刻表","timetable (trains)"],["ふく","服","clothing"],["せいひん","製品","product"],["ソフト","","program (computer)"],["でんしじしょ","電子辞書","electronic dictionary"],["けいざい","経済","economy"],["しやくしょ","市役所","city office"],["こうこう","高校","high school"],["はいしゃ","歯医者","dentist"]]],
 ["People",[["どくしん","独身","single"],["かぞく","家族","family"]]],
 ["Useful words",[["すみません","","sorry, excuse me"],["とくに","特に","especially"],["ごかぞく","ご家族","your family (another person's)"],["いらっしゃいます","","to be (respectful form of います)"]]]
 ],
@@ -2012,7 +2012,7 @@ quiz:[
 {s:"A friend asks you “コーヒー のむ？” and you want to say no. What do you answer?",o:["ううん、のまない。","うん、のむ。","いいえ、のみません です。","ううん、のむ。"],jo:1,e:"ううん = no (informal)."},
 {s:"How do you ask a friend “are you free tomorrow?”",o:["あした ひま？","あした ひまだか？","あした ひまですか か？","あした ひまだ？"],jo:1,e:"With nouns and な-adjectives, drop だ in the question."},
 {s:"What does “けど” mean?",o:["but (informal)","because","then","also"],e:"けど = but."},
-{s:"What does “いります” mean?",o:["to need","to enter","to be","say"],e:"いります = to need."},
+{s:"What does “いります” mean?",o:["to need","enter","to be","say"],e:"いります = to need."},
 {s:"Who would you use the plain form with?",o:["with a friend","with a teacher","with a client","with someone you just met"],e:"Forma simple = trust."}
 ]},
 {n:21,t:"What I think",jt:"そう おもいます",
@@ -2183,7 +2183,7 @@ quiz:[
 {n:25,t:"If it rains...",jt:"あめが ふったら",
 intro:"The last lesson of N5: how to say “if...”, “when ... is done...” and “even if...”.",
 voc:[
-["Verbs",[["かんがえます","考えます","to think, to consider"],["つきます","着きます","to arrive"],["りゅうがくします","留学します","to study abroad"],["とります","取ります","to turn (an age)"],["がんばります","頑張ります","to make an effort"]]],
+["Verbs",[["かんがえます","考えます","to think, to consider"],["つきます","着きます","arrive"],["りゅうがくします","留学します","to study abroad"],["とります","取ります","to turn (an age)"],["がんばります","頑張ります","to make an effort"]]],
 ["Things",[["いなか","田舎","countryside, village"],["たいしかん","大使館","embassy"],["グループ","","group"],["チャンス","","opportunity"],["おく","億","one hundred million"],["てんきん","転勤","job transfer"],["こと","","thing, matter"],["いっぱい のみましょう","一杯飲みましょう","let's grab a drink"]]],
 ["Useful words",[["もし","","if (reinforces ～たら)"],["いくら","","no matter how much (with ～ても)"],["いろいろ","","various things"],["おせわに なりました","お世話になりました","thanks for everything"],["どうぞ おげんきで","どうぞお元気で","take care, be well"]]]
 ],
