@@ -144,7 +144,7 @@ function groups(){const g={lv:{},les:{},kw:{},area:{},song:{},lect:{}};
   else if(m=t.match(/^(?:Canción|Song) · (.+)$/))add(g.song,m[1]);
   else{const a=t.split(' · ')[0];if(a)add(g.area,a)}}));
  for(const o of Object.values(g))for(const k in o)o[k]=[...new Set(o[k])];return g}
-const srt=(a,b)=>{const la=(a.match(/N(\d)/)||[0,9])[1],lb=(b.match(/N(\d)/)||[0,9])[1];return lb-la||num(a)-num(b)||a.localeCompare(b,'es')};
+const srt=(a,b)=>{const la=(a.match(/N(\d)/)||[0,9])[1],lb=(b.match(/N(\d)/)||[0,9])[1];return lb-la||num(a)-num(b)||a.localeCompare(b,'is')};
 const num=s=>+(String(s).match(/\d+/g)||[0]).pop();
 const DECKS={due:'Everything due today',err:'My mistakes from quizzes and exams',lv:'A JLPT level',les:'A lesson',kw:'A week of kanji',area:'An area or section',song:'A song',lect:'The readings of a level'};
 const MODES={je:'Japanese → English',ej:'English → Japanese',kr:'Kanji → reading'};
@@ -184,13 +184,13 @@ function front(it){if(it.j){const x=jc()[it.j];return{f:`<p class="qq">${E(x.f)}
  if(it.m==='ej')return{f:`<p class="mn">How do you say it in Japanese?</p><p class="big">${E(e[3])}</p>`,b:full,say:e[0]||e[1],sayBack:1};
  if(it.m==='kr')return{f:`<p class="mn">¿How do you read?</p><div class="dk xl" lang="ja">${E(e[0])}</div>`,b:full,say:e[1],sayBack:1};
  return{f:`<p class="mn">What does it mean?</p>${e[0]?`<div class="dk xl" lang="ja">${E(e[0])}</div>`:`<div class="dk xl" lang="ja">${E(e[1])}</div>`}`,b:full,say:e[0]||e[1]}}
-function ivl(it,g){if(it.j){const x=jc()[it.j];const b=g===0?0:g===1?x.box:g===2?Math.min(5,x.box+1):Math.min(5,x.box+2);return g===0?'ahora':g===1?Math.max(1,Math.round(IV[b]/2||1))+' d':IV[b]+' d'}
- const x=srs()[keyOf(it.i,it.m)]||[2.5,0,0,0,0];const n=sm2(x,g);return g===0?'ahora':n[1]+' d'}
+function ivl(it,g){if(it.j){const x=jc()[it.j];const b=g===0?0:g===1?x.box:g===2?Math.min(5,x.box+1):Math.min(5,x.box+2);return g===0?'now':g===1?Math.max(1,Math.round(IV[b]/2||1))+' d':IV[b]+' d'}
+ const x=srs()[keyOf(it.i,it.m)]||[2.5,0,0,0,0];const n=sm2(x,g);return g===0?'now':n[1]+' d'}
 function sm2(x,g){let [ef,iv,rep,due,lap]=x;const qv=[1,3,4,5][g];
  if(g===0){rep=0;iv=0;lap++}else{rep++;iv=rep===1?(g===3?3:1):rep===2?(g===1?3:6):Math.round(iv*(g===1?1.2:g===3?ef*1.3:ef))}
  ef=Math.max(1.3,ef+(0.1-(5-qv)*(0.08+(5-qv)*0.02)));return[+ef.toFixed(2),iv,rep,dn()+iv,lap]}
 function card(){const it=RUN.q[RUN.n];if(!it){done();return}const c=front(it);
- $('app').innerHTML=`<div class="prog"><span>${RUN.n+1} / ${RUN.q.length}</span><span class="bar"><i style="width:${RUN.n/RUN.q.length*100}%"></i></span><span>${it.nw?'nueva':it.j?'error':'repaso'}</span></div>
+ $('app').innerHTML=`<div class="prog"><span>${RUN.n+1} / ${RUN.q.length}</span><span class="bar"><i style="width:${RUN.n/RUN.q.length*100}%"></i></span><span>${it.nw?'nueva':it.j?'error':'review'}</span></div>
  <section class="box fc">${c.f}${c.say&&!c.sayBack?`<button class="say" data-say="${E(c.say)}" aria-label="Listen">🔊</button>`:''}<div id="back" hidden><hr>${c.b}${c.say?`<button class="say" data-say="${E(c.say)}" aria-label="Listen">🔊</button>`:''}</div>
  <div class="next"><button class="cta" id="show">Show answer</button></div><div class="grade" id="gr" hidden>${['Again','Hard','Good','Easy'].map((t,g)=>`<button class="gb g${g}" data-g="${g}"><b>${t}</b><small>${ivl(it,g)}</small></button>`).join('')}</div></section>`;
  $('show').onclick=()=>{$('back').hidden=false;$('gr').hidden=false;$('show').parentNode.remove();if(c.sayBack&&c.say)say(c.say)};
