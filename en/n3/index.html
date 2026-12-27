@@ -501,7 +501,7 @@ const XQ=[
 {s:"Complete (informal): “They say the exam is hard”.",j:"しけん、むずかしい＿。",o:["って","っけ","なんて","っぽい"],jo:1,e:"って = they say."},
 {s:"What does って do in “すきやきって どんな りょうり？”?",o:["Marks the topic, just like wa (informal).","Quotes what someone said.","Expresses contempt.","Asks about a memory."],e:"N って = informal topic, like は."},
 {s:"What does “ベンハさんが りょうりを するなんて、びっくり！” express?",o:["Surprise that Benja cooks.","Benja wants to cook.","They say Benja cooks.","Benja used to cook."],e:"なんて = sorpresa."},
-{s:"What is the formal version of “あした あめだって”?",o:["あしたは あめだ そうです。","あしたは あめだっけ。","あしたは あめなんて。","あしたは あめっぽい。"],jo:1,e:"って (informal) = そうです (formal)."},
+{s:"What is the formal version of “あした あめだって”?",o:["あしたは あめだ そうです。","あしたは あめだっけ。","あしたは あめなんて。","あしたは あめっぽい。"],jo:1,e:"って (casual) = そうです (formal)."},
 {s:"What does “なんだか” mean?",o:["I don't know why","really","it can't be","now that I think about it"],e:"なんだか さびしい = somehow, I feel sad."},
 {s:"What does “しめきり” mean?",o:["deadline","birthday","celebration","entrance exam"],e:"しめきり = deadline."},
 // 70 ものだ / ことだ / もので
@@ -1748,7 +1748,7 @@ gram:[
 {p:"～っけ",t:"What was... again?",d:"To ask about something you forgot or confirm a memory. Goes with だ/た: なんだっけ, いつだっけ, ～たっけ.",
 ex:[["あの ひとの なまえ、なんだっけ。","What was the name of that person?"],["しめきりは あしただったっけ。","The deadline was tomorrow, right?"],["この えいが、まえに みたっけ。","Did we watch this movie before?"]]},
 {p:"～って (= そうだ / と いう)",t:"They say that..., they said that...",d:"Informal way of quoting what you heard.",
-ex:[["フランさん、きょう こないって。","Fran said she's not coming today."],["あした あめだって。","They say it'll rain tomorrow."]]},
+ex:[["フランさん、きょう こないって。","Fran said she's not coming today."],["あした あめだって。","I hear it will rain tomorrow."]]},
 {p:"N って",t:"That thing about..., what is...?",d:"Marks the topic informally, like は, especially to define or ask.",
 ex:[["「おせち」って なんですか。","What's this “osechi” thing?"],["にほんごって、ほんとうに おもしろいね。","Japanese really is fun."]]},
 {p:"～なんて",t:"What..., things like...",d:"Surprise or contempt for something. Also: N なんて = things like.",
@@ -1828,7 +1828,7 @@ Object.assign(DRAW,{
  {s:[["e",100,112,60,"🧑"],["t",220,108,"なまえ？",18]],ans:["あの ひとの なまえ、なんだっけ。"],es:"What was the name of that person?",h:"Tries to remember the name (っけ)."},
  {s:[["e",100,112,60,"📅"],["t",220,108,"あした？",18]],ans:["しめきりは あしただったっけ。"],es:"The deadline was tomorrow, right?",h:"Confirms the deadline (っけ)."},
  {s:[["e",100,112,60,"🙅"],["t",220,108,"フラン",18]],ans:["フランさん、きょう こないって。"],es:"Fran said she's not coming today.",h:"Reports what Fran said (って)."},
- {s:[["e",100,112,60,"🌧️"],["t",220,108,"あした",18]],ans:["あした あめだって。"],es:"They say it'll rain tomorrow.",h:"What they say about the weather (だって)."},
+ {s:[["e",100,112,60,"🌧️"],["t",220,108,"あした",18]],ans:["あした あめだって。"],es:"I hear it will rain tomorrow.",h:"What they say about the weather (だって)."},
  {s:[["e",100,112,60,"🍱"],["t",220,108,"おせち？",18]],ans:["「おせち」って なんですか。","おせちって なんですか。"],es:"What's this “osechi” thing?",h:"Asks what it is (って)."},
  {s:[["e",100,112,60,"📝"],["t",220,108,"😤",30]],ans:["しけんなんて、だいきらい。"],es:"I hate things like exams.",h:"What you hate (なんて)."}],
 70:[
@@ -2237,7 +2237,7 @@ const LVL={5:[1,25],4:[26,50],3:[51,74],2:[75,99],1:[100,124]};
 const lvlOf=n=>+Object.keys(LVL).find(k=>n>=LVL[k][0]&&n<=LVL[k][1]);
 const here=lvlOf(L[0].n);
 const en=()=>/^en/i.test(document.documentElement.lang||"");
-const T={es:{h:"🎯 Lesson plan",o:"By the end you will be able to",e:"Common mistakes",p:"Review first",go:"Go to lesson"},
+const T={es:{h:"🎯 Lesson plan",o:"By the end you will be able to",e:"Common mistakes",p:"Review first",go:"Go to the lesson"},
          en:{h:"🎯 Lesson plan",o:"By the end you will be able to",e:"Common mistakes",p:"Review first",go:"Go to lesson"}};
 const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const st=document.createElement("style");
