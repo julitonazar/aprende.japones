@@ -259,7 +259,7 @@ function card(c){const z=$("kcard"),k=K[c];if(!k){z.innerHTML=`<p class="hint">$
   ${sim.length?`<dt>${esc(T.sim)}</dt><dd>${sim.map(o=>kl(o,K[o].m)).join("")}</dd>`:""}
   ${k.ws.length?`<dt>${esc(T.words)}</dt><dd><ul class="exl">${k.ws.map(w=>`<li><div class="bt"><span class="j" lang="ja">${esc(w.w)}</span><span class="r">${esc(w.k)} · ${esc(ro(w.k))}</span><span class="m">${esc(w.es)}</span></div><button class="kt say" data-say="${esc(w.w)}" aria-label="${esc(T.play)}">🔊</button></li>`).join("")}</ul></dd>`:""}
   <dt>${esc(T.week)}</dt><dd><a href="../kanji/">${k.wk}</a></dd></dl></div>`}
-$("kx").oninput=()=>{const c=[...$("kx").value.trim()].find(x=>/[\u4e00-\u9fff]/.test(x));if(c)card(c)};card("語");
+$("kx").oninput=()=>{const c=[...$("kx").value.trim()].find(x=>/[\u4e00-\u9fff]/.test(x));if(c)card(c)};{const h=decodeURIComponent(location.hash.slice(1));const c0=K[h]?h:"語";$("kx").value=c0;card(c0)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-kx]");if(!b)return;const c=b.dataset.kx;if(K[c]){$("kx").value=c;card(c);document.querySelector('[data-k="kp-x"]').open=true;$("kx").scrollIntoView({block:"center"})}});
 $("radl").innerHTML=RADS.filter(r=>r.n>=2).map(r=>`<button data-rad="${esc(r.r)}" lang="ja">${esc(r.f)}<small> ${r.n}</small></button>`).join("");
 $("radl").onclick=e=>{const b=e.target.closest("[data-rad]");if(!b)return;const r=RADS.find(x=>x.r===b.dataset.rad);const ks=Object.keys(K).filter(c=>K[c].r===r.r);
