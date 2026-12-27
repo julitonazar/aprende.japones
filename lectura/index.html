@@ -262,7 +262,7 @@ function open_(s){const d=TX.find(x=>x.s===s);cur=d;t0=0;const app=$("app");
   <div class="ctl"><span>${esc(T.fur)}</span> <span class="fl" style="display:inline-flex">${[["on",T.fon],["off",T.foff],["tap",T.ftap]].map(([k,l])=>`<button data-fu="${k}" aria-pressed="${k===FU}">${esc(l)}</button>`).join("")}</span></div>
   <p><button class="cta" id="tm">${esc(T.tstart)}</button> <button class="kt" id="rd">${esc(T.read)}</button></p><p id="spd" class="hint" hidden></p>
   <p class="hint">${esc(T.tap)}</p>
-  <div class="rt" lang="ja">${d.l.map((line,i)=>{const m=line.match(/^([^：\s]{1,8})：\s*/);const sp=m?`<span class="sp">${esc(m[1])}：</span> `:"";const rest=m?line.slice(m[0].length):line;
+  <div class="rt" lang="ja">${d.l.map((line,i)=>{const m=line.match(/^([^：\s]{1,16})：\s*/);const sp=m?`<span class="sp">${rub(m[1])}：</span> `:"";const rest=m?line.slice(m[0].length):line;
     return `<p data-i="${i}">${sp}${rest.split(/\s+/).map(tk=>`<span class="tk" data-t="${esc(strip(tk))}">${rub(tk)}</span>`).join("")}</p><details class="tr"><summary>${esc(T.trans)}</summary><p>${esc(d.te[i]||"")}</p></details>`}).join("")}</div>
   <div id="pop" class="pop" hidden></div>
   <details class="mod" open><summary><h2>${esc(T.vocab)}</h2></summary><div><ul class="exl">${d.v.map(([w,m],i)=>`<li><div class="bt"><span class="j" lang="ja">${rub(w)}</span><span class="r">${esc(kana(w))} · ${esc(ro(kana(w)))}</span><span class="m">${esc(m)}</span></div><button class="kt" data-av="${i}">${esc(T.add)}</button></li>`).join("")}</ul><p><button class="kt" id="addall">${esc(T.addall)}</button></p></div></details>
@@ -287,7 +287,7 @@ function open_(s){const d=TX.find(x=>x.s===s);cur=d;t0=0;const app=$("app");
   let playing=false;$("rd").onclick=()=>{const b=$("rd");if(playing||!("speechSynthesis" in window)){speechSynthesis&&speechSynthesis.cancel();playing=false;b.textContent=T.read;app.querySelectorAll(".rt p.cur").forEach(x=>x.classList.remove("cur"));return}
     playing=true;b.textContent=T.stop;const v=JV.best(),ps=[...app.querySelectorAll(".rt > p")];let i=0;
     const nx=()=>{ps.forEach(p=>p.classList.remove("cur"));if(!playing||i>=ps.length){playing=false;b.textContent=T.read;return}const p=ps[i];p.classList.add("cur");
-      const u=new SpeechSynthesisUtterance(kana(d.l[+p.dataset.i].replace(/^[^：\s]{1,8}：\s*/,"")));u.lang="ja-JP";if(v)u.voice=v;u.rate=RATE[SPD]||1;u.onend=()=>{i++;nx()};u.onerror=()=>{playing=false;b.textContent=T.read;p.classList.remove("cur")};speechSynthesis.speak(u)};
+      const u=new SpeechSynthesisUtterance(kana(d.l[+p.dataset.i].replace(/^[^：\s]{1,16}：\s*/,"")));u.lang="ja-JP";if(v)u.voice=v;u.rate=RATE[SPD]||1;u.onend=()=>{i++;nx()};u.onerror=()=>{playing=false;b.textContent=T.read;p.classList.remove("cur")};speechSynthesis.speak(u)};
     speechSynthesis.cancel();nx()};
   $("qc").onclick=()=>{let ok=0;d.q.forEach(([q,o,a],i)=>{const f=app.querySelectorAll(".qf")[i],c=f.querySelector("input:checked");f.querySelectorAll("label").forEach((l,j)=>{l.style.fontWeight=j===a?"800":"";l.style.color=j===a?"var(--ok,#2e7d32)":(c&&+c.value===j?"var(--bad,#c62828)":"")});if(c&&+c.value===a)ok++});$("qr").textContent=`${ok} / ${d.q.length} ${T.right}`};
   app.scrollIntoView()}
