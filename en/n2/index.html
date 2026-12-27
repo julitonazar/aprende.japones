@@ -285,7 +285,7 @@ function checkDict(){
     if(good&&DQ.tries===1)DQ.ok++;if(!good||DQ.tries>1)DQ.miss.push(it);
     DECK.add("d:"+it.j,{f:"🎧 Listen and write. Hint: "+it.es,b:it.j+(it.kj?" "+it.kj:"")+" · "+ro(it.j)+" · "+it.es,say:it.j,src:"Dictation lesson "+cur.l,keepGood:1},good&&DQ.tries===1);
     $("dIn").disabled=true;$("dChk").disabled=true;
-    fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… It was:"}</b>${JP(it.j)}${it.kj?`<span class="kjw" lang="ja">${esc(it.kj)}</span>`:""}<span class="es">${esc(it.es)}</span><div><button class="cta" id="dNx">${DQ.i+1<DQ.items.length?"Siguiente ›":"See my score ›"}</button></div>`;
+    fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… It was:"}</b>${JP(it.j)}${it.kj?`<span class="kjw" lang="ja">${esc(it.kj)}</span>`:""}<span class="es">${esc(it.es)}</span><div><button class="cta" id="dNx">${DQ.i+1<DQ.items.length?"Next ›":"See my score ›"}</button></div>`;
     $("dNx").onclick=()=>{DQ.i++;DQ.tries=0;DQ.i<DQ.items.length?drawDict():doneDict()};$("dNx").focus();
   }else{fb.innerHTML=`<b>Casi.</b> Listen to it again (try 🐢) and try again.`;$("dIn").select()}
 }
@@ -2433,7 +2433,7 @@ function answer(k){
   q.got=good;if(good)Q.ok++;else Q.miss.push(q);
   DECK.add("q:"+(q.vk?q.o[0]:q.s+"|"+(q.j||"")),{f:q.s+(q.j?" "+q.j:""),b:q.o[0]+(q.jo?" ("+ro(q.o[0])+")":"")+" · "+q.e,say:q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""),src:Q.l==="x"?"Exam "+LV+" version "+Q.v:Q.l==="r"?"Review quiz":"Lesson quiz "+Q.l,say:q.say||(q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""))},good);
   const fb=$("fb");fb.hidden=false;fb.className="fb "+(good?"g":"b");
-  fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… That wasn't it."}</b> ${RI(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Siguiente ›":"See my score ›"}</button></div>`;
+  fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… That wasn't it."}</b> ${RI(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Next ›":"See my score ›"}</button></div>`;
   $("nx").onclick=()=>{Q.i++;Q.i<Q.qs.length?drawQ():done()};$("nx").focus();
 }
 function done(){

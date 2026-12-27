@@ -211,7 +211,7 @@ voc:[
 ["これ","","this (near me)"],["それ","","that (near you)"],["あれ","","that (far from both)"],
 ["この ～","","this ~"],["その ～","","that ~"],["あの ～","","that ~ (over there)"],["なん","何","what"],["そう","","like this, so"]]],
 ["Things",[
-["ほん","本","book"],["じしょ","辞書","dictionary"],["ざっし","雑誌","magazine"],["しんぶん","新聞","daily"],["ノート","","notebook"],
+["ほん","本","book"],["じしょ","辞書","dictionary"],["ざっし","雑誌","magazine"],["しんぶん","新聞","newspaper"],["ノート","","notebook"],
 ["てちょう","手帳","planner"],["めいし","名刺","business card"],["カード","","card"],["えんぴつ","鉛筆","graphite pencil"],
 ["ボールペン","","ballpoint pen"],["シャープペンシル","","mechanical pencil"],["かぎ","鍵","key"],["とけい","時計","clock"],["かさ","傘","umbrella"],
 ["かばん","","bag, backpack"],["シーディー","CD","CD"],["テレビ","","TV set"],["ラジオ","","radius"],["カメラ","","camera"],
@@ -221,7 +221,7 @@ voc:[
 ["えいご","英語","English"],["にほんご","日本語","Japanese"],["～ご","～語","~ language (スペインご = Spanish)"]]],
 ["Expressions",[
 ["あのう","","um... (to start talking politely)"],["えっ","","huh? (surprise)"],["どうぞ","","here you go, go ahead"],
-["どうも ありがとう ございます","","thank you very much"],["そうですか","","ah, I see"],["ちがいます","違います","no, that's wrong, it's not so"],["あ","","ah!"],
+["どうも ありがとう ございます","","thank you very much"],["そうですか","","oh, I see"],["ちがいます","違います","no, that's wrong, it's not so"],["あ","","ah!"],
 ["これから おせわに なります","これからお世話になります","I'll be counting on your help from now on"],["こちらこそ よろしく","","the pleasure is mine"]]]
 ],
 gram:[
@@ -445,7 +445,7 @@ function checkDict(){
     if(good&&DQ.tries===1)DQ.ok++;if(!good||DQ.tries>1)DQ.miss.push(it);
     DECK.add("d:"+it.j,{f:"🎧 Listen and write. Hint: "+it.es,b:it.j+(it.kj?" "+it.kj:"")+" · "+ro(it.j)+" · "+it.es,say:it.j,src:"Dictation lesson "+cur.l,keepGood:1},good&&DQ.tries===1);
     $("dIn").disabled=true;$("dChk").disabled=true;
-    fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… It was:"}</b>${JP(it.j)}${it.kj?`<span class="kjw" lang="ja">${esc(it.kj)}</span>`:""}<span class="es">${esc(it.es)}</span><div><button class="cta" id="dNx">${DQ.i+1<DQ.items.length?"Siguiente ›":"See my score ›"}</button></div>`;
+    fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… It was:"}</b>${JP(it.j)}${it.kj?`<span class="kjw" lang="ja">${esc(it.kj)}</span>`:""}<span class="es">${esc(it.es)}</span><div><button class="cta" id="dNx">${DQ.i+1<DQ.items.length?"Next ›":"See my score ›"}</button></div>`;
     $("dNx").onclick=()=>{DQ.i++;DQ.tries=0;DQ.i<DQ.items.length?drawDict():doneDict()};$("dNx").focus();
   }else{fb.innerHTML=`<b>Casi.</b> Listen to it again (try 🐢) and try again.`;$("dIn").select()}
 }
@@ -1600,7 +1600,7 @@ voc:[
 ["Counting things (general)",[["ひとつ","1つ","one"],["ふたつ","2つ","two"],["みっつ","3つ","three"],["よっつ","4つ","four"],["いつつ","5つ","five"],["むっつ","6つ","six"],["ななつ","7つ","seven"],["やっつ","8つ","eight"],["ここのつ","9つ","nine"],["とお","10","ten"],["いくつ","","how many?"]]],
 ["Counting people",[["ひとり","1人","one person"],["ふたり","2人","two people"],["～にん","～人","~ people (three or more)"]]],
 ["Counters",[["～だい","～台","machines and vehicles"],["～まい","～枚","flat things (paper, shirts, stamps)"],["～かい","～回","~ times"],["～ふん","～分","~ minutes"],["～じかん","～時間","~ hours (duration)"],["～にち","～日","~ days"],["～しゅうかん","～週間","~ weeks"],["～かげつ","～か月","~ months"],["～ねん","～年","~ years"]]],
-["Things",[["りんご","","apple"],["みかん","","mandarin orange"],["きって","切手","postage stamp"],["はがき","","postcard"],["ふうとう","封筒","over"],["きょうだい","兄弟","siblings"],["あに","兄","my older brother"],["あね","姉","my older sister"],["がいこく","外国","abroad"]]],
+["Things",[["りんご","","apple"],["みかん","","mandarin orange"],["きって","切手","stamp"],["はがき","","postcard"],["ふうとう","封筒","over"],["きょうだい","兄弟","siblings"],["あに","兄","my older brother"],["あね","姉","my older sister"],["がいこく","外国","abroad"]]],
 ["Useful words",[["どのくらい","","how long?"],["ぐらい","","more or less, around"],["ぜんぶで","全部で","in total"],["～だけ","","only ~"]]]
 ],
 gram:[
@@ -1847,7 +1847,7 @@ quiz:[
 intro:"The ない-form of verbs: to ask that something not be done, say what's required and what isn't necessary.",
 voc:[
 ["Verbs",[["おぼえます","覚えます","to memorize"],["わすれます","忘れます","to forget"],["なくします","","to lose (something)"],["はらいます","払います","to pay"],["かえします","返します","to return, to give back"],["でかけます","出かけます","to leave (home)"],["ぬぎます","脱ぎます","to take off (clothes, shoes)"],["もって いきます","持って行きます","to carry (something)"],["もって きます","持って来ます","to bring (something)"],["しんぱいします","心配します","to worry"],["ざんぎょうします","残業します","to work overtime"],["しゅっちょうします","出張します","to travel for work"]]],
-["Health",[["くすり","薬","remedy"],["おふろ","お風呂","bath (tub)"],["うわぎ","上着","jacket"],["したぎ","下着","underwear"],["びょうき","病気","illness"],["かぜ","風邪","cold (illness)"],["ねつ","熱","fever"],["いしゃ","医者","doctor"]]],
+["Health",[["くすり","薬","medicine"],["おふろ","お風呂","bath (tub)"],["うわぎ","上着","jacket"],["したぎ","下着","underwear"],["びょうき","病気","illness"],["かぜ","風邪","cold (illness)"],["ねつ","熱","fever"],["いしゃ","医者","doctor"]]],
 ["Useful words",[["たいせつ(な)","大切","important"],["だいじょうぶ(な)","大丈夫","fine, no problem"],["あぶない","危ない","dangerous"],["きんえん","禁煙","no smoking"],["～までに","","before ~, by ~ at the latest"],["ですから","","that's why"],["どう しましたか","","what's wrong?"],["おだいじに","お大事に","get well soon"]]]
 ],
 gram:[
@@ -2696,7 +2696,7 @@ function answer(k){
   q.got=good;if(good)Q.ok++;else Q.miss.push(q);
   DECK.add("q:"+(q.vk?q.o[0]:q.s+"|"+(q.j||"")),{f:q.s+(q.j?" "+q.j:""),b:q.o[0]+(q.jo?" ("+ro(q.o[0])+")":"")+" · "+q.e,say:q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""),src:Q.l==="x"?"Exam "+LV+" version "+Q.v:Q.l==="r"?"Review quiz":"Lesson quiz "+Q.l,say:q.say||(q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""))},good);
   const fb=$("fb");fb.hidden=false;fb.className="fb "+(good?"g":"b");
-  fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… That wasn't it."}</b> ${RI(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Siguiente ›":"See my score ›"}</button></div>`;
+  fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… That wasn't it."}</b> ${RI(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Next ›":"See my score ›"}</button></div>`;
   $("nx").onclick=()=>{Q.i++;Q.i<Q.qs.length?drawQ():done()};$("nx").focus();
 }
 function done(){

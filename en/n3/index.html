@@ -285,7 +285,7 @@ function checkDict(){
     if(good&&DQ.tries===1)DQ.ok++;if(!good||DQ.tries>1)DQ.miss.push(it);
     DECK.add("d:"+it.j,{f:"🎧 Listen and write. Hint: "+it.es,b:it.j+(it.kj?" "+it.kj:"")+" · "+ro(it.j)+" · "+it.es,say:it.j,src:"Dictation lesson "+cur.l,keepGood:1},good&&DQ.tries===1);
     $("dIn").disabled=true;$("dChk").disabled=true;
-    fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… It was:"}</b>${JP(it.j)}${it.kj?`<span class="kjw" lang="ja">${esc(it.kj)}</span>`:""}<span class="es">${esc(it.es)}</span><div><button class="cta" id="dNx">${DQ.i+1<DQ.items.length?"Siguiente ›":"See my score ›"}</button></div>`;
+    fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… It was:"}</b>${JP(it.j)}${it.kj?`<span class="kjw" lang="ja">${esc(it.kj)}</span>`:""}<span class="es">${esc(it.es)}</span><div><button class="cta" id="dNx">${DQ.i+1<DQ.items.length?"Next ›":"See my score ›"}</button></div>`;
     $("dNx").onclick=()=>{DQ.i++;DQ.tries=0;DQ.i<DQ.items.length?drawDict():doneDict()};$("dNx").focus();
   }else{fb.innerHTML=`<b>Casi.</b> Listen to it again (try 🐢) and try again.`;$("dIn").select()}
 }
@@ -511,7 +511,7 @@ const XQ=[
 {s:"How do you give the advice “it's best not to overeat”?",o:["たべすぎない ことだ。","たべすぎない ものだった。","たべすぎる ことだった。","たべすぎた ものだ。"],jo:1,e:"V ない ことだ = it's best not to..."},
 {s:"What does “みちが こんで いた もので、おくれて しまいました” express?",o:["A soft excuse for arriving late.","Advice for not being late.","A nostalgic memory.","Something that is natural."],e:"もので = personal reason in a soft tone."},
 {s:"Complete: “Older people are respected” (it's what's proper).",j:"としよりは うやまう ＿だ。",o:["もの","ばかり","ところ","とたん"],jo:1,e:"ものだ = what's proper by common sense."},
-{s:"What does “けいけん” mean?",o:["experience","life","effort","repaso"],e:"けいけん = experience."},
+{s:"What does “けいけん” mean?",o:["experience","life","effort","review"],e:"けいけん = experience."},
 {s:"What does “そだちます” mean?",o:["to be raised","to repeat","to long for","to respect"],e:"チリで そだつ = to grow up in Chile."},
 // 71 ずに / ず / ずにすむ / ないことには
 {s:"Complete: “I read it without using a dictionary”.",j:"じしょを つかわ＿ よみました。",o:["ずに","ないに","ずで","なくに"],jo:1,e:"つかわない → つかわずに."},
@@ -1527,7 +1527,7 @@ L.push(
 intro:"How to give the cause of something good (おかげで) or something bad (せいで), and how to blame yourself or thank someone.",
 voc:[
 ["Verbs",[["たすかります","助かります","to be a great help, to be saved"],["まにあいます","間に合います","arrive on time"],["のりおくれます","乗り遅れます","to miss (the train, the bus)"],["しっぱいします","失敗します","to fail"],["なおります","治ります","to get well"],["ふとります","太ります","to gain weight"]]],
-["Things",[["じゅうたい","渋滞","traffic jam (cars)"],["ねぼう","寝坊","to fall asleep"],["ていでん","停電","power outage"],["くすり","薬","remedy"],["アドバイス","","advice"],["おうえん","応援","support, cheering"],["ちから","力","force"],["ストレス","","stress"],["あめ","雨","rain"],["しあい","試合","party"],["ちゅうし","中止","suspension"],["めがね","眼鏡","glasses"]]]
+["Things",[["じゅうたい","渋滞","traffic jam (cars)"],["ねぼう","寝坊","to fall asleep"],["ていでん","停電","power outage"],["くすり","薬","medicine"],["アドバイス","","advice"],["おうえん","応援","support, cheering"],["ちから","力","force"],["ストレス","","stress"],["あめ","雨","rain"],["しあい","試合","party"],["ちゅうし","中止","suspension"],["めがね","眼鏡","glasses"]]]
 ],
 gram:[
 {p:"～おかげで",t:"Thanks to...",d:"The cause brought a good result. With a noun: N の おかげで.",
@@ -2393,7 +2393,7 @@ function answer(k){
   q.got=good;if(good)Q.ok++;else Q.miss.push(q);
   DECK.add("q:"+(q.vk?q.o[0]:q.s+"|"+(q.j||"")),{f:q.s+(q.j?" "+q.j:""),b:q.o[0]+(q.jo?" ("+ro(q.o[0])+")":"")+" · "+q.e,say:q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""),src:Q.l==="x"?"Exam "+LV+" version "+Q.v:Q.l==="r"?"Review quiz":"Lesson quiz "+Q.l,say:q.say||(q.jo?q.o[0]:(q.j&&!/＿/.test(q.j)?q.j:""))},good);
   const fb=$("fb");fb.hidden=false;fb.className="fb "+(good?"g":"b");
-  fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… That wasn't it."}</b> ${RI(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Siguiente ›":"See my score ›"}</button></div>`;
+  fb.innerHTML=`<b>${good?"せいかい！ Correct!":"ざんねん… That wasn't it."}</b> ${RI(q.e)}<div><button class="cta" id="nx">${Q.i+1<Q.qs.length?"Next ›":"See my score ›"}</button></div>`;
   $("nx").onclick=()=>{Q.i++;Q.i<Q.qs.length?drawQ():done()};$("nx").focus();
 }
 function done(){
