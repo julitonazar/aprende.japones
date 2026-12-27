@@ -249,18 +249,18 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 function practice(t,mode){const box=$('p-'+t),pool=D.V.filter(v=>v.tema===t);let items;
  if(mode==='cloze')items=shuf(D.X.filter(x=>x.tema===t)).slice(0,6).map(x=>({x,v:D.V[x.g]}));else items=shuf(pool).slice(0,6).map(v=>({v}));
  const H={dict:'Listen and choose the word you heard.',cloze:'Choose the word that completes the sentence.',rev:'How do you say it in Japanese?'};
- let i=0,p=0;const dr=()=>{if(i>=items.length){if(window.AJ)AJ.act();box.innerHTML=`<p class="qs">${p} de ${items.length}</p><button class="kt prg" data-t="${t}" data-m="${mode}">Otra vez</button>`;return}
+ let i=0,p=0;const dr=()=>{if(i>=items.length){if(window.AJ)AJ.act();box.innerHTML=`<p class="qs">${p} of ${items.length}</p><button class="kt prg" data-t="${t}" data-m="${mode}">Otra vez</button>`;return}
   const it=items[i],v=it.v,o=shuf([v,...shuf(pool.filter(x=>x.t!==v.t)).slice(0,3)]),a=o.indexOf(v);
   let top='';if(mode==='dict')top=`<button class="kt say" data-say="${v.r}">🔊 Escuchar otra vez</button>`;
   else if(mode==='cloze')top=`<p class="cloze" lang="ja">${it.x.a}<span class="bl">？</span>${it.x.b}</p><p class="mn">${it.x.e}</p>`;
   else top=`<p class="qs">${v.m}</p>`;
-  box.innerHTML=`<p class="mn">${i+1} de ${items.length} · ${H[mode]}</p>${top}<div class="ops">${o.map((x,k)=>`<button class="op" lang="ja" data-k="${k}">${x.rb}</button>`).join('')}</div>`;
+  box.innerHTML=`<p class="mn">${i+1} of ${items.length} · ${H[mode]}</p>${top}<div class="ops">${o.map((x,k)=>`<button class="op" lang="ja" data-k="${k}">${x.rb}</button>`).join('')}</div>`;
   if(mode==='dict')say(v.r);
   box.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;box.querySelectorAll('.op').forEach((x,j)=>{x.disabled=true;if(j===a)x.classList.add('ok')});
    if(k===a)p++;else{b.classList.add('no');if(window.AJ)AJ.miss({id:'w:'+v.t,f:'How do you say? '+v.m,b:v.t+' · '+v.r+' ('+v.ro+')',say:v.r,src:document.title.split(' · ')[0]})}
    if(mode!=='dict')say(v.r);setTimeout(()=>{i++;dr()},k===a?700:1500)})};dr()}
 function quiz(t){const box=$('q-'+t),pool=D.V.filter(v=>v.tema===t);const Q=shuf(pool).slice(0,8).map(v=>{const o=shuf([v.m,...shuf(pool.filter(x=>x.m!==v.m)).slice(0,3).map(x=>x.m)]);return{v,o,a:o.indexOf(v.m)}});let i=0,p=0;
- const dr=()=>{if(i>=Q.length){if(window.AJ)AJ.quiz('a:psicologia/'+t,p,Q.length);box.innerHTML=`<p class="qs">${p} de ${Q.length}</p><button class="cta qgo" data-t="${t}">Otra vez</button>`;return}const q=Q[i];
-  box.innerHTML=`<p class="mn">Question ${i+1} de ${Q.length} · ¿what does it mean?</p><p class="qs" lang="ja">${q.v.rb}</p><p class="r">${q.v.ro}</p><div class="ops">${q.o.map((o,k)=>`<button class="op" data-k="${k}">${o}</button>`).join('')}</div>`;
+ const dr=()=>{if(i>=Q.length){if(window.AJ)AJ.quiz('a:psicologia/'+t,p,Q.length);box.innerHTML=`<p class="qs">${p} of ${Q.length}</p><button class="cta qgo" data-t="${t}">Otra vez</button>`;return}const q=Q[i];
+  box.innerHTML=`<p class="mn">Question ${i+1} of ${Q.length} · ¿what does it mean?</p><p class="qs" lang="ja">${q.v.rb}</p><p class="r">${q.v.ro}</p><div class="ops">${q.o.map((o,k)=>`<button class="op" data-k="${k}">${o}</button>`).join('')}</div>`;
   box.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;box.querySelectorAll('.op').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok')});if(k===q.a)p++;else{b.classList.add('no');if(window.AJ)AJ.miss({id:'w:'+q.v.t,f:'What does it mean? '+q.v.t,b:q.v.m+' · '+q.v.r+' ('+q.v.ro+')',say:q.v.r,src:document.title.split(' · ')[0]})}setTimeout(()=>{i++;dr()},k===q.a?700:1500)})};dr()}
 </script><script src="../../site.js" defer></script></body></html>
