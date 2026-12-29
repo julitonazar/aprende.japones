@@ -198,7 +198,7 @@ function lineHTML(t){let ro=[],h='';for(const [r,k] of runs(t)){if(!k){h+=esc(r)
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function lineWords(t){return D.V.filter(v=>{const b=(v.rb.match(/[\u4e00-\u9fff]+(?=<rt>)/g)||[]);return b.length&&b.every(x=>t.includes(x))})}
 function drawL(){const n=LINES.length,box=$('lin');
- if(!n){box.innerHTML=`<p class="mn">There are no lines on this device yet. Paste the lyrics here, one line per row, and tap Save. They stay only on this phone or computer.</p><textarea id="lPaste" rows="8" lang="ja" placeholder="Una línea por renglón"></textarea><button class="cta" id="lSave">Save lines</button><p class="mn" id="lMsg"></p>`;return}
+ if(!n){box.innerHTML=`<p class="mn">There are no lines on this device yet. Paste the lyrics here, one line per row, and tap Save. They stay only on this phone or computer.</p><textarea id="lPaste" rows="8" lang="ja" placeholder="Una línea por renglón" aria-label="Una línea por renglón"></textarea><button class="cta" id="lSave">Save lines</button><p class="mn" id="lMsg"></p>`;return}
  li=Math.max(0,Math.min(li,n-1));const t=LINES[li],L=lineHTML(t),ws=lineWords(t);
  const ks=[...new Set(Array.from(t).filter(c=>KI[c]!==undefined))];
  box.innerHTML=`<div class="lnav"><button class="kt" id="lPrev" ${li?'':'disabled'} aria-label="Previous line">‹</button><b>Line ${li+1} of ${n}</b><button class="kt" id="lNext" ${li<n-1?'':'disabled'} aria-label="Next line">›</button></div>

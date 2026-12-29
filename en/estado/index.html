@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="home" href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and site status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: menú de estudio entre amigos, eléctrico y simple
+   IDEA: un tocadiscos de tarjetas: cada canción es una tarjeta grande que abre su página
+   PICTURE: las tarjetas de canción con su título en japonés
+   COLOUR: amarillo eléctrico, tinta casi negra, rojo de acento; noche azul profundo
+   TYPE: M PLUS Rounded 1c para títulos, Zen Maru Gothic para texto; LAYOUT: una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffd60a,#101426);--card:light-dark(#fffdf3,#1b2140);--ink:light-dark(#1a1a1a,#f4f1e6);--mute:light-dark(#5b5646,#a9adc4);--red:light-dark(#d7263d,#ff5a6e);--line:light-dark(#1a1a1a,#3a4270)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Zen Maru Gothic",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,14px) 60px}
+h1{font:800 clamp(34px,8vw,52px)/1.05 "M PLUS Rounded 1c",sans-serif;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 24px}
+.song{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 6px 0 var(--line);color:inherit;text-decoration:none}
+.song:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.ico{width:56px;height:56px;border-radius:14px;background:var(--ink);color:#ffd60a;display:grid;place-items:center;font-size:30px}
+.song h2{font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;margin:0}
+.song p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.go{font-size:28px;font-weight:800;color:var(--red)}
+.soon{opacity:.55;box-shadow:none;pointer-events:none}
+.sec{font:800 15px/1.2 "M PLUS Rounded 1c",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:26px 0 10px}
+.new{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.lvl{font:500 15px/1.2 "Zen Maru Gothic",sans-serif;color:var(--mute);margin:18px 0 10px;display:flex;gap:10px;align-items:center}
+.lvl b{font:800 18px/1 "M PLUS Rounded 1c",sans-serif;background:var(--ink);color:var(--card);border-radius:10px;padding:6px 10px}
+.trom{display:block;font:700 16px/1.3 "Zen Maru Gothic",sans-serif;color:var(--mute);margin-top:6px}
+.av{font-size:14px;color:var(--ink);margin-top:4px}.pb{display:inline-block;vertical-align:middle;width:90px;height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-left:6px}.pb i{display:block;height:100%;background:var(--red)}
+.snd{margin:26px 0 0;padding:14px;border:2px dashed var(--line);border-radius:16px;background:var(--card)}.snd button{font:800 17px "M PLUS Rounded 1c",sans-serif;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:var(--ink);color:var(--card);cursor:pointer}.snd p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* paleta Japón 2027: washi, índigo, sakura y bermellón */
+:root{--bg:light-dark(#f6f0e2,#121b24);--card:light-dark(#fffcf5,#1b2733);--ink:light-dark(#1a1a1a,#f6f1e4);--mute:light-dark(#545e68,#b3bcc6);--red:light-dark(#b84a62,#f0a6b5);--line:light-dark(#264653,#3b5466)}
+.ico{background:#264653!important;color:#f6d6db!important}
+.song{box-shadow:0 6px 0 var(--red)}.song:active{box-shadow:0 2px 0 var(--red)}
+.sec{color:light-dark(#264653,#f0a6b5)!important}.lvl b{background:#b84a62!important;color:#fff!important}
+h1{color:light-dark(#b84a62,#f0a6b5)}.snd button{background:#264653!important;color:#fff!important}
+body::before{content:"✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";display:block;overflow:hidden;white-space:nowrap;text-align:center;font-size:14px;letter-spacing:6px;line-height:26px;color:#264653;background:linear-gradient(90deg,#b84a62,#264653 50%,#b84a62);}
+
+/* menú desplegable */
+details.menu{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:0 0 16px;box-shadow:0 6px 0 var(--red)}
+details.menu>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;-webkit-tap-highlight-color:transparent;min-height:64px}
+details>summary::-webkit-details-marker{display:none}
+.burger{width:44px;height:44px;flex:none;border-radius:12px;background:#264653;color:#f6d6db;display:grid;place-items:center;font-size:24px}
+.mt{flex:1}.mt small{display:block;font:500 15px/1.3 "Zen Maru Gothic",sans-serif;color:var(--mute);margin-top:2px}
+.chev{font-style:normal;font-size:28px;font-weight:800;color:var(--red);transition:transform .2s}
+details[open]>summary .chev{transform:rotate(90deg)}
+details.menu>.panel{padding:4px 14px 14px}
+details.nivel,div.nivel{border:2px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}
+details.nivel>summary,.sumx{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;font:500 16px/1.2 "Zen Maru Gothic",sans-serif;color:var(--mute);min-height:56px}
+details.nivel>summary b,.sumx b{font:800 20px/1 "M PLUS Rounded 1c",sans-serif;background:#b84a62;color:#fff;border-radius:10px;padding:8px 12px}
+details.nivel>summary span{flex:1}
+details.nivel>.panel{padding:0 10px 4px}
+.soonlv{opacity:.55}.soonlv .sumx{cursor:default}.soonlv .sumx b{background:var(--mute)}
+details.nivel .song{margin-bottom:10px}
+details.anio{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
+details.anio>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;color:var(--mute);min-height:50px}
+details.anio>summary b{font:800 20px/1 "M PLUS Rounded 1c",sans-serif;color:var(--red)}details.anio>summary span{flex:1}
+details.anio>.panel{padding:0 8px 6px}
+details.rel{border-top:1px dashed var(--line)}details.rel>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 6px;cursor:pointer;flex-wrap:wrap}
+details.rel .rt{font:800 17px/1.2 "M PLUS Rounded 1c",sans-serif;flex:1}details.rel small{color:var(--mute);font-size:14px}
+details.rel>.panel{padding:0 4px 8px}
+.song.sm{padding:10px 14px;margin-bottom:8px;box-shadow:0 3px 0 var(--red)}.song.sm h2{font-size:18px}.song.sm p{font-size:13px}.song.sm.soon{box-shadow:none}
+.rnote{font-size:14px;color:var(--mute);margin:4px 2px 8px}
+
+/* japón 2027 */
+h1,.hero h1,.hero .kj{color:light-dark(#264653,#9cc3d8)!important}
+.chev,.go{color:light-dark(#b84a62,#f0a6b5)!important}
+body::before{content:""!important;height:6px!important;line-height:0!important;letter-spacing:0!important;background:linear-gradient(90deg,#264653 0 72%,#f4c2c9 72% 100%)!important}
+.cell .sr{stroke:light-dark(#d9411e,#ff7a5c)!important}.cell .nr{fill:light-dark(#d9411e,#ff7a5c)!important}
+
+/* portada: presentación y pétalos */
+.petalos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.petalos i{position:absolute;top:-6vh;width:calc(14px*var(--s));height:calc(10px*var(--s));background:radial-gradient(circle at 30% 30%,#fde4ea,#f4b6c6 70%);border-radius:80% 0 80% 0;opacity:.75;animation:caer linear infinite}
+@keyframes caer{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(4vw,28vh) rotate(90deg)}50%{transform:translate(-3vw,56vh) rotate(180deg)}75%{transform:translate(5vw,84vh) rotate(270deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petalos{display:none}}
+.hola{margin:4px 0 18px}.hola .sub{font-size:18px;line-height:1.6}.gbr{font:800 24px "M PLUS Rounded 1c",sans-serif;color:#264653;margin:6px 0 0}.gbr small{display:block;font:600 14px "Zen Maru Gothic",sans-serif;color:#b84a62;margin-top:2px}.gbr rt{font-size:11px}
+
+.pasos{margin:0 0 12px;padding-left:22px;font-size:15px;color:var(--mute)}.pasos li{margin:2px 0}.prs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.back{display:inline-block;margin:0 0 14px;font:800 16px "M PLUS Rounded 1c",sans-serif;color:var(--red);text-decoration:none}
+.yt{display:inline-flex;gap:8px;align-items:center;background:#b84a62;color:#fff;border-radius:12px;padding:10px 16px;font:800 17px "M PLUS Rounded 1c",sans-serif;text-decoration:none;margin:6px 0 4px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.box h2{font:800 22px/1.2 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px}
+.mn{color:var(--mute);font-size:15px;margin:4px 0 10px}
+table.voc{width:100%;border-collapse:collapse;font-size:16px}table.voc td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.jw{font:700 20px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}ruby rt{font-size:.5em;color:var(--mute)}
+.r{color:var(--mute);font-size:14px}
+.say{border:0;background:none;font-size:18px;cursor:pointer;padding:2px}
+.kgrid{display:flex;flex-wrap:wrap;gap:8px}
+.kbtn{font:800 26px "M PLUS Rounded 1c",sans-serif;width:54px;height:54px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.kbtn[aria-pressed=true]{background:#b84a62;color:#fff;border-color:#b84a62}
+.kf{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
+.kf h3{font:800 26px "M PLUS Rounded 1c",sans-serif;margin:0}.kf h3 .kj{color:var(--red);font-size:46px;vertical-align:middle;margin-right:8px}
+.kf .ws div{margin:4px 0}
+.strokes{display:flex;flex-wrap:wrap;gap:6px}.strokes .cell{width:62px;height:62px}
+.cell .cb{fill:var(--card);stroke:var(--mute);stroke-width:1}.cell .cg{stroke:var(--line);stroke-dasharray:3 3;opacity:.6}
+.cell path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4}
+.cell .sd{stroke:light-dark(#aaa49b,#6f6a63)}.cell .sr{stroke:var(--red)}.cell .sf{stroke:var(--ink);stroke-width:4.5}
+.cell text{font:700 9px system-ui,sans-serif}.cell .nd{fill:light-dark(#8f897f,#8a847a)}.cell .nr{fill:var(--red)}
+.kanw{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}.kanbox .cell{width:150px;height:150px}
+.kanb{font:800 16px "M PLUS Rounded 1c",sans-serif;padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:#264653;color:#fff;cursor:pointer}
+.cell .sw{stroke:transparent}.cell .nw{fill:transparent}
+.qz .ops{display:grid;gap:8px;margin-top:10px}.qz .op{font:700 17px "Zen Maru Gothic",sans-serif;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.op.ok{background:#264653;color:#fff}.op.no{background:#b84a62;color:#fff}.qs{font:800 22px "M PLUS Rounded 1c",sans-serif}
+textarea,#lEdit{width:100%;font:500 18px "M PLUS Rounded 1c",sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:10px}.kt{font:800 16px "M PLUS Rounded 1c",sans-serif;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}.kt:disabled{opacity:.35}
+.lj{font:700 26px/2.3 "M PLUS Rounded 1c",sans-serif;margin:12px 0 0}.lj rt{font-size:.45em;color:var(--mute)}.lk{font:inherit;color:var(--red);background:none;border:0;border-bottom:2px dotted var(--red);padding:0;cursor:pointer}
+.lro{margin:0 0 6px}.lbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.led{margin-top:14px}.led summary{cursor:pointer;font-weight:700;color:var(--mute)}
+.cta{font:800 17px "M PLUS Rounded 1c",sans-serif;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:#264653;color:#fff;cursor:pointer;margin-top:10px}
+
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.ctl label{font-weight:700;font-size:15px}.ctl select{font:600 16px "Zen Maru Gothic",sans-serif;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:inherit;max-width:100%}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}.seg button{border:0;background:transparent;color:inherit;font:700 15px "Zen Maru Gothic",sans-serif;padding:8px 12px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ac,#d9411e);color:#fff}
+details.mod{border:2px solid var(--line);border-radius:16px;margin:12px 0;background:var(--card,transparent)}details.mod>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;padding:14px}details.mod>summary::-webkit-details-marker{display:none}details.mod>summary h2{margin:0;font-size:20px;flex:1}details.mod>summary small{display:block;font-size:14px;opacity:.75;font-weight:500}details.mod>div{padding:0 14px 14px}details.mod[open]>summary .chev{transform:rotate(90deg)}
+.num{display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:99px;background:var(--line);font-weight:800}
+.exl{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.exl li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.exl .bt{flex:1}.exl .j{font:700 22px "Zen Maru Gothic",sans-serif}.exl .kj{margin-left:8px;opacity:.8}.exl .r{display:block;font-size:14px;opacity:.8}.exl .m{display:block}
+.say{cursor:pointer}.gojo{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}.gojo button{font:700 22px "Zen Maru Gothic",sans-serif;padding:8px 0;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}.gojo button small{display:block;font:600 12px system-ui,sans-serif;opacity:.75}.gojo .e{visibility:hidden}
+.ton{display:inline-flex;font:700 26px "Zen Maru Gothic",sans-serif;margin-right:10px}.ton span{padding:6px 2px 0;border-top:3px solid transparent}.ton .h{border-top-color:var(--ac,#d9411e)}.ton .l{padding-top:14px}
+.qz{border:2px dashed var(--line);border-radius:14px;padding:12px;margin:12px 0}.qz .ops{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.qz .op{font-size:18px}.qz .op small{display:block;font-size:14px;opacity:.8}.fb{margin:10px 0;padding:10px;border-radius:12px}.fb.g{background:rgb(42 122 75/.14)}.fb.b{background:rgb(217 65 30/.12)}
+.prog{display:flex;gap:10px;align-items:center;font-size:14px;margin:6px 0}.prog .bar{flex:1;display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--ac,#d9411e)}
+.sgin{display:grid;gap:6px;margin:8px 0}.sgin div{display:flex;gap:6px;align-items:center}.sgin input,.din{flex:1;font:600 18px "Zen Maru Gothic",sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;min-width:0}.sgin .okk{border-color:#2a7a4b}.sgin .bad{border-color:#d9411e}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:46px;padding:6px;border:2px dashed var(--line);border-radius:12px}.tiles button{font:700 18px "Zen Maru Gothic",sans-serif;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
+.dl{list-style:none;padding:0}.dl li{margin:8px 0;padding:8px 10px;border-radius:12px;border:1px solid var(--line)}.dl .who{font-weight:800;margin-right:6px}.dl .r,.dl .es{display:block;font-size:14px;opacity:.85}.dl .jj{font:600 19px "Zen Maru Gothic",sans-serif}.dl li.now{border-color:var(--ac,#d9411e)}
+.tag{display:inline-block;font-size:13px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);margin:2px 4px 2px 0}.res{text-align:center;margin:10px 0}.res b{font:800 40px "M PLUS Rounded 1c",sans-serif}
+.rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rec audio{width:100%;margin-top:8px}.hint{opacity:.85;font-size:15px}
+</style></head><body><div class="wrap">
+<a class="back" href="../">‹ Main menu</a>
+<h1><span aria-hidden="true">🛡️</span> <span>Privacy and site status</span></h1>
+<p class="sub">No accounts and no tracking. Your progress stays on your device.</p>
+<section class="box"><p>Here is what the site stores, where, how to protect your progress and how thoroughly the content is checked.</p></section>
+<details class="mod" id="privacidad" data-k="es-privacidad"><summary><span class="num">1</span><h2><span aria-hidden="true">🔒</span> <span>Privacy</span></h2><i class="chev" aria-hidden="true">›</i></summary><div><ul><li>No accounts, no cookies, no analytics and no ads. The site has no server of its own that receives what you do.</li><li>Your progress is stored only in your browser: what you tick, your review cards, your results, your route and what you write in the journal. It is study data only.</li><li>The site is hosted on GitHub Pages: GitHub receives each visit, like any web server.</li><li>The Japanese font is loaded from Google Fonts, which receives your IP address when it loads.</li><li>Audio uses your browser’s voice. Depending on the device, that voice may run online.</li><li>In Speaking, speech recognition is optional and, if you turn it on, sends your audio to your browser’s speech service. The recorder uploads nothing: the audio stays on the page while it is open.</li><li>Links to Aozora Bunko, YouTube and GitHub open those sites, under their own rules.</li><li>The file or code you export in My progress contains your progress: keep it as something personal.</li></ul></div></details>
+<details class="mod" id="avance" data-k="es-avance"><summary><span class="num">2</span><h2><span aria-hidden="true">💾</span> <span>Your progress and backups</span></h2><i class="chev" aria-hidden="true">›</i></summary><div><ul><li>If the browser cannot save (for example, in a private window or with no space left), the site lets you know.</li><li>The site asks the browser not to delete your progress when space runs low, if the browser allows it.</li><li>Every day you study, an automatic backup is kept in this browser (the last 10), plus one before importing or restoring. You can restore them in My progress.</li><li>Those backups are deleted if you clear the browser’s data. That is why it is worth downloading a copy now and then: if more than a month goes by, the site reminds you.</li><li>There is no automatic sync between devices, on purpose: it would need accounts and a server holding your data. To move your progress to another device, export it and import it in My progress.</li></ul><p><a class="kt" href="../avance/#copias">Go to My progress</a></p></div></details>
+<details class="mod" id="offline" data-k="es-offline"><summary><span class="num">3</span><h2><span aria-hidden="true">📶</span> <span>Offline</span></h2><i class="chev" aria-hidden="true">›</i></summary><div><ul><li>Pages you have already opened are saved on this device and can be viewed without internet.</li><li>When online, the site always loads the newest version.</li><li>Offline, the voice, speech recognition and links to other sites may not work.</li></ul></div></details>
+<details class="mod" id="calidad" data-k="es-calidad"><summary><span class="num">4</span><h2><span aria-hidden="true">✅</span> <span>Content quality</span></h2><i class="chev" aria-hidden="true">›</i></summary><div><h3>What is checked on every update</h3><ul><li>Readings: I compared the 13,359 dictionary words that have kanji with the readings of each kanji and with two reading dictionaries. 13,227 match on their own.</li><li>I checked the other 132 one by one: they are special readings (like 明後日 asatte), proper names and technical terms. I found no errors.</li><li>41 words appear with two readings, and all are real variants depending on use, such as 上手 jōzu (skilled) and kamite (side of the stage).</li><li>Rōmaji: Spanish and English show the same rōmaji in all 19,261 comparisons.</li><li>Furigana and Japanese text format checked in 141 files, with no errors.</li><li>Structure of all 137 pages checked on every update: links, language, topics and buttons.</li></ul><h3>What is not verified</h3><ul><li>The Spanish and English translations were written and checked by me; no native speaker or professional translator has reviewed them.</li><li>The examples are original. If one sounds unnatural, it gets fixed.</li><li>The audio is the browser’s synthetic voice: it can misread a reading or the pitch accent.</li><li>The news items, data and study abstracts are invented for practice, and each page says so.</li></ul><p>If you find an error, let me know on GitHub: <a href="https://github.com/julitonazar/aprende.japones/issues" target="_blank" rel="noopener">open an issue</a>.</p></div></details>
+<details class="mod" id="fuentes" data-k="es-fuentes"><summary><span class="num">5</span><h2><span aria-hidden="true">📚</span> <span>Sources and licenses</span></h2><i class="chev" aria-hidden="true">›</i></summary><div><ul><li>Kanji strokes and parts: KanjiVG (© Ulrich Apel and contributors), CC BY-SA 3.0 license.</li><li>Literary works in the Library: Aozora Bunko, public domain, linked without copying the text.</li><li>Reading checks: janome (IPADIC dictionary) and pykakasi, used only as checkers.</li><li>Vocabulary, grammar, examples, readings, dialogues and exercises: written for this site.</li><li>Each page shows the date of its last update at the bottom. The full change history is on GitHub.</li></ul></div></details>
+<details class="mod" id="accesibilidad" data-k="es-accesibilidad"><summary><span class="num">6</span><h2><span aria-hidden="true">♿</span> <span>Accessibility and mobile</span></h2><i class="chev" aria-hidden="true">›</i></summary><div><ul><li>Each page declares its language and Japanese text is marked as Japanese, so screen readers pronounce it correctly.</li><li>Buttons without visible text have a label that is read aloud, and topics open with the keyboard.</li><li>All pages adapt to mobile.</li><li>The last automatic check left 0 accessibility warnings.</li></ul></div></details>
+<details class="mod" id="novedades" data-k="es-novedades"><summary><span class="num">7</span><h2><span aria-hidden="true">🆕</span> <span>What’s new</span></h2><i class="chev" aria-hidden="true">›</i></summary><div><ul><li>29-12-2026: privacy and site status, automatic progress backups, a reminder to download a copy, offline use and a reading check of the whole dictionary.</li><li>29-12-2026: academic Japanese in all 99 areas of Specialized Japanese.</li><li>27-12-2026: skill-by-skill diagnostic with a mastery report.</li><li>27-12-2026: routes by goal, pragmatics, graded reading and kanji parts.</li><li>27-12-2026: grammar by concept, speaking, writing, phonetics and listening.</li><li>27-12-2026: the whole site in English, as well as Spanish.</li></ul></div></details>
+
+</div>
+<script src="../prog.js"></script>
+<script></script><script src="../site.js" defer></script></body></html>
