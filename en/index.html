@@ -227,7 +227,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 <div class="panel"><a class="song sm" href="repaso/"><span><h2>Spaced review ✦</h2><p>cards for all the site's vocabulary and kanji, plus your mistakes from quizzes and exams</p></span><span class="go">›</span></a>
 <a class="song sm" href="avance/"><span><h2>My progress ✦</h2><p>lessons, kanji and topics completed by level and section, day streak, and export to another phone</p></span><span class="go">›</span></a></div></details>
 <script>try{const S=JSON.parse(localStorage.getItem('aj:srs')||'{}'),J=JSON.parse(localStorage.getItem('jcards')||'{}'),t=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),n=Object.values(S).filter(x=>x[3]<=t).length+Object.values(J).filter(x=>x.due<=Date.now()).length;if(n)document.getElementById('ajDue').textContent=n+(n===1?' card due today':' cards due today')}catch(e){}</script>
-<details class="menu" data-k="especial"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">🎓 Specialized Japanese<small>専門の日本語 · senmon no nihongo · 98 de 98 areas ready</small></span><i class="chev" aria-hidden="true">›</i></summary>
+<details class="menu" data-k="especial"><summary><span class="burger" aria-hidden="true">☰</span><span class="mt">🎓 Specialized Japanese<small>専門の日本語 · senmon no nihongo · 98 of 98 areas ready</small></span><i class="chev" aria-hidden="true">›</i></summary>
 <div class="panel">
 <p class="rnote">The technical vocabulary of each field, grouped by branch. It isn't a JLPT level: goes separately and is learned building on N3 or more. ✦ = already has a page.</p>
 <details class="nivel" data-k="esp-arte, diseno"><summary><b>🎨</b><span>Art, design and entertainment · 10 de 10</span><i class="chev" aria-hidden="true">›</i></summary><div class="panel">
@@ -618,7 +618,7 @@ body::before{content:""!important;height:6px!important;line-height:0!important;l
 
 <div class="snd"><button id="shareHome" type="button">🔗 Share this page</button><p id="shOut" aria-live="polite">Send your group the link to the main menu, with songs, kanji and lessons.</p></div>
 <div class="snd"><button id="sndTest" type="button">🔊 Test sound</button><p id="sndOut" aria-live="polite">Tap it to check whether your phone can read Japanese aloud.</p></div>
-<p class="note">If you were sent a link on WhatsApp, open it directly: already comes with the lines loaded.</p>
+<p class="note">If someone sent you a link on WhatsApp, open it directly: the lines are already loaded.</p>
 </div><script>
 function shareHome(out){const url=new URL(document.querySelector('link[rel=home]')?.href||"./",location.href).href.split("#")[0];
  const msg=t=>{if(out)out.innerHTML=t};
